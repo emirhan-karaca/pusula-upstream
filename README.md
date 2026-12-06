@@ -20,7 +20,7 @@ Meta Hackathon projesi
 
 ## Canlı sürümü kur
 
-Gerekenler **Docker Engine ve Docker Compose v2.24+**, bir [OpenRouter API anahtarı](https://openrouter.ai/keys) ve ilk işletmenin stok ve tedarikçi verisi. Docker kurulumu Next.js, FastAPI ve ayrı PostgreSQL’i ayağa kaldırır. Yerel HTTPS erişimini Caddy sağlar. Aşağıdaki komutları macOS/Linux kabuğunda veya Windows’ta Git Bash ile çalıştır.
+Gerekenler **Docker Engine ve Docker Compose v2.24+**, bir [OpenRouter API anahtarı](https://openrouter.ai/keys) ve ilk işletmenin stok ve tedarikçi verisi. Docker kurulumu Next.js, FastAPI ve ayrı PostgreSQL’i ayağa kaldırır. Yerel HTTPS erişimini Caddy sağlar.
 
 ```bash
 cp .env.example .env
@@ -34,9 +34,17 @@ docker compose -f compose.live.yaml up -d --build --wait
 
 İşletme manifestini `pilot.json`, ilk veriyi `records.xlsx` adıyla `pilot-data/` klasörüne koy. [Boş Excel şablonunu](frontend/public/pusula-veri-sablonu.xlsx) ve [ilk hesap örneğini](docs/live-pilot.md) kullanabilirsin.
 
+macOS ve Linux
+
 ```bash
 docker compose -f compose.live.yaml run --rm --no-deps --user "$(id -u):$(id -g)" -v "${PWD}/pilot-data:/fixtures:ro" migrate \
   onboard --manifest /fixtures/pilot.json --file /fixtures/records.xlsx
+```
+
+Windows PowerShell
+
+```powershell
+docker compose -f compose.live.yaml run --rm --no-deps -v "${PWD}/pilot-data:/fixtures:ro" migrate onboard --manifest /fixtures/pilot.json --file /fixtures/records.xlsx
 ```
 
 [https://localhost:8443](https://localhost:8443) adresini aç. Tarayıcı yerel HTTPS sertifikasına güvenmiyorsa [yerel sertifika adımını](docs/live-pilot.md#yerel-https-sertifikası) uygula. Kurulum komutunda tanımladığın planlamacı hesabıyla oturum aç. **Teklif karşılaştır** ekranında, paylaşılmasına izin verilen kısa bir teklif metnini onaylayıp Muse Glimmer ile incele. Numune metin üretim veya tedarikçi bilgisi içermeyebilir.

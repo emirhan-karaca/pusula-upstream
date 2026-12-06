@@ -97,6 +97,21 @@ def test_tool_schema_exposes_the_one_field_contract():
 
 def replay(pilot, args, *, during_call=None, setup=None, fixture="pilot.png"):
     dsn, job = setup_call(pilot)
+    # Replay the recorded source bytes independently of Pillow's platform-specific PNG encoding.
+    data = (FIXTURES / fixture).read_bytes()
+    digest = hashlib.sha256(data).digest()
+    pilot.owner.execute(
+        "INSERT INTO model_gate.sources VALUES(%s,'image') ON CONFLICT DO NOTHING",
+        (digest,),
+    )
+    pilot.owner.execute(
+        """UPDATE procurement.delivered_media d SET content=%s FROM model_gate.permits p
+           WHERE p.task=%s AND (d.organization_id,d.message_id)=(p.organization_id,p.message_id)""",
+        (data, job[0]),
+    )
+    pilot.owner.execute(
+        "UPDATE model_gate.permits SET digest=%s WHERE task=%s", (digest, job[0])
+    )
     if setup:
         setup(job)
     body = (json.dumps(completion(args), indent=2, ensure_ascii=False) + "\n").encode()
@@ -105,11 +120,7 @@ def replay(pilot, args, *, during_call=None, setup=None, fixture="pilot.png"):
     def reply(req):
         seen.append(req)
         image = json.loads(req.content)["messages"][1]["content"][0]["image_url"]["url"]
-        assert (
-            image
-            == "data:image/png;base64,"
-            + base64.b64encode((FIXTURES / fixture).read_bytes()).decode()
-        )
+        assert image == "data:image/png;base64," + base64.b64encode(data).decode()
         if during_call:
             during_call(job)
         return httpx.Response(200, content=body)
@@ -404,20 +415,6 @@ def test_financial_fixture_has_independent_balanced_evidence(pilot):
     digest = hashlib.sha256(data).digest()
     assert digest.hex() == truth["sha256"]
 
-    def enroll(job):
-        pilot.owner.execute(
-            "INSERT INTO model_gate.sources VALUES(%s,'image') ON CONFLICT DO NOTHING",
-            (digest,),
-        )
-        pilot.owner.execute(
-            """UPDATE procurement.delivered_media d SET content=%s FROM model_gate.permits p
-               WHERE p.task=%s AND (d.organization_id,d.message_id)=(p.organization_id,p.message_id)""",
-            (data, job[0]),
-        )
-        pilot.owner.execute(
-            "UPDATE model_gate.permits SET digest=%s WHERE task=%s", (digest, job[0])
-        )
-
     native_terms = {
         **truth["fields"],
         "unitPrice": "175,25",
@@ -428,7 +425,6 @@ def test_financial_fixture_has_independent_balanced_evidence(pilot):
     outcome, thread, record = replay(
         pilot,
         {**native_terms, "action": "extract_quote"},
-        setup=enroll,
         fixture=fixture,
     )
     assert outcome == "review" and thread["status"] == "human_review_required"
