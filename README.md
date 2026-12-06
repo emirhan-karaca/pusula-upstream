@@ -57,7 +57,7 @@ flowchart LR
 | Next.js, React, TypeScript | Brifing, tedarik, teklif ve belge ekranları; tarayıcı demosu |
 | FastAPI, SQLAlchemy, Alembic, PostgreSQL | Oturum, işletme bazında yetki, tutarlı veri aktarımı ve kalıcı iş kayıtları |
 | Meta Muse Glimmer | Onaylanan teklif mesajı veya PNG ekinden ürün kodu, fiyat ve ticari koşul adayları çıkarır. Backend çıktıyı doğrular. |
-| Meta Muse Voice | Onaylanan WAV ekini yazıya döker. Açıkça belirtilen ticari koşullar metinden alınır ve kaynakla birlikte gösterilir. |
+| Meta Muse Voice | Onaylanan Türkçe veya İngilizce WAV ekini yazıya döker. Muse Glimmer, ham dökümden alan ve kaynak alıntısı önerir. Pusula her öneriyi bağımsız olarak doğrular. |
 | Docker Compose, Caddy, GitHub Actions, Playwright | Tekrarlanabilir HTTPS kurulumu, backend testleri ve canlı/demo geçiş kontrolü |
 
 Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında. GitHub Actions, müşteri bilgisi ve ücretli model anahtarı kullanmadan tek kullanımlık bir işletmeyle iki modu doğrular.

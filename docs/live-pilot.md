@@ -56,9 +56,9 @@ PowerShell’de aynı komutu `--user "$(id -u):$(id -g)"` kısmını çıkararak
 
 Compose, `OPENROUTER_API_KEY` anahtarını yalnızca API konteynerine çalışma zamanı sırrı olarak bağlar. Anahtarsız kurulum gerçek PostgreSQL ile çalışmaya devam eder. Compose dışında model incelemesini açmak için backend’de `INDUSTRIAL_MODEL_REVIEW=true` ve `OPENROUTER_API_KEY` kullanın. Sağlayıcı hesabına uygun harcama sınırı tanımlayın.
 
-Planlamacı görüşmede tedarikçi mesajının ilk 1.600 karakterini, PNG ekini veya en fazla 60 saniyelik 16 bit mono PCM WAV ekini seçip OpenRouter’a gönderimi onaylar. Muse Glimmer metin ve görselden alan önerir. Muse Voice ses dökümünü üretir. API yapıyı doğrular ve bulguları görüşmedeki kaynakla ilişkilendirir. Planlamacı kaynakla karşılaştırarak karar verir.
+Planlamacı görüşmede tedarikçi mesajının ilk 1.600 karakterini, PNG ekini veya en fazla 60 saniyelik 16 bit mono PCM WAV ekini seçip OpenRouter’a gönderimi onaylar. Ses için otomatik algılama, Türkçe ve İngilizce dil seçenekleri vardır. Muse Voice ham dökümü üretir. Muse Glimmer dökümden her alan için bir değer ve kaynak alıntısı önerir. Pusula alıntıyı ve değeri bağımsız kurallarla karşılaştırır. Glimmer bir alanı atladığında veya sonuç dönmediğinde kaynaktan açıkça doğrulanan alanlar “Kuralla doğrulandı” etiketiyle gösterilir. Aralıklar, çelişkiler ve kaynaksız değerler insan incelemesine kalır.
 
-`INDUSTRIAL_MODEL_DAILY_USD` varsayılan olarak 0,25 USD’dir. Her yeni kaynak için 0,01 USD ayrılır. Başarısız veya belirsiz istek de bütçeden düşülür. Aynı kaynak yeniden ücretlendirilmez. Sağlayıcı ayrılan tutarın üstünde kullanım bildirirse o gün yeni çağrılar durur. Sağlayıcı hesabında ayrı bir anahtar ve anahtar düzeyinde kredi sınırı kullanın.
+`INDUSTRIAL_MODEL_DAILY_USD` varsayılan olarak 0,25 USD’dir. Yeni metin veya görsel incelemesi için 0,01 USD, iki aşamalı ses incelemesi için toplam 0,008 USD ayrılır. Başarısız veya belirsiz istek de bütçeden düşülür. Aynı akışta daha önce incelenmiş kaynak yeniden ücretlendirilmez. Sağlayıcı herhangi bir aşama için ayrılan tutarı aşarsa o gün yeni çağrılar durur. Sağlayıcı hesabında ayrı bir anahtar ve anahtar düzeyinde kredi sınırı kullanın.
 
 ### ERP ve posta çalıştırma
 

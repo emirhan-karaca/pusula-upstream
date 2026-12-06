@@ -110,6 +110,11 @@ def test_live_model_review_requires_live_session_and_confirmation(pg, monkeypatc
         assert source.model == model_io.GLIMMER
         arguments = {"code": "MK-1042", "quantity": 100, "unitPrice": "19.20", "currency": "TRY",
                      "action": "extract_quote", "missingField": None}
+        if source.message.startswith("voice2:"):
+            assert body["messages"][1]["content"] == "Vade kırk beş gün."
+            arguments = {"observations": [
+                {"field": "paymentDays", "value": "45", "evidence": "Vade kırk beş gün."},
+            ], "uncertain": []}
         response = {"usage": {"cost": 0.0005, "prompt_tokens": 99, "completion_tokens": 51},
                     "choices": [{"message": {"tool_calls": [{
             "type": "function", "function": {"name": "record_supplier_quote", "arguments": json.dumps(arguments)},
@@ -136,13 +141,16 @@ def test_live_model_review_requires_live_session_and_confirmation(pg, monkeypatc
         assert result.status_code == 200, result.json()
         assert result.json()["terms"]["unitPrice"] == "19.20"
         assert "action" not in result.json()["terms"]
-        audio = client.post(audio_route, json={"confirmed": True})
+        audio = client.post(audio_route, json={"confirmed": True, "language": "tr"})
         assert audio.status_code == 200, audio.json()
         assert audio.json()["terms"]["paymentDays"] == 45
+        assert audio.json()["analysisModel"] == model_io.GLIMMER
+        assert audio.json()["citedFields"]["paymentDays"]["source"] == "Vade kırk beş gün"
+        assert audio.json()["actualUsd"] == 0.0006
         assert client.post(audio_route, json={"confirmed": True}).json() == audio.json()
         assert len(client.get(thread_route).json()) == 2
         assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 429
-        assert len(sent) == 2
+        assert len(sent) == 3
 
 
 def test_unrecognized_live_voice_keeps_transcript_without_commercial_terms():

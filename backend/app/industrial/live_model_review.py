@@ -13,23 +13,26 @@ from PIL import Image
 from pydantic import StringConstraints
 from sqlalchemy import text
 
-from app.industrial import glimmer, model_io, voice, voice_pipeline
+from app.industrial import glimmer, live_voice_review, model_io, voice
 from app.industrial.erp_contract import Input, Key
-from app.industrial.voice_terms import EXTRA_FIELDS
 
-# Text/image requests use the provider's existing price ceilings. Muse Voice currently
-# bills by duration. Reserve a margin over the documented 60-second cost and halt
-# additional reservations if the provider reports a cost above the reservation.
-RESERVE_USD = {"text": Decimal("0.01"), "image": Decimal("0.01"), "voice": Decimal("0.01")}
+# A minute of Voice is priced at $0.003. Glimmer has capped pricing, a bounded
+# transcript and a 768-token response limit. Reserve for both stages before dispatch.
+VOICE_STAGE_USD = Decimal("0.004")
+VOICE_EXTRACT_USD = Decimal("0.004")
+RESERVE_USD = {"text": Decimal("0.01"), "image": Decimal("0.01"), "voice": VOICE_STAGE_USD + VOICE_EXTRACT_USD}
+VOICE_SOURCE_PREFIX = "voice2:"
 FAILURES = {
     "provider": "Model sağlayıcısı şu anda sonuç üretemedi. Kaynağı manuel inceleyebilirsiniz.",
     "invalid": "Modelin sonucu doğrulanamadı. Kaynağı manuel inceleyebilirsiniz.",
     "cost": "Modelin bildirdiği maliyet ayrılan tutarı aştı. Yeni incelemeler durduruldu.",
+    "voice_extraction": "Ses dökümü hazır. Muse Glimmer incelemesi tamamlanamadı. Kuralla doğrulanabilen alanları ve kaynağı inceleyin.",
 }
 
 
 class Consent(Input):
     confirmed: Literal[True]
+    language: Literal["auto", "tr", "en"] = "auto"
 
 
 class ReviewRequest(Consent):
@@ -81,11 +84,7 @@ def decode_result(source, payload):
         transcript = voice.Transcript.model_validate(payload).text.strip()
         if not transcript:
             raise ValueError("missing_transcript")
-        heard = voice.interpret(voice_pipeline.normalize(transcript))
-        result = heard.model_dump(mode="json", exclude_none=True, exclude={"action", "missingField"})
-        check = heard.reconciliation() if result else "no_terms"
-        return {"transcript": transcript, "terms": result, "check": check,
-                "voiceTerms": heard.model_dump(mode="json", include=set(EXTRA_FIELDS), exclude_none=True)}
+        return {"transcript": transcript, "terms": {}, "check": "no_terms"}
     if payload.get("provider", "Together") != "Together":
         raise ValueError("unexpected_provider")
     quote = glimmer.validate_observation(glimmer.tool_arguments(payload))
@@ -94,9 +93,62 @@ def decode_result(source, payload):
 
 
 def present(row):
-    return {"id": row["id"], "source": row["source_key"], "model": row["model"],
+    return {"id": row["id"], "source": row["source_key"].removeprefix(VOICE_SOURCE_PREFIX), "model": row["model"],
             "state": row["state"], "actualUsd": row["actual_usd"],
             "error": FAILURES.get(row["failure"]), **(row["result"] or {})}
+
+
+def read_provider(source, key, body):
+    status, raw = model_io.post(source, key, body, None)
+    if status != 200:
+        return None, None
+    payload = json.loads(raw, object_pairs_hook=glimmer.unique_object)
+    usage = voice.usage(payload) if source.operation == "voice" else model_io.Usage.model_validate(payload["usage"])
+    return payload, usage.cost
+
+
+def run_models(source, key, body, recheck):
+    actual = None
+    result = None
+    failure = "provider"
+    try:
+        payload, actual = read_provider(source, key, body)
+        if payload is None:
+            return result, actual, failure
+        first_limit = VOICE_STAGE_USD if source.operation == "voice" else RESERVE_USD[source.operation]
+        if actual > first_limit:
+            return result, actual, "cost"
+        failure = "invalid"
+        result = decode_result(source, payload)
+        if source.operation != "voice":
+            return result, actual, None
+
+        result["voiceUsd"] = str(actual)
+        failure = "voice_extraction"
+        transcript = result["transcript"]
+        result.update(live_voice_review.reconcile(transcript))
+        text_bytes = transcript.encode("utf-8")
+        if len(text_bytes) > live_voice_review.MAX_TRANSCRIPT_BYTES:
+            return result, actual, failure
+        extraction_source = make_source("text", source.message, text_bytes)
+        extraction_body = live_voice_review.request(extraction_source)
+        recheck()
+        voice_cost = actual
+        actual = None
+        extraction, extraction_cost = read_provider(extraction_source, key, extraction_body)
+        if extraction is None:
+            return result, actual, failure
+        actual = voice_cost + extraction_cost
+        result["glimmerUsd"] = str(extraction_cost)
+        if extraction_cost > VOICE_EXTRACT_USD:
+            return result, actual, "cost"
+        if (extraction.get("model", model_io.GLIMMER) != model_io.GLIMMER
+            or extraction.get("provider", "Together") != "Together"):
+            return result, actual, failure
+        result.update(live_voice_review.reconcile(transcript, extraction), analysisModel=model_io.GLIMMER)
+        return result, actual, None
+    except (KeyError, TypeError, ValueError, httpx.HTTPError, RecursionError):
+        return result, actual, failure
 
 
 def routes(session, origin, throttle, settings):
@@ -120,7 +172,7 @@ def routes(session, origin, throttle, settings):
         response.headers["Cache-Control"] = "no-store"
         return [present(row) for row in rows]
 
-    def review(request, response, excerpt=None, thread_id=None, kind=None, source_id=None):
+    def review(request, response, excerpt=None, thread_id=None, kind=None, source_id=None, language="auto"):
         origin(request)
         with session(request, write=True) as (conn, actor):
             if not enabled:
@@ -130,11 +182,13 @@ def routes(session, origin, throttle, settings):
             operation, data = ("text", excerpt.encode()) if excerpt is not None else thread_source(
                 conn, organization, thread_id, kind, str(source_id)
             )
+            if operation == "voice":
+                source_key = VOICE_SOURCE_PREFIX + source_key
             try:
                 source = make_source(operation, source_key, data)
                 body = voice.request(source) if operation == "voice" else glimmer.request(source)
-                if operation == "voice":
-                    body["language"] = "tr"
+                if operation == "voice" and language != "auto":
+                    body["language"] = language
             except (Image.DecompressionBombError, OSError, ValueError):
                 raise HTTPException(422, "Kaynak okunamadı. PNG veya en fazla 60 saniyelik mono PCM WAV kullanın.") from None
             conn.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:key,0))"),
@@ -160,23 +214,12 @@ def routes(session, origin, throttle, settings):
                 VALUES(:o,:id,:actor,:thread,:source,:digest,:model,:day,:reserve,'pending')
             """), {**args, "id": identifier, "day": usage_day})
 
-        actual = None
-        result = None
-        failure = "provider"
-        try:
-            status_code, raw = model_io.post(source, key, body, None)
-            if status_code == 200:
-                failure = "invalid"
-                payload = json.loads(raw, object_pairs_hook=glimmer.unique_object)
-                usage = voice.usage(payload) if operation == "voice" else model_io.Usage.model_validate(payload["usage"])
-                actual = usage.cost
-                if actual > RESERVE_USD[operation]:
-                    failure = "cost"
-                else:
-                    result = decode_result(source, payload)
-                    failure = None
-        except (KeyError, TypeError, ValueError, httpx.HTTPError, RecursionError):
-            pass
+        def recheck():
+            with session(request, write=True) as (_, actor):
+                if actor.organization_id != organization:
+                    raise HTTPException(403, "Model inceleme yetkisi değişti.")
+
+        result, actual, failure = run_models(source, key, body, recheck)
 
         with session(request, write=True) as (conn, actor):
             if failure == "cost":
@@ -196,6 +239,6 @@ def routes(session, origin, throttle, settings):
     @router.post("/threads/{thread_id}/{kind}/{source_id}")
     def review_thread(request: Request, response: Response, thread_id: Key,
                       kind: Literal["message", "attachment"], source_id: UUID, body: Consent):
-        return review(request, response, thread_id=thread_id, kind=kind, source_id=source_id)
+        return review(request, response, thread_id=thread_id, kind=kind, source_id=source_id, language=body.language)
 
     return router
