@@ -1,5 +1,5 @@
 {
-  "name": "procurement-intelligence-web",
+  "name": "pusula-web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:industrial": "playwright test --config=playwright.industrial.config.ts",
+    "test:delivery": "playwright test --config=playwright.delivery.config.ts",
     "test:foundation": "uv run --directory ../backend --offline --locked --no-sync python -m tests.foundation_database",
     "test:e2e": "playwright test",
     "test:invoice": "playwright test --config=playwright.invoice.config.ts",

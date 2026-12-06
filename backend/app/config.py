@@ -12,7 +12,11 @@ BackendMode = Literal["demo", "synthetic", "live"]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env",
+        secrets_dir="/run/secrets" if Path("/run/secrets").is_dir() else None,
+        extra="ignore",
+    )
 
     database_url: str = "sqlite:///./mihenk.db"
     synthetic_database_url: str = "sqlite:///./mihenk-synthetic.db"
@@ -31,13 +35,14 @@ class Settings(BaseSettings):
     meta_model_api_key: SecretStr = SecretStr("")
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     openrouter_api_key: SecretStr = SecretStr("")
-    openrouter_app_title: str = "Mihenk"
+    openrouter_app_title: str = "Pusula"
     muse_text_model: str = "meta/muse-glimmer-30b"
     model_reasoning_effort: str | None = None
     model_timeout_seconds: float = Field(default=90, gt=0, le=600)
     model_max_tokens: int = Field(default=4096, ge=128, le=32768)
     industrial_database_url: SecretStr = SecretStr("")
     industrial_live: bool = False
+    industrial_model_review: bool = False
     industrial_erp_tenant: UUID | None = None
     industrial_erp_url: str | None = None
     industrial_erp_token: SecretStr = SecretStr("")

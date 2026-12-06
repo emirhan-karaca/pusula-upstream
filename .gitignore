@@ -22,11 +22,15 @@ coverage/
 .env.*
 !.env.example
 *.pem
+*.crt
 *.key
 *.pfx
 *.p12
 *.kdbx
 *.dump
+/.delivery-fixture/
+/.delivery-test-password
+/pilot-data/
 *.db
 *.db-*
 *.sqlite

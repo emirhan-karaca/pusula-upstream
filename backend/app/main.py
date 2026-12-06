@@ -57,7 +57,14 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
             if industrial:
                 industrial.engine.dispose()
 
-    application = FastAPI(title="Mihenk API", version="0.1.0", lifespan=lifespan)
+    application = FastAPI(title="Pusula API", version="0.1.0", lifespan=lifespan)
+
+    @application.middleware("http")
+    async def isolate_demo(request: Request, call_next):
+        if request.url.path.startswith("/api/") and request.cookies.get("pusula_view") == "demo":
+            return JSONResponse(status_code=403, content={"detail": "Demo canlı API'ye erişemez."},
+                                headers={"Cache-Control": "no-store"})
+        return await call_next(request)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -81,7 +88,7 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
     @application.get("/health")
     def health():
         if settings.industrial_live:
-            return {"status": "ok", "mode": "industrial-live", "supplierOutreach": "unconfigured"}
+            return {"status": "ok", "mode": "industrial-live", "supplierOutreach": settings.industrial_mail_mode}
         return {
             "status": "ok", "provider": settings.model_provider,
             "mode": settings.mode,

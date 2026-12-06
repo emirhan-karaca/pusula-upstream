@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   redirects() {
     return ["/", "/industrial"].map((source) => ({
       source, destination: "/industrial/briefing", permanent: false,

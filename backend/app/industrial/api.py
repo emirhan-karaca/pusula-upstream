@@ -23,6 +23,7 @@ from app.industrial.decision_api import routes as decision_routes
 from app.industrial.data_gateway import routes as data_routes
 from app.industrial.erp_files import MAX_BYTES, ExcelCSVConnector
 from app.industrial.live_mail import routes as mail_routes
+from app.industrial.live_model_review import routes as model_review_routes
 from app.industrial.live_savings import routes as savings_routes
 from app.industrial.outreach_api import routes as outreach_routes
 from app.industrial.procurement import routes as procurement_routes
@@ -319,6 +320,7 @@ def create_router(
     if settings.industrial_live:
         router.include_router(data_routes(session, origin, establish, settings))
         router.include_router(mail_routes(session, origin, settings))
+        router.include_router(model_review_routes(session, origin, throttle, settings))
         router.include_router(savings_routes(session, origin))
     else:
         router.include_router(procurement_routes(session, origin))

@@ -1,0 +1,89 @@
+name: Verify Pusula
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libglib2.0-0t64
+          python -m pip install uv==0.11.21
+          uv sync --locked
+      - name: Start disposable PostgreSQL
+        run: |
+          uv run --locked python -m app.industrial.local init-env
+          docker compose -f ../compose.yaml --env-file .env.industrial up -d --wait
+      - name: Test backend on PostgreSQL
+        env:
+          PUSULA_PG_TESTS: "1"
+        run: uv run --locked pytest -q
+      - name: Stop test database
+        if: always()
+        run: |
+          if [ -f .env.industrial ]; then
+            docker compose -f ../compose.yaml --env-file .env.industrial down -v
+          fi
+
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUSULA_TEST_ORIGIN: https://localhost:8443
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Configure isolated deployment
+        run: |
+          umask 077
+          python - <<'PY'
+          import secrets
+          from pathlib import Path
+          with Path(".env").open("w") as stream:
+              stream.write("PUSULA_PG_ADMIN_PASSWORD=" + secrets.token_hex(24) + "\n")
+              stream.write("PUSULA_PG_APP_PASSWORD=" + secrets.token_hex(24) + "\n")
+              stream.write("OPENROUTER_API_KEY=\n")
+          with Path(".delivery-test-password").open("w") as stream:
+              stream.write(secrets.token_hex(24))
+          PY
+          python scripts/create-delivery-fixture.py .delivery-fixture
+          docker compose -f compose.live.yaml config --quiet
+      - name: Build and start clean live deployment
+        run: docker compose -f compose.live.yaml up -d --build --wait
+      - name: Register a disposable live account
+        run: |
+          printf '%s\n' "$(cat .delivery-test-password)" | docker compose -f compose.live.yaml run \
+            --rm --no-deps -T -v "$PWD/.delivery-fixture:/fixtures:ro" migrate \
+            onboard --manifest /fixtures/pilot.json --file /fixtures/records.csv
+      - name: Verify browser mode isolation
+        working-directory: frontend
+        run: |
+          export PUSULA_TEST_PASSWORD="$(cat ../.delivery-test-password)"
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:delivery
+      - name: Show logs after failure
+        if: failure()
+        run: docker compose -f compose.live.yaml logs --tail=100
+      - name: Stop delivery stack
+        if: always()
+        run: docker compose -f compose.live.yaml down -v

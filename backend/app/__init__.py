@@ -1,1 +1,1 @@
-"""Mihenk's local procurement API."""
+"""Pusula procurement API."""

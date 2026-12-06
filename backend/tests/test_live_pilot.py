@@ -1,8 +1,10 @@
+import json
 import os
 from datetime import date, timedelta
 
 import pytest
 from app.config import Settings
+from app.industrial import model_io
 from app.industrial.communication import DeliveryFailure, InboxPage, Inbound, Outbound
 from app.industrial.data_gateway import RestErpConnector, Snapshot
 from app.industrial.erp_contract import ERPBatch
@@ -53,6 +55,41 @@ def sign_in(client, pilot):
     response = client.post(API + "/session", json={"username": pilot.username, "password": PASSWORD})
     assert response.status_code == 204
     assert "secure" in response.headers["set-cookie"].lower()
+
+
+@pytest.mark.skipif(os.getenv("PUSULA_PG_TESTS") != "1", reason="requires PostgreSQL")
+def test_live_model_review_requires_live_session_and_confirmation(pg, monkeypatch):
+    pilot, _ = fixture_account(pg, "model-review")
+    sent = []
+
+    def provider(source, secret, body, transport):
+        sent.append(body)
+        assert source.model == model_io.GLIMMER and secret.get_secret_value() == "test-key"
+        arguments = {"code": "MK-1042", "quantity": 100, "unitPrice": "19.20", "currency": "TRY",
+                     "action": "extract_quote", "missingField": None}
+        response = {"choices": [{"message": {"tool_calls": [{
+            "type": "function", "function": {"name": "record_supplier_quote", "arguments": json.dumps(arguments)},
+        }]}}]}
+        return 200, json.dumps(response).encode()
+
+    monkeypatch.setattr(model_io, "post", provider)
+    settings = config_for(pg, industrial_model_review=True, openrouter_api_key="test-key")
+    with TestClient(create_app(settings), base_url=ORIGIN) as client:
+        endpoint = API + "/model-review"
+        excerpt = "MK-1042, 100 adet, birim fiyat 19.20 TRY"
+        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 401
+        sign_in(client, pilot)
+        assert client.get(endpoint).json() == {"enabled": True}
+        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": False}).status_code == 422
+        client.cookies.set("pusula_view", "demo")
+        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 403
+        assert not sent
+        client.cookies.delete("pusula_view")
+        result = client.post(endpoint, json={"excerpt": excerpt, "confirmed": True})
+        assert result.status_code == 200, result.json()
+        assert result.json()["terms"]["unitPrice"] == "19.20"
+        assert "action" not in result.json()["terms"]
+        assert len(sent) == 1
 
 
 def test_live_requires_secure_configuration():

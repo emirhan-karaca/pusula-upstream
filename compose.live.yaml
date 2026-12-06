@@ -1,0 +1,80 @@
+name: pusula-live
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pusula
+      POSTGRES_USER: pusula_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [pg_admin]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pusula_owner -d pusula"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    image: pusula-backend:local
+    build: ./backend
+    command: [migrate]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    secrets: [pg_admin, pg_app]
+  api:
+    image: pusula-backend:local
+    build: ./backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      INDUSTRIAL_LIVE: "true"
+      INDUSTRIAL_SECURE_COOKIE: "true"
+      INDUSTRIAL_DEMO_AUTH: "false"
+      INDUSTRIAL_MODEL_REVIEW: "true"
+      CORS_ORIGINS: '["https://localhost:${PUSULA_HTTPS_PORT:-8443}"]'
+    secrets: [pg_app, openrouter_api_key]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8200/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  web:
+    build: ./frontend
+    environment:
+      INDUSTRIAL_DATA_MODE: live
+      INDUSTRIAL_API_BASE_URL: /
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/industrial/briefing').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  gateway:
+    image: caddy:2-alpine
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PUSULA_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pg_data:
+  caddy_data:
+  caddy_config:
+
+secrets:
+  pg_admin:
+    environment: PUSULA_PG_ADMIN_PASSWORD
+  pg_app:
+    environment: PUSULA_PG_APP_PASSWORD
+  openrouter_api_key:
+    environment: OPENROUTER_API_KEY

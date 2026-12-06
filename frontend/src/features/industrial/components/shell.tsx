@@ -139,6 +139,11 @@ export function IndustrialShell({ children }: { children: ReactNode }) {
               : "Çalışma alanı açılıyor"}
           </span>
           <small>{mode === "mock" ? "DEMO · SENTETİK" : w?.foundation?.dataset === "live" ? "CANLI PİLOT" : "API MODU"}</small>
+          <form method="post" action={mode === "mock" ? "/industrial/mode?view=live" : "/industrial/mode?view=demo"} className="ix-mode-form">
+            <button type="submit" className="ix-session-end ix-mode-switch" disabled={busy}>
+              {mode === "mock" ? "Canlı sürüme geç" : "Demo sürüme geç"}
+            </button>
+          </form>
           {w?.foundation && (
             <button type="button" disabled={busy} className="ix-session-end" onClick={() => void logout()}>
               Çıkış

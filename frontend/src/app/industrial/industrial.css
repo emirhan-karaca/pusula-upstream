@@ -1286,6 +1286,18 @@
   font-size: 12px;
   white-space: nowrap;
 }
+.ix-mode-form { flex: none; }
+.ix-mode-switch {
+  border: 1px solid var(--ix-line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: white;
+}
+.ix-mode-switch:hover { color: var(--ix-ink); }
+@media (max-width: 480px) {
+  .ix-strip > b, .ix-strip > span { display: none; }
+  .ix-mode-form { margin-inline-start: auto; }
+}
 .ix-live-funnel {
   display: grid;
   gap: 8px;

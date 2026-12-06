@@ -9,6 +9,7 @@ import { Action, Badge, Go, Grid, Modal, PageHead, Panel, WorkspaceScreen } from
 import { Evidence } from "../components/evidence";
 import { DecisionWorkspace } from "../components/decision-workspace";
 import { LiveMail } from "../components/live-mail";
+import { LiveModelReview } from "../components/live-model-review";
 
 function Order({ w, close }: { w: Workspace; close: () => void }) {
   const { mode, run, busy } = useIndustrial();
@@ -340,7 +341,8 @@ function SelectedOffers() {
       {(w) =>
         w.foundation?.dataset === "live" ? (
           <><PageHead label="CANLI TEKLİFLER" title="Tedarikçilerin bildirdiği koşullar" />
-            <LiveMail key={campaign ?? w.rfq.id} w={w} campaign={campaign ?? undefined} offerView /></>
+            <LiveMail key={campaign ?? w.rfq.id} w={w} campaign={campaign ?? undefined} offerView />
+            <LiveModelReview /></>
         ) : w.foundation ? (
           <DecisionWorkspace key={(campaign || w.rfq.id) + ":" + (offer ?? "")} campaign={campaign || w.rfq.id} focusOffer={offer ?? undefined} />
         ) : (
