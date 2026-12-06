@@ -60,4 +60,39 @@ flowchart LR
 | Meta Muse Voice | Onaylanan Türkçe veya İngilizce WAV ekini yazıya döker. Muse Glimmer, ham dökümden alan ve kaynak alıntısı önerir. Pusula her öneriyi bağımsız olarak doğrular. |
 | Docker Compose, Caddy, GitHub Actions, Playwright | Tekrarlanabilir HTTPS kurulumu, backend testleri ve canlı/demo geçiş kontrolü |
 
-Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında. GitHub Actions, müşteri bilgisi ve ücretli model anahtarı kullanmadan tek kullanımlık bir işletmeyle iki modu doğrular.
+### Sesli teklif incelemesi
+
+```mermaid
+flowchart LR
+    A[Tedarikçi WAV eki] --> B[Planlamacı onayı ve bütçe rezervasyonu]
+    B --> V[Meta Muse Voice · ham döküm]
+    V --> H[Ham döküm ve kaynak kayıt]
+    H --> G[Meta Muse Glimmer · alan ve kaynak alıntısı önerisi]
+    H --> D[Bağımsız Türkçe ve İngilizce doğrulama]
+    G --> D
+    D --> E[Kaynak alıntılı bulgu veya teyit bekleyen alan]
+    E --> P[Planlamacı incelemesi]
+```
+
+Muse Voice ham dökümü saklar. Muse Glimmer miktar, fiyat, termin ve vade gibi alanlara aday değer ve kaynak alıntısı önerir. Pusula her alanı döküme karşı ayrı ayrı doğrular. Glimmer’ın atladığı açık ifadeler **Kuralla doğrulandı** etiketiyle gösterilir. “4–5 gün” gibi aralıklar, çelişkiler ve kaynağı eksik değerler teyide kalır. İnceleme sipariş oluşturmaz.
+
+## Benchmark ve doğruluk sınırları
+
+Dört sentetik konuşmacının Türkçe ve İngilizce tekliflerini 16 ve 24 kHz’de karşılaştırdık. Önceki 10 WAV dosyasını aynı baytlarla tekrar kullandık ve iki yeni aralık örneği ekledik. OpenRouter üzerinden **12 Muse Voice ve 12 Muse Glimmer çağrısı** tamamlandı. Sağlayıcının bildirdiği toplam maliyet **0,01550598 USD** oldu. Test bütçesi **0,10 USD** idi.
+
+| Örnekler | Önceki akış | Gerçek sağlayıcı koşusu | Son doğrulayıcı |
+| --- | ---: | ---: | ---: |
+| Türkçe teklifler | 6/12 | 5/12 | **8/12** |
+| İngilizce teklifler | 0/12 | 7/12 | **10/12** |
+| Eski kısa ses kaydı | 0/2 | 0/2 | **0/2** |
+| İki yeni aralık örneği | — | 7/8 | **8/8** |
+
+Tablo beklenen ticari alanlardan doğru çıkarılanları sayar. **Son doğrulayıcı** sütunu, son kuralların kaydedilmiş gerçek sağlayıcı yanıtlarına ek API çağrısı olmadan yeniden uygulanmasıyla ölçüldü. İki yeni örnekte de 4–5 günlük aralık kaynak alıntısıyla teyide bırakıldı.
+
+Eski 1,10 saniyelik kaydın vadesi hem 16 hem 24 kHz’de yanlış çözüldü. Bu iyileştirme ham ses tanıma hatasını gidermez. Dökümde fiyatın, miktarın veya vadenin dayanağı kaybolursa alan teyide kalır. Sonuçlar küçük, sentetik bir örnekleme ve OpenRouter yoluna dayanır. Gerçek telefon görüşmeleri, arka plan gürültüsü ve farklı aksanlar bu testin kapsamı dışındadır.
+
+## Doğrulama
+
+Teslim dalında 210 backend testi geçti. Paket, PostgreSQL yedekleme ve geri yüklemeyi de kapsar. GitHub Actions temiz Docker kurulumunu, HTTPS üzerinden canlı oturumu ve canlı/demo izolasyonunu doğrular. Lint, tip denetimi, bağımlılık taraması ve Git geçmişinde gizli anahtar taraması aynı koşuda çalışır. [Teslim doğrulamaları](https://github.com/erenayd58/pusula/actions/workflows/verify.yml)
+
+Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında.
