@@ -24,7 +24,12 @@ from app.industrial.forecast import HISTORY_DAYS, Forecast
 from app.industrial.outreach_reader import outreach_counts
 from app.industrial.store import Identity, records_for, rows_for
 
-SOURCE_NAMES = {"synthetic": "Sentetik ERP", "excel_csv": "Excel / CSV", "erp_live": "ERP bağlantısı"}
+SOURCE_NAMES = {
+    "synthetic": "Sentetik ERP",
+    "excel_csv": "Excel / CSV",
+    "erp_live": "ERP bağlantısı",
+    "muse_quote": "Muse 5+1 Teklif",
+}
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 DATETIME_MIN = datetime.min.replace(tzinfo=UTC)
 BUSINESS_EVENTS = {

@@ -2,6 +2,7 @@ export const screens = {
   briefing: "Bugün",
   inventory: "Stoklar",
   sourcing: "Tedarik arama",
+  recommend: "Muse 5+1 Öneri",
   offers: "Teklif karşılaştır",
   suppliers: "Firma rehberi",
   documents: "Belgeler",
