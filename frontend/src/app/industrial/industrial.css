@@ -1407,6 +1407,45 @@
 .ix-file-picker { position: relative; cursor: pointer; overflow: hidden; }
 .ix-file-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .ix-file-picker:focus-within { outline: 2px solid var(--ix-blue); outline-offset: 3px; }
+.ix-muse-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.ix-muse-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ix-sub);
+}
+.ix-muse-field :is(input, select) {
+  border: 1px solid var(--ix-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+  color: var(--ix-ink);
+  font-size: 14px;
+}
+.ix-muse-prob {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+.ix-muse-prob-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ix-soft);
+  overflow: hidden;
+}
+.ix-muse-prob-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ix-blue);
+}
 @media (min-width: 1550px) {
   .ix-sidebar { width: clamp(240px, 14vw, 270px); }
   .ix-rail { width: clamp(340px, 20.5vw, 397px); }

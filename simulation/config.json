@@ -1,0 +1,155 @@
+{
+  "genel": {
+    "_aciklama": "Simülasyon süresi, aktör sayıları ve tekrar üretilebilirlik tohumu",
+    "gun_sayisi": 180,
+    "kobi_sayisi": 100,
+    "tedarikci_sayisi": 18,
+    "urun_sayisi": 20,
+    "ikiz_piyasa_aktif": true,
+    "seed": 42
+  },
+  "sistem_katilim": {
+    "_aciklama": "Piyasadaki KOBİ'lerin sisteme dahil olma oranı (0.0 - 1.0); tüm tedarikçiler ortaktır",
+    "sistem_kobi_orani": 0.4
+  },
+  "cografya": {
+    "_aciklama": "Tedarikçi servis yarıçapı (km) ve bölgesel konum sapması",
+    "min_radius_km": 80.0,
+    "max_radius_km": 260.0,
+    "tedarikci_konum_jitter_deg": 0.1,
+    "kobi_konum_jitter_deg": 0.12
+  },
+  "fatura_veritabani": {
+    "_aciklama": "Başlangıçta 0 kayıtlı fatura veri tabanı, 5+1 keşif slotu ve canlı teklif / stok-yok geri bildirimi",
+    "fatura_gecerlilik_gun": 45,
+    "kesif_slot_aktif": true,
+    "kesif_slot_sayisi": 1,
+    "kesif_bos_db_olasiligi": 0.25,
+    "teklif_geri_bildirimi_aktif": true,
+    "stok_yok_sogutma_gun": 4
+  },
+  "enflasyon_ve_maliyet": {
+    "_aciklama": "Yıllık enflasyon, ortak makro şok, ortalamaya dönüş ve başlangıç ürün maliyet aralığı",
+    "yillik_enflasyon": 0.45,
+    "gunluk_maliyet_volatilitesi": 0.004,
+    "ortak_makro_sok_payi": 0.7,
+    "maliyet_ortalamaya_donus_hizi": 0.002,
+    "gunluk_sok_min": -0.05,
+    "gunluk_sok_max": 0.08,
+    "urun_baz_maliyet_min_tl": 25.0,
+    "urun_baz_maliyet_max_tl": 180.0,
+    "tedarikci_maliyet_sapma_min": 0.85,
+    "tedarikci_maliyet_sapma_max": 1.15
+  },
+  "dinamik_fiyatlama": {
+    "_aciklama": "Eşik değerli dinamik arz-talep fiyatlama ve rakip fiyatına uyum",
+    "sozlesme_periyodu": 30,
+    "maliyet_esigi": 0.08,
+    "talep_penceresi_gun": 7,
+    "hedef_kar_marji_min": 0.18,
+    "hedef_kar_marji_max": 0.32,
+    "min_kar_marji": 0.05,
+    "arz_talep_orani_min": 0.75,
+    "arz_talep_orani_max": 1.45,
+    "arz_talep_esneklik_ussu": 0.25,
+    "rekabet_uyum_hizi": 0.2
+  },
+  "tedarikci_kapasite_ve_stok": {
+    "_aciklama": "Tedarikçi ürün çeşitliliği, kapasite ve dinamik üretim kısma eşikleri",
+    "tedarikci_min_urun_orani": 0.45,
+    "tedarikci_max_urun_orani": 0.75,
+    "min_gunluk_kapasite": 60.0,
+    "kapasite_talep_carpani_min": 2.4,
+    "kapasite_talep_carpani_max": 3.1,
+    "max_stok_gun_sayisi": 30.0,
+    "baslangic_stok_gun_min": 12.0,
+    "baslangic_stok_gun_max": 16.0,
+    "dinamik_uretim_alt_stok_gun": 8.0,
+    "dinamik_uretim_ust_stok_gun": 16.0
+  },
+  "ticari_kosullar": {
+    "_aciklama": "Teslimat süresi, gecikme, fire, MOQ ve kademeli miktar iskontosu",
+    "teslimat_suresi_min_gun": 2,
+    "teslimat_suresi_max_gun": 7,
+    "gecikme_olasiligi_min": 0.05,
+    "gecikme_olasiligi_max": 0.25,
+    "fire_orani_min": 0.005,
+    "fire_orani_max": 0.04,
+    "moq_max_birim": 35.0,
+    "kademe_1_miktar": 100.0,
+    "kademe_1_iskonto": 0.03,
+    "kademe_2_miktar": 250.0,
+    "kademe_2_iskonto": 0.06
+  },
+  "tuketim_dalgalanmasi": {
+    "_aciklama": "Günlük KOBİ tüketim dalgalanma bandı",
+    "gunluk_tuketim_dalgalanma_min": 0.9,
+    "gunluk_tuketim_dalgalanma_max": 1.1
+  },
+  "kobi_davranisi_sistem_ici": {
+    "_aciklama": "Sisteme dahil KOBİ'lerin geçiş eşiği, sadakat süresi, liste/karşılaştırma limiti ve bütçe yenileme",
+    "min_gecis_tasarruf_orani": 0.05,
+    "tedarikci_sadakat_gun": 14,
+    "sistem_liste_max_tedarikci": 6,
+    "sistem_kobi_karsilastirma_sayisi": 3,
+    "karsilastirma_dagilimi_aktif": true,
+    "karsilastirma_ort": 2.0,
+    "karsilastirma_std": 0.7,
+    "olasiliksal_secim_aktif": false,
+    "olasilik_sicaklik_T": 0.18,
+    "neural_model_yolu": "",
+    "butce_yenileme_periyodu_gun": 30,
+    "butce_enflasyon_endeksleme_aktif": true,
+    "butce_enflasyon_uyum_orani": 0.95
+  },
+  "kobi_davranisi_sistem_disi": {
+    "_aciklama": "Sisteme dahil olmayan KOBİ'lerin manuel arama sıklığı, zam tepkisi ve teklif limiti",
+    "dis_kobi_arama_periyodu_gun": 60,
+    "dis_kobi_zam_tepkisi_orani": 0.15,
+    "dis_kobi_manuel_teklif_sayisi": 2,
+    "dis_kobi_gecis_esigi": 0.08
+  },
+  "kobi_segmentleri": {
+    "_aciklama": "Küçük, orta ve büyük KOBİ'lerin dağılım payı, ürün sayısı, tüketim, depo ve bütçe çarpanları",
+    "kucuk": {
+      "pay": 0.5,
+      "min_urun": 5,
+      "max_urun": 8,
+      "gunluk_tuketim_min": 2.0,
+      "gunluk_tuketim_max": 8.0,
+      "depo_gun_min": 14.0,
+      "depo_gun_max": 20.0,
+      "yeniden_siparis_gun": 7.0,
+      "butce_carpani_min": 0.95,
+      "butce_carpani_max": 1.4
+    },
+    "orta": {
+      "pay": 0.35,
+      "min_urun": 8,
+      "max_urun": 12,
+      "gunluk_tuketim_min": 8.0,
+      "gunluk_tuketim_max": 20.0,
+      "depo_gun_min": 18.0,
+      "depo_gun_max": 25.0,
+      "yeniden_siparis_gun": 7.5,
+      "butce_carpani_min": 1.05,
+      "butce_carpani_max": 1.45
+    },
+    "buyuk": {
+      "pay": 0.15,
+      "min_urun": 10,
+      "max_urun": 15,
+      "gunluk_tuketim_min": 20.0,
+      "gunluk_tuketim_max": 45.0,
+      "depo_gun_min": 22.0,
+      "depo_gun_max": 32.0,
+      "yeniden_siparis_gun": 8.5,
+      "butce_carpani_min": 1.15,
+      "butce_carpani_max": 1.55
+    }
+  },
+  "ek_kisitlar": {
+    "_aciklama": "Şimdilik kapalı tutulan ek kısıt bayrakları",
+    "nakliye_aktif": false
+  }
+}

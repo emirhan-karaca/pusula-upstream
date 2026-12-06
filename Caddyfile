@@ -14,6 +14,11 @@ https://localhost {
 		reverse_proxy api:8200
 	}
 
+	redir /sim /sim/ permanent
+	handle_path /sim/* {
+		reverse_proxy sim:8765
+	}
+
 	handle /api/* {
 		respond 404
 	}

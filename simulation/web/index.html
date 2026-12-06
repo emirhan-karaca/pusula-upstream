@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOBİ Satın Alma Simülasyonu — Canlı Ağ & Tasarruf Stüdyosu [SENTETİK]</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0f172a;
+      --bg-card: #131f38;
+      --border: #1e293b;
+      --border-bright: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #0f172a 0%, #070b14 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .badge-synth {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    button, select, input {
+      font-family: inherit;
+      color: var(--text);
+    }
+    .btn {
+      background: #1e293b;
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #273549; border-color: #475569; }
+    .btn.primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: #03150e;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.accent {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      border-color: #22d3ee;
+      color: #031822;
+    }
+    .btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+    .select-ctrl {
+      background: #1e293b;
+      border: 1px solid var(--border-bright);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* Hero Big-Number KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 12px;
+      padding: 14px 20px 10px;
+    }
+    .kpi-card {
+      background: linear-gradient(160deg, rgba(19, 31, 56, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      opacity: 0.65;
+    }
+    .kpi-card.cyan::after { background: linear-gradient(90deg, var(--cyan), var(--indigo)); }
+    .kpi-card.amber::after { background: linear-gradient(90deg, var(--amber), var(--emerald)); }
+    .kpi-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-big {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 4px;
+      line-height: 1.05;
+    }
+    .kpi-big.emerald { color: #34d399; }
+    .kpi-big.cyan { color: #22d3ee; }
+    .kpi-big.amber { color: #fbbf24; }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-delta {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    /* Playback & Speed Bar */
+    .controls-bar {
+      margin: 0 20px 10px;
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .play-group, .speed-group, .view-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .day-badge {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #0b1222;
+      border: 1px solid var(--border-bright);
+      color: #38bdf8;
+      min-width: 118px;
+      text-align: center;
+    }
+    .speed-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .scrubber {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Main Workspace: Graph + Inspector */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      align-items: start;
+      gap: 12px;
+      padding: 0 20px 12px;
+      min-height: 580px;
+    }
+    .graph-shell {
+      position: relative;
+      background: radial-gradient(circle at center, #0e172c 0%, #070c17 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      height: 580px;
+    }
+    #graphCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #graphCanvas:active { cursor: grabbing; }
+
+    .legend-box {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text);
+    }
+    .shape-sq {
+      width: 11px; height: 11px;
+      background: #6366f1;
+      border: 1.5px solid #a5b4fc;
+      display: inline-block;
+    }
+    .shape-tri-up {
+      width: 12px; height: 11px;
+      background: #f59e0b;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      display: inline-block;
+    }
+    .shape-c {
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .color-bar {
+      height: 8px;
+      width: 130px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e11d48 0%, #fb7185 18%, #64748b 32%, #f59e0b 48%, #84cc16 66%, #10b981 84%, #06b6d4 100%);
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      height: 580px;
+      max-height: 580px;
+    }
+    .ins-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ins-block {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-weight: 600; text-align: right; }
+
+    /* Bottom Mini-Chart */
+    .chart-shell {
+      margin: 0 20px 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    #trendCanvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+    }
+
+    /* Config Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 390px;
+      max-width: 95vw;
+      background: #0f172a;
+      border-left: 1px solid var(--border-bright);
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .field input {
+      background: #070b14;
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .error-msg {
+      color: #fda4af;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* Tabs & Market Charts View */
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-group {
+      display: inline-flex;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .market-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0 20px 20px;
+    }
+    .market-view.active { display: flex; }
+    .market-grid-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+    .market-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .market-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .market-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: -0.01em;
+    }
+    .market-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .market-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #131f38;
+      border: 1px solid var(--border-bright);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-seg {
+      display: inline-flex;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-seg button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-seg button.active {
+      background: rgba(6, 182, 212, 0.22);
+      color: #67e8f9;
+    }
+    .market-canvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+    }
+    .price-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .price-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .heatmap-wrap {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #080d1a;
+    }
+    #heatmapCanvas {
+      display: block;
+      cursor: pointer;
+    }
+    .chart-tooltip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      display: none;
+      background: rgba(7, 11, 20, 0.94);
+      border: 1px solid var(--border-bright);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-variant-numeric: tabular-nums;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+      .market-grid-top { grid-template-columns: 1fr; }
+      .inspector { height: auto; max-height: none; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-big { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-title">KOBİ Satın Alma Ağı &amp; Dinamik Arz-Talep Simülasyonu</div>
+      <span class="badge-synth">SENTETİK VERİ • NAKLİYE KAPALI</span>
+      <span class="badge-synth" id="engineBadge" style="background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.4)">Motor: Yükleniyor...</span>
+    </div>
+    <div class="header-actions">
+      <select class="select-ctrl" id="engineSelect" title="Tedarikçi Seçim Motoru">
+        <option value="neural_muse">Motor: PyTorch Neural (500-Muse)</option>
+        <option value="neural_sentetik">Motor: PyTorch Neural (500-Sentetik)</option>
+        <option value="softmax">Motor: Formül Softmax (T=0.18)</option>
+        <option value="uniform">Motor: Kanonik Uniform (5+1)</option>
+      </select>
+      <button class="btn" id="btnResetZoom" title="Grafik yakınlaştırmasını sıfırla">Sıfırla (Zoom)</button>
+      <button class="btn accent" id="btnOpenConfig">⚙ Parametreler</button>
+    </div>
+  </header>
+
+  <!-- Big Number KPI Strip -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span id="kpiLabelTotal">Gerçek Net Tasarruf (İkiz Piyasa)</span>
+        <span class="pill-delta" id="kpiDailySaving">+0 TL/gün</span>
+      </div>
+      <div class="kpi-big emerald" id="kpiTotalSaving">0 TL</div>
+      <div class="kpi-sub">
+        <span id="kpiSpendInfo">Harcama: 0 TL</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span id="kpiLabelSysPct">Sistem İçi Net Tasarruf Oranı</span>
+        <span class="pill-delta" id="kpiSysShareBadge">İkiz Piyasa</span>
+      </div>
+      <div class="kpi-big emerald" id="kpiSysPct">%0.00</div>
+      <div class="kpi-sub">
+        <span id="kpiSysVsOutPct">İkiz Piyasa • Geçiş Anı: %0.00</span>
+      </div>
+    </div>
+
+    <div class="kpi-card cyan">
+      <div class="kpi-label">
+        <span>Birim Maliyet Avantajı</span>
+        <span class="pill-delta" id="kpiUnitBadge" style="background:rgba(6,182,212,0.16);color:#67e8f9">Sistemle vs Sistemsiz</span>
+      </div>
+      <div class="kpi-big cyan" id="kpiUnitAdv">%0.00</div>
+      <div class="kpi-sub">
+        <span id="kpiUnitPrices">Sistemle: 0.00 TL • Sistemsiz: 0.00 TL</span>
+      </div>
+    </div>
+
+    <div class="kpi-card amber">
+      <div class="kpi-label">
+        <span>Talep Karşılama &amp; Piyasa Fiyatı</span>
+        <span class="pill-delta" style="background:rgba(245,158,11,0.16);color:#fcd34d" id="kpiTodaySwitches">0 geçiş/gün</span>
+      </div>
+      <div class="kpi-big amber" id="kpiFillRate">%0.00</div>
+      <div class="kpi-sub">
+        <span id="kpiPriceAndSwitches">Ort. Fiyat: 0.00 TL • Öneri: 0 • Manuel: 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playback & Speed Controls -->
+  <section class="controls-bar">
+    <div class="controls-row">
+      <div class="play-group">
+        <div class="day-badge" id="dayBadge">Gün 1 / 180</div>
+        <button class="btn" id="btnRestart">⏮ Başa Al</button>
+        <button class="btn" id="btnPrev">◀ -1</button>
+        <button class="btn primary" id="btnPlayPause">▶ Başlat</button>
+        <button class="btn" id="btnNext">▶ +1</button>
+      </div>
+
+      <div class="speed-group">
+        <span style="font-size:12px;color:var(--muted);margin-right:2px;">Hız:</span>
+        <button class="btn speed-btn" data-speed="0.5">0.5x</button>
+        <button class="btn speed-btn active" data-speed="1">1x</button>
+        <button class="btn speed-btn" data-speed="2">2x</button>
+        <button class="btn speed-btn" data-speed="5">5x</button>
+        <button class="btn speed-btn" data-speed="10">10x</button>
+        <button class="btn speed-btn" data-speed="25">25x</button>
+        <button class="btn speed-btn" data-speed="50">50x</button>
+        <button class="btn speed-btn" data-speed="100">100x</button>
+        <button class="btn accent speed-btn" id="btnSpeedUp">⏩ Hızlandır</button>
+      </div>
+
+      <div class="view-group">
+        <select class="select-ctrl" id="layoutSelect" title="Yerleşim düzeni">
+          <option value="regional">Yerleşim: Bölgesel Ağ</option>
+          <option value="geo">Yerleşim: Gerçek Koordinat</option>
+        </select>
+        <button class="btn active" id="btnToggleRadius">Servis Yarıçapı: Açık</button>
+        <select class="select-ctrl" id="productSelect" title="Ürün filtresi">
+          <option value="ALL">Tüm Ürünler</option>
+        </select>
+      </div>
+    </div>
+    <input type="range" class="scrubber" id="daySlider" min="1" max="180" value="1" />
+  </section>
+
+  <nav class="view-tabs" aria-label="Görünüm Sekmeleri">
+    <div class="tab-group">
+      <button class="tab-btn active" id="tabNetworkBtn" data-tab="network">🌐 Canlı Ağ Haritası</button>
+      <button class="tab-btn" id="tabMarketBtn" data-tab="market">📊 Genel Pazar Grafikleri</button>
+    </div>
+    <span style="font-size:12px;color:var(--muted)" id="tabHintText">Gün kaydırıcısı ve Oynat kontrolleri her iki sekmede senkron çalışır</span>
+  </nav>
+
+  <div id="networkView">
+  <!-- Graph Canvas & Inspector -->
+  <section class="workspace">
+    <div class="graph-shell" id="graphShell">
+      <canvas id="graphCanvas"></canvas>
+      <div class="legend-box">
+        <div class="legend-row">
+          <span class="legend-item"><span class="shape-sq"></span> Tedarikçi</span>
+          <span class="legend-item"><span class="shape-tri-up"></span> Sistem Dışı KOBİ</span>
+        </div>
+        <div class="legend-row">
+          <span style="color:#94a3b8">Sistem İçi KOBİ:</span>
+          <span class="legend-item"><span class="shape-c" style="width:8px;height:8px"></span> Küçük</span>
+          <span class="legend-item"><span class="shape-c" style="width:13px;height:13px"></span> Orta</span>
+          <span class="legend-item"><span class="shape-c" style="width:19px;height:19px"></span> Büyük</span>
+        </div>
+        <div class="legend-row">
+          <span>Tasarruf %:</span>
+          <span class="color-bar"></span>
+          <span>-%4 ← %0 → %8+</span>
+        </div>
+        <div class="legend-row" style="font-size:11px;">
+          <span>İnce çizgi: Aktif tedarik • <span style="color:#22d3ee">Parlak mavi: Bugün sistem geçişi</span> • <span style="color:#fbbf24">Amber: Manuel geçiş</span></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <div class="ins-title">
+        <span id="insHeader">Canlı Piyasa Özeti</span>
+        <button class="btn" id="btnClearSelect" style="padding:3px 8px;font-size:11px;display:none;">Temizle</button>
+      </div>
+      <div id="insBody"></div>
+    </aside>
+  </section>
+
+  <!-- Bottom Dual Trend Chart -->
+  <section class="chart-shell">
+    <div class="chart-header">
+      <span>
+        <strong style="color:#34d399">■ Gerçek Net Tasarruf (TL)</strong> &nbsp;|&nbsp;
+        <strong style="color:#fbbf24">■ Ortalama Piyasa Fiyatı (TL)</strong> &nbsp;|&nbsp;
+        <strong style="color:#22d3ee">- - Fatura DB Kapsama (%)</strong>
+      </span>
+      <span id="chartRangeLabel">Gün 1 – 180</span>
+    </div>
+    <canvas id="trendCanvas"></canvas>
+  </section>
+  </div>
+
+  <!-- Market Charts Tab -->
+  <section class="market-view" id="marketView">
+    <div class="market-grid-top">
+      <div class="market-card">
+        <div class="market-card-head">
+          <div>
+            <div class="market-card-title">Ürün Bazlı Tedarikçi Fiyat Yarışı</div>
+            <div style="font-size:11.5px;color:var(--muted)">Seçili ürünü satan tedarikçilerin günlük fiyat çizgileri + piyasa Min–Max koridoru</div>
+          </div>
+          <div class="market-pill-group">
+            <select class="select-ctrl" id="marketProductSelect" title="Ürün seç"></select>
+            <span class="market-pill" id="priceRaceMeta">Yükleniyor...</span>
+          </div>
+        </div>
+        <canvas class="market-canvas" id="priceRaceCanvas"></canvas>
+        <div class="price-legend" id="priceRaceLegend"></div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-card-head">
+          <div>
+            <div class="market-card-title">Tedarikçi Satış Miktarı Yarışı</div>
+            <div style="font-size:11.5px;color:var(--muted)">Canlı satış sıralaması • çubuk rengi gün sonu stok doluluğunu gösterir</div>
+          </div>
+          <div class="market-pill-group">
+            <div class="mini-seg" id="salesModeGroup">
+              <button class="active" data-mode="daily">Günlük</button>
+              <button data-mode="avg7">7g Ort.</button>
+              <button data-mode="cum">Kümülatif</button>
+            </div>
+            <span class="market-pill" id="salesRaceMeta">0 br</span>
+          </div>
+        </div>
+        <canvas class="market-canvas" id="salesRaceCanvas"></canvas>
+        <div class="price-legend">
+          <span class="price-legend-item"><span class="price-dot" style="background:#10b981"></span> Stok ≥ %50</span>
+          <span class="price-legend-item"><span class="price-dot" style="background:#f59e0b"></span> Stok %20–50</span>
+          <span class="price-legend-item"><span class="price-dot" style="background:#f43f5e"></span> Stok &lt; %20 (risk)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-card-head">
+        <div>
+          <div class="market-card-title">Ürün × Tedarikçi Canlı Fiyat Matrisi (Isı Haritası)</div>
+          <div style="font-size:11.5px;color:var(--muted)">Hücreler ürünün o günkü ortalamasına göre % farkı gösterir • herhangi bir ürün satırına tıklayıp Fiyat Yarışına geçebilirsiniz</div>
+        </div>
+        <div class="market-pill-group">
+          <span class="market-pill" id="heatmapDayMeta">Gün 1</span>
+          <div class="price-legend">
+            <span>-%12 Ucuz</span>
+            <span class="color-bar" style="width:110px;background:linear-gradient(90deg, #10b981 0%, #334155 50%, #f43f5e 100%)"></span>
+            <span>+%12 Pahalı</span>
+          </div>
+        </div>
+      </div>
+      <div class="heatmap-wrap" id="heatmapWrap">
+        <canvas id="heatmapCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
+  <!-- Live Config Drawer -->
+  <div class="drawer-backdrop" id="configDrawer">
+    <div class="drawer">
+      <div class="ins-title">
+        <span>Simülasyon Parametreleri</span>
+        <button class="btn" id="btnCloseConfig" style="padding:4px 9px;">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">
+        Değerleri değiştirip Python motoruyla canlı yeniden çalıştırın.
+      </div>
+      <div class="form-grid" id="configFormGrid">
+        <label class="field">Gün Sayısı<input type="number" step="1" min="5" id="cfg_gun_sayisi" /></label>
+        <label class="field">KOBİ Sayısı<input type="number" step="1" min="5" id="cfg_kobi_sayisi" /></label>
+        <label class="field">Tedarikçi Sayısı<input type="number" step="1" min="2" id="cfg_tedarikci_sayisi" /></label>
+        <label class="field">Sistem İçi KOBİ Oranı<input type="number" step="0.05" min="0" max="1" id="cfg_sistem_kobi_orani" /></label>
+        <label class="field">Yıllık Enflasyon<input type="number" step="0.05" min="-0.5" max="3" id="cfg_yillik_enflasyon" /></label>
+        <label class="field">Geçiş Tasarruf Eşiği<input type="number" step="0.01" min="0" max="0.5" id="cfg_min_gecis_tasarruf_orani" /></label>
+        <label class="field">Sadakat Süresi (gün)<input type="number" step="1" min="0" max="90" id="cfg_tedarikci_sadakat_gun" /></label>
+        <label class="field">Liste Limiti (ted.)<input type="number" step="1" min="1" max="30" id="cfg_sistem_liste_max_tedarikci" /></label>
+        <label class="field">Karşılaştırma (ted.)<input type="number" step="1" min="1" max="15" id="cfg_sistem_kobi_karsilastirma_sayisi" /></label>
+        <label class="field">Fatura Geçerlilik (gün)<input type="number" step="5" min="1" max="365" id="cfg_fatura_gecerlilik_gun" /></label>
+        <label class="field">Rekabet Uyum Hızı<input type="number" step="0.05" min="0" max="0.8" id="cfg_rekabet_uyum_hizi" /></label>
+        <label class="field">Kademe-1 İskonto<input type="number" step="0.01" min="0" max="0.3" id="cfg_kademe_1_iskonto" /></label>
+        <label class="field">Kademe-2 İskonto<input type="number" step="0.01" min="0" max="0.4" id="cfg_kademe_2_iskonto" /></label>
+        <label class="field">Min Yarıçap (km)<input type="number" step="10" min="10" id="cfg_min_radius_km" /></label>
+        <label class="field">Max Yarıçap (km)<input type="number" step="10" min="20" id="cfg_max_radius_km" /></label>
+        <label class="field">Manuel Arama Periyodu (gün)<input type="number" step="5" min="5" max="365" id="cfg_dis_kobi_arama_periyodu_gun" /></label>
+        <label class="field">Ortak Makro Şok Payı<input type="number" step="0.05" min="0" max="1" id="cfg_ortak_makro_sok_payi" /></label>
+        <label class="field">Ortalamaya Dönüş Hızı<input type="number" step="0.0005" min="0" max="0.5" id="cfg_maliyet_ortalamaya_donus_hizi" /></label>
+        <label class="field">Tedarikçi Min Ürün Oranı<input type="number" step="0.05" min="0.05" max="1" id="cfg_tedarikci_min_urun_orani" /></label>
+        <label class="field">Tedarikçi Max Ürün Oranı<input type="number" step="0.05" min="0.05" max="1" id="cfg_tedarikci_max_urun_orani" /></label>
+        <label class="field">Bütçe Enflasyon Uyumu<input type="number" step="0.05" min="0" max="1.5" id="cfg_butce_enflasyon_uyum_orani" /></label>
+      </div>
+      <div class="error-msg" id="cfgError"></div>
+      <button class="btn primary" id="btnRunSim" style="justify-content:center;padding:10px;">Simülasyonu Yeniden Çalıştır</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SPEEDS = [0.5, 1, 2, 5, 10, 25, 50, 100];
+      const SEGMENT_RADIUS = { kucuk: 5.0, orta: 8.5, buyuk: 13.0 };
+      const WORLD_W = 1000;
+      const WORLD_H = 600;
+      const WORLD_PAD = 48;
+      const CITY_ANCHORS = {
+        "İstanbul (Avrupa)": { x: 0.24, y: 0.28 },
+        "İstanbul (Anadolu)": { x: 0.42, y: 0.30 },
+        "Kocaeli": { x: 0.58, y: 0.34 },
+        "Bursa": { x: 0.40, y: 0.58 },
+        "İzmir": { x: 0.22, y: 0.78 },
+        "Ankara": { x: 0.78, y: 0.56 },
+      };
+
+      const state = {
+        data: null,
+        currentDayIdx: 0, // 0-based -> Gün 1
+        playing: false,
+        speed: 1,
+        lastTickMs: 0,
+        accumDays: 0,
+        layout: "regional",
+        showRadius: true,
+        productFilter: "ALL",
+        hovered: null, // { type: "sme" | "sup", idx: number }
+        selected: null,
+        cam: { x: 0, y: 0, zoom: 1 },
+        dragging: false,
+        dragMoved: false,
+        dragStart: { x: 0, y: 0, camX: 0, camY: 0 },
+        nodePos: { smes: [], sups: [] },
+        edgeSnapshots: [], // cached per-day edge maps on demand
+        activeTab: "network",
+        marketBundle: null,
+        marketLoading: false,
+        marketProduct: "",
+        salesMode: "daily",
+        priceHoverDay: null,
+        salesHoverIdx: null,
+        heatHover: null,
+        salesRowsCache: [],
+        heatLayoutCache: null,
+      };
+
+      const fmtTL = (v) =>
+        new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(v)) + " TL";
+      const fmtTL2 = (v) =>
+        new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) + " TL";
+      const fmtPct = (v) => "%" + Number(v).toFixed(2);
+
+      function lerpColor(c1, c2, t) {
+        const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+        const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+        const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Smooth color ramp for SME saving %: <=-4% crimson -> -1% rose -> 0% slate -> 1% amber -> 3% lime -> 5% emerald -> 8%+ cyan
+      function savingColor(pct) {
+        const p = Number(pct) || 0;
+        const stops = [
+          [-4.0, [225, 29, 72]],
+          [-1.0, [251, 113, 133]],
+          [0.0, [100, 116, 139]],
+          [1.0, [245, 158, 11]],
+          [3.0, [132, 204, 22]],
+          [5.0, [16, 185, 129]],
+          [8.0, [6, 182, 212]],
+        ];
+        if (p <= -4.0) return "rgb(225,29,72)";
+        if (p >= 8.0) return "rgb(6,182,212)";
+        for (let i = 0; i < stops.length - 1; i++) {
+          const [p0, c0] = stops[i];
+          const [p1, c1] = stops[i + 1];
+          if (p >= p0 && p <= p1) {
+            return lerpColor(c0, c1, (p - p0) / (p1 - p0));
+          }
+        }
+        return "rgb(100,116,139)";
+      }
+
+      function fitCamera() {
+        const shell = document.getElementById("graphShell");
+        const cw = Math.max(200, shell.clientWidth);
+        const ch = Math.max(200, shell.clientHeight);
+        const zoom = Math.min(cw / WORLD_W, ch / WORLD_H) * 0.96;
+        state.cam = {
+          x: (cw - WORLD_W * zoom) / 2,
+          y: (ch - WORLD_H * zoom) / 2,
+          zoom,
+        };
+      }
+
+      function computeLayouts() {
+        if (!state.data) return;
+        const pad = WORLD_PAD;
+        const w = WORLD_W - pad * 2;
+        const h = WORLD_H - pad * 2;
+        const sups = state.data.suppliers;
+        const smes = state.data.smes;
+
+        if (state.layout === "geo") {
+          const allPts = [...sups, ...smes];
+          let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+          for (const p of allPts) {
+            if (p.lat < minLat) minLat = p.lat;
+            if (p.lat > maxLat) maxLat = p.lat;
+            if (p.lon < minLon) minLon = p.lon;
+            if (p.lon > maxLon) maxLon = p.lon;
+          }
+          const spanLat = Math.max(0.5, maxLat - minLat);
+          const spanLon = Math.max(0.5, maxLon - minLon);
+
+          state.nodePos.sups = sups.map((s) => ({
+            x: pad + ((s.lon - minLon) / spanLon) * w,
+            y: pad + (1 - (s.lat - minLat) / spanLat) * h,
+            pxPerKm: Math.min(w / (spanLon * 85), h / (spanLat * 111)),
+          }));
+          state.nodePos.smes = smes.map((k) => ({
+            x: pad + ((k.lon - minLon) / spanLon) * w,
+            y: pad + (1 - (k.lat - minLat) / spanLat) * h,
+          }));
+        } else {
+          // Deterministic clean regional cluster layout
+          const citySups = {};
+          sups.forEach((s, idx) => {
+            (citySups[s.city] = citySups[s.city] || []).push(idx);
+          });
+          const citySmes = {};
+          smes.forEach((k, idx) => {
+            (citySmes[k.city] = citySmes[k.city] || []).push(idx);
+          });
+
+          const supPos = new Array(sups.length);
+          const smePos = new Array(smes.length);
+          const scaleBase = Math.min(w, h);
+
+          for (const [city, anchor] of Object.entries(CITY_ANCHORS)) {
+            const cx = pad + anchor.x * w;
+            const cy = pad + anchor.y * h;
+            const sList = citySups[city] || [];
+            const kList = citySmes[city] || [];
+
+            const rSup = scaleBase * 0.068;
+            sList.forEach((sIdx, i) => {
+              const ang = (2 * Math.PI * i) / Math.max(1, sList.length) - Math.PI / 2;
+              supPos[sIdx] = {
+                x: cx + Math.cos(ang) * rSup,
+                y: cy + Math.sin(ang) * rSup,
+                pxPerKm: scaleBase * 0.00055,
+              };
+            });
+
+            kList.forEach((kIdx, i) => {
+              const ring = i < 9 ? 0 : 1;
+              const ringIdx = ring === 0 ? i : i - 9;
+              const ringCount = ring === 0 ? Math.min(9, kList.length) : Math.max(1, kList.length - 9);
+              const rKobi = scaleBase * (ring === 0 ? 0.118 : 0.162);
+              const ang = (2 * Math.PI * ringIdx) / ringCount + ring * 0.35;
+              smePos[kIdx] = {
+                x: cx + Math.cos(ang) * rKobi,
+                y: cy + Math.sin(ang) * rKobi,
+              };
+            });
+          }
+          // Fallback for any unexpected city name
+          sups.forEach((s, idx) => {
+            if (!supPos[idx]) supPos[idx] = { x: pad + w * 0.5, y: pad + h * 0.5, pxPerKm: 0.4 };
+          });
+          smes.forEach((k, idx) => {
+            if (!smePos[idx]) smePos[idx] = { x: pad + w * 0.5, y: pad + h * 0.5 };
+          });
+
+          state.nodePos.sups = supPos;
+          state.nodePos.smes = smePos;
+        }
+      }
+
+      // Reconstruct active SME->Supplier edges and today's switches up to dayIdx
+      function getDayNetworkState(dayIdx) {
+        const d = state.data;
+        const supIndexById = {};
+        d.suppliers.forEach((s, idx) => (supIndexById[s.id] = idx));
+
+        const activeEdges = d.smes.map((sme) => ({ ...sme.initial_edges }));
+        for (let i = 0; i <= dayIdx; i++) {
+          const updates = d.days[i].edge_updates;
+          for (const [smeIdx, urun, newTedId] of updates) {
+            activeEdges[smeIdx][urun] = newTedId;
+          }
+        }
+        const todaySwitches = new Map(); // "smeIdx|supIdx" -> "sys" | "manual"
+        for (const [smeIdx, urun, newTedId, kind] of d.days[dayIdx].edge_updates) {
+          if (state.productFilter !== "ALL" && urun !== state.productFilter) continue;
+          const sIdx = supIndexById[newTedId];
+          if (sIdx !== undefined) todaySwitches.set(`${smeIdx}|${sIdx}`, kind);
+        }
+        return { activeEdges, todaySwitches, supIndexById };
+      }
+
+      function updateUIForDay() {
+        if (!state.data) return;
+        const day = state.data.days[state.currentDayIdx];
+        const k = day.kpis;
+        const totalDays = state.data.days.length;
+
+        document.getElementById("dayBadge").textContent = `Gün ${day.gun} / ${totalDays}`;
+        const slider = document.getElementById("daySlider");
+        slider.max = String(totalDays);
+        slider.value = String(day.gun);
+
+        const useTwin = Boolean(k.ikiz_aktif);
+        const totalSav = useTwin ? k.ikiz_sis_net_tasarruf_tl : k.toplam_tasarruf_tl;
+        const dailySav = useTwin ? k.ikiz_gunluk_net_tasarruf_tl : k.gunluk_tasarruf_tl;
+        document.getElementById("kpiLabelTotal").textContent = useTwin
+          ? "Gerçek Net Tasarruf (İkiz Piyasa)"
+          : "Toplam Tasarruf (Kümülatif)";
+        document.getElementById("kpiTotalSaving").textContent = fmtTL(totalSav);
+        const pillDaily = document.getElementById("kpiDailySaving");
+        pillDaily.textContent = `${dailySav >= 0 ? "+" : ""}${fmtTL(dailySav)}/gün`;
+        pillDaily.style.background = dailySav < 0 ? "rgba(244, 63, 94, 0.16)" : "rgba(16, 185, 129, 0.16)";
+        pillDaily.style.color = dailySav < 0 ? "#fda4af" : "#6ee7b7";
+        document.getElementById("kpiSpendInfo").textContent = useTwin
+          ? `Gerçek Harcama: ${fmtTL(k.toplam_harcama_tl)} • Geçiş Anı: ${fmtTL(k.toplam_tasarruf_tl)}`
+          : `Gerçek Harcama: ${fmtTL(k.toplam_harcama_tl)}`;
+
+        document.getElementById("kpiLabelSysPct").textContent = useTwin
+          ? "Sistem İçi Net Tasarruf Oranı"
+          : "Sistem İçi Tasarruf Oranı";
+        document.getElementById("kpiSysShareBadge").textContent = useTwin ? "İkiz Piyasa" : "İçi vs Dışı";
+        document.getElementById("kpiSysPct").textContent = fmtPct(useTwin ? k.ikiz_sis_oran_pct : k.sistem_ici_oran_pct);
+        document.getElementById("kpiSysVsOutPct").textContent = useTwin
+          ? `Geçiş Anı İçi: ${fmtPct(k.sistem_ici_oran_pct)} • Dışı: ${fmtPct(k.sistem_disi_oran_pct)}`
+          : `İçi: ${fmtTL(k.sistem_ici_tasarruf_tl)} • Dışı: ${fmtPct(k.sistem_disi_oran_pct)}`;
+
+        document.getElementById("kpiUnitBadge").textContent = useTwin ? "Sistemle vs Sistemsiz" : "Sistem İçi vs Dışı";
+        document.getElementById("kpiUnitAdv").textContent = fmtPct(useTwin ? k.ikiz_birim_avantaj_pct : k.birim_avantaj_pct);
+        document.getElementById("kpiUnitPrices").textContent = useTwin
+          ? `Sistemle: ${k.sistem_ici_birim_tl.toFixed(2)} TL • Sistemsiz: ${k.ikiz_sistem_yok_birim_tl.toFixed(2)} TL`
+          : `İçi: ${k.sistem_ici_birim_tl.toFixed(2)} TL • Dışı: ${k.sistem_disi_birim_tl.toFixed(2)} TL`;
+
+        document.getElementById("kpiFillRate").textContent = fmtPct(k.fill_rate_pct);
+        document.getElementById("kpiTodaySwitches").textContent = `${k.bugun_gecis_sayisi} geçiş bugün`;
+        const dbCov = k.db_kapsama_pct !== undefined ? ` • DB: %${Number(k.db_kapsama_pct).toFixed(0)} (${k.fatura_sayisi_cum || 0} fat.)` : "";
+        document.getElementById("kpiPriceAndSwitches").textContent =
+          `Fiyat: ${k.ort_fiyat_tl.toFixed(2)} TL • Öneri: ${k.oneri_gecis_cum} • Manuel: ${k.manuel_gecis_cum}${dbCov}`;
+
+        renderInspector(day);
+        if (state.activeTab === "network") {
+          drawGraph();
+          drawTrendChart();
+        } else {
+          drawAllMarketCharts();
+        }
+      }
+
+      function renderInspector(day) {
+        const header = document.getElementById("insHeader");
+        const body = document.getElementById("insBody");
+        const clearBtn = document.getElementById("btnClearSelect");
+        const target = state.selected || state.hovered;
+
+        if (!target) {
+          clearBtn.style.display = "none";
+          header.textContent = `Canlı Piyasa Özeti (Gün ${day.gun})`;
+          const k = day.kpis;
+          const summary = state.data.summary;
+          let html = `
+            <div class="ins-block">
+              <div class="kv"><span>Sistem İçi / Dışı KOBİ</span><span>${summary.sistem_kobi_sayisi} / ${summary.sistem_disi_kobi_sayisi}</span></div>
+              <div class="kv"><span>Toplam Tedarikçi</span><span>${summary.tedarikci_sayisi}</span></div>
+              <div class="kv"><span>Ort. Piyasa Fiyatı</span><span>${k.ort_fiyat_tl.toFixed(2)} TL</span></div>
+              <div class="kv"><span>Ort. Birim Maliyet</span><span>${k.ort_maliyet_tl.toFixed(2)} TL</span></div>
+              <div class="kv"><span>Toplam Stockout Olayı</span><span>${k.stockout_cum}</span></div>
+            </div>
+            <div class="ins-block">
+              <div style="font-weight:700;color:#e2e8f0;margin-bottom:2px;">Fatura Veri Tabanı (Başlangıç: 0)</div>
+              <div class="kv"><span>DB Kapsama Oranı</span><span style="color:#22d3ee">%${Number(k.db_kapsama_pct || 0).toFixed(1)}</span></div>
+              <div class="kv"><span>Yüklenen Fatura</span><span>${k.fatura_sayisi_cum || 0}</span></div>
+              <div class="kv"><span>Bayat Veri Sürprizi</span><span>${k.bayat_surpriz_cum || 0}</span></div>
+            </div>
+            <div class="ins-block">
+              <div style="font-weight:700;color:#e2e8f0;margin-bottom:2px;">Sistem İçi vs Dışı Tasarruf</div>
+              <div class="kv"><span>Sistem İçi Tasarruf</span><span style="color:#34d399">${fmtTL(k.sistem_ici_tasarruf_tl)} (${fmtPct(k.sistem_ici_oran_pct)})</span></div>
+              <div class="kv"><span>Sistem Dışı Tasarruf</span><span style="color:#fbbf24">${fmtTL(k.sistem_disi_tasarruf_tl)} (${fmtPct(k.sistem_disi_oran_pct)})</span></div>
+              <div class="kv"><span>Öneriyle Geçiş</span><span>${k.oneri_gecis_cum}</span></div>
+              <div class="kv"><span>Manuel Geçiş</span><span>${k.manuel_gecis_cum}</span></div>
+            </div>
+            <div class="ins-block" style="font-size:11.5px;color:var(--muted);">
+              Grafikte herhangi bir <strong style="color:#fff">daire/üçgen (KOBİ)</strong> veya <strong style="color:#fff">kare (Tedarikçi)</strong> üzerine gelin ya da tıklayın.
+            </div>
+          `;
+          body.innerHTML = html;
+          return;
+        }
+
+        clearBtn.style.display = state.selected ? "inline-flex" : "none";
+        if (target.type === "sme") {
+          const sme = state.data.smes[target.idx];
+          const sFrame = day.smes[target.idx]; // [pct, cum_sav, cum_spend, sys_sw, man_sw, ikiz_pct, ikiz_sav]
+          const segLabels = { kucuk: "Küçük KOBİ", orta: "Orta KOBİ", buyuk: "Büyük KOBİ" };
+          const hasTwin = Boolean(day.kpis.ikiz_aktif) && sFrame.length >= 7;
+          header.textContent = `${sme.id} Detayı`;
+          body.innerHTML = `
+            <div class="ins-block">
+              <div class="kv"><span>Tür / Segment</span><span>${segLabels[sme.segment] || sme.segment}</span></div>
+              <div class="kv"><span>Şehir</span><span>${sme.city}</span></div>
+              <div class="kv"><span>Üyelik</span><span style="color:${sme.in_system ? "#34d399" : "#94a3b8"}">${sme.in_system ? "Sistem İçi" : "Sistem Dışı"}</span></div>
+              <div class="kv"><span>Başlangıç Aylık Bütçe</span><span>${fmtTL(sme.budget)}</span></div>
+              <div class="kv"><span>Sepet Ürün Sayısı</span><span>${Object.keys(sme.initial_edges).length} ürün</span></div>
+            </div>
+            <div class="ins-block">
+              ${hasTwin ? `
+              <div class="kv"><span>İkiz Piyasa Net Oran</span><span style="color:${sFrame[5] < 0 ? "#fb7185" : sFrame[5] === 0 ? "#94a3b8" : "#34d399"};font-size:15px;">${fmtPct(sFrame[5])}</span></div>
+              <div class="kv"><span>İkiz Piyasa Net Tasarruf</span><span style="color:${sFrame[6] < 0 ? "#fb7185" : sFrame[6] === 0 ? "#94a3b8" : "#34d399"}">${fmtTL2(sFrame[6])}</span></div>
+              ` : ""}
+              <div class="kv"><span>Geçiş Anı Farkı Oranı</span><span style="color:${hasTwin ? "#cbd5e1" : "#34d399"}">${fmtPct(sFrame[0])}</span></div>
+              <div class="kv"><span>Geçiş Anı Farkı</span><span>${fmtTL2(sFrame[1])}</span></div>
+              <div class="kv"><span>Toplam Harcama</span><span>${fmtTL2(sFrame[2])}</span></div>
+              <div class="kv"><span>Öneriyle Geçiş</span><span>${sFrame[3]}</span></div>
+              <div class="kv"><span>Manuel Geçiş</span><span>${sFrame[4]}</span></div>
+            </div>
+          `;
+        } else {
+          const sup = state.data.suppliers[target.idx];
+          const supFrame = day.suppliers[target.idx]; // [avg_price, stock_pct, sales_cum]
+          const prodList = Array.isArray(sup.products) ? sup.products : [];
+          const prodCount = sup.product_count !== undefined ? sup.product_count : prodList.length;
+          header.textContent = `${sup.id} Detayı`;
+          body.innerHTML = `
+            <div class="ins-block">
+              <div class="kv"><span>Şehir</span><span>${sup.city}</span></div>
+              <div class="kv"><span>Servis Yarıçapı</span><span>${sup.radius_km} km</span></div>
+              <div class="kv"><span>Ürün Çeşidi</span><span>${prodCount} / ${state.data.products.length} ürün</span></div>
+            </div>
+            <div class="ins-block">
+              <div class="kv"><span>Ödeme Vadesi</span><span>${sup.vade_gun ?? 30} gün</span></div>
+              <div class="kv"><span>Teslimat Süresi</span><span>${sup.teslimat_suresi_gun ?? 3} gün (%${((sup.gecikme_olasiligi ?? 0.1) * 100).toFixed(0)} gecikme)</span></div>
+              <div class="kv"><span>Fire Oranı</span><span>%${((sup.fire_orani ?? 0.01) * 100).toFixed(1)}</span></div>
+              <div class="kv"><span>Min. Sipariş (MOQ)</span><span>${sup.moq_birim ? sup.moq_birim + " birim" : "Yok (0)"}</span></div>
+            </div>
+            <div class="ins-block">
+              <div class="kv"><span>Ortalama Güncel Fiyat</span><span>${supFrame[0].toFixed(2)} TL</span></div>
+              <div class="kv"><span>Stok Doluluk Oranı</span><span style="color:${supFrame[1] < 20 ? "#fb7185" : "#34d399"}">%${supFrame[1].toFixed(1)}</span></div>
+              <div class="kv"><span>Kümülatif Satış Miktarı</span><span>${Math.round(supFrame[2]).toLocaleString("tr-TR")} birim</span></div>
+            </div>
+            ${prodList.length ? `
+            <div class="ins-block" style="font-size:11px;color:var(--muted);line-height:1.45;">
+              <strong style="color:#e2e8f0">Taşıdığı Ürünler:</strong>
+              <span>${prodList.join(", ")}</span>
+            </div>` : ""}
+          `;
+        }
+      }
+
+      function drawTriangle(ctx, cx, cy, radius, inverted) {
+        const angles = inverted
+          ? [Math.PI / 2, (-5 * Math.PI) / 6, -Math.PI / 6]
+          : [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+        ctx.beginPath();
+        angles.forEach((ang, idx) => {
+          const px = cx + Math.cos(ang) * radius;
+          const py = cy + Math.sin(ang) * radius;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+      }
+
+      function drawGraph() {
+        if (!state.data) return;
+        const canvas = document.getElementById("graphCanvas");
+        const shell = document.getElementById("graphShell");
+        const cw = shell.clientWidth;
+        const ch = shell.clientHeight;
+        if (cw <= 0 || ch <= 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+          canvas.width = Math.round(cw * dpr);
+          canvas.height = Math.round(ch * dpr);
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, cw, ch);
+
+        ctx.translate(state.cam.x, state.cam.y);
+        ctx.scale(state.cam.zoom, state.cam.zoom);
+
+        const day = state.data.days[state.currentDayIdx];
+        const { activeEdges, todaySwitches, supIndexById } = getDayNetworkState(state.currentDayIdx);
+        const focus = state.selected || state.hovered;
+
+        // 0. Regional backdrop city labels in fixed world space
+        if (state.layout === "regional") {
+          const pad = WORLD_PAD;
+          const w = WORLD_W - pad * 2;
+          const h = WORLD_H - pad * 2;
+          ctx.font = "600 11px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          for (const [city, anchor] of Object.entries(CITY_ANCHORS)) {
+            const cx = pad + anchor.x * w;
+            const cy = pad + anchor.y * h;
+            ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+            ctx.fillText(city.toUpperCase(), cx, cy - Math.min(w, h) * 0.175);
+          }
+        }
+
+        // 1. Optional service radius circles
+        state.data.suppliers.forEach((sup, sIdx) => {
+          const isFocusSup = focus && focus.type === "sup" && focus.idx === sIdx;
+          if (!state.showRadius && !isFocusSup) return;
+          const pos = state.nodePos.sups[sIdx];
+          if (!pos) return;
+          const rPx = Math.max(20, sup.radius_km * pos.pxPerKm);
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, rPx, 0, Math.PI * 2);
+          ctx.fillStyle = isFocusSup ? "rgba(99, 102, 241, 0.08)" : "rgba(99, 102, 241, 0.03)";
+          ctx.fill();
+          ctx.lineWidth = isFocusSup ? 1.2 : 0.6;
+          ctx.strokeStyle = isFocusSup ? "rgba(129, 140, 248, 0.5)" : "rgba(129, 140, 248, 0.18)";
+          ctx.stroke();
+        });
+
+        // 2. Thin graph edges (SME -> connected Suppliers)
+        const connectedToFocus = new Set();
+        for (let kIdx = 0; kIdx < state.data.smes.length; kIdx++) {
+          const pSme = state.nodePos.smes[kIdx];
+          if (!pSme) continue;
+          const edgesMap = activeEdges[kIdx];
+          const seenSups = new Set();
+          for (const [urun, tedId] of Object.entries(edgesMap)) {
+            if (state.productFilter !== "ALL" && urun !== state.productFilter) continue;
+            const sIdx = supIndexById[tedId];
+            if (sIdx === undefined || seenSups.has(sIdx)) continue;
+            seenSups.add(sIdx);
+            const pSup = state.nodePos.sups[sIdx];
+            if (!pSup) continue;
+
+            const isFocusedEdge =
+              focus &&
+              ((focus.type === "sme" && focus.idx === kIdx) || (focus.type === "sup" && focus.idx === sIdx));
+            if (isFocusedEdge) {
+              connectedToFocus.add(`sme:${kIdx}`);
+              connectedToFocus.add(`sup:${sIdx}`);
+            }
+            const swKind = todaySwitches.get(`${kIdx}|${sIdx}`);
+
+            ctx.beginPath();
+            ctx.moveTo(pSme.x, pSme.y);
+            ctx.lineTo(pSup.x, pSup.y);
+            if (swKind === "sys") {
+              ctx.lineWidth = isFocusedEdge ? 2.0 : 1.1;
+              ctx.strokeStyle = "rgba(34, 211, 238, 0.78)";
+            } else if (swKind === "manual") {
+              ctx.lineWidth = isFocusedEdge ? 2.0 : 1.1;
+              ctx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+            } else if (isFocusedEdge) {
+              ctx.lineWidth = 1.4;
+              ctx.strokeStyle = "rgba(226, 232, 240, 0.85)";
+            } else {
+              ctx.lineWidth = 0.7;
+              ctx.strokeStyle = focus ? "rgba(148, 163, 184, 0.06)" : "rgba(148, 163, 184, 0.17)";
+            }
+            ctx.stroke();
+          }
+        }
+
+        // 3. Draw SMEs (Circles for in-system, upward triangles for out-of-system)
+        for (let kIdx = 0; kIdx < state.data.smes.length; kIdx++) {
+          const sme = state.data.smes[kIdx];
+          const pos = state.nodePos.smes[kIdx];
+          if (!pos) continue;
+          const sFrame = day.smes[kIdx];
+          const r = SEGMENT_RADIUS[sme.segment] || 7;
+          const isFocus = focus && focus.type === "sme" && focus.idx === kIdx;
+          const dimmed = focus && !isFocus && !connectedToFocus.has(`sme:${kIdx}`);
+
+          ctx.globalAlpha = dimmed ? 0.25 : 1.0;
+          if (sme.in_system) {
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, isFocus ? r + 2 : r, 0, Math.PI * 2);
+          } else {
+            drawTriangle(ctx, pos.x, pos.y, (isFocus ? r + 2 : r) * 1.28, false);
+          }
+          const useTwinNodeColor = sme.in_system && Boolean(day.kpis.ikiz_aktif) && sFrame.length >= 6;
+          ctx.fillStyle = savingColor(useTwinNodeColor ? sFrame[5] : sFrame[0]);
+          ctx.fill();
+
+          ctx.lineWidth = isFocus ? 2.2 : 1.1;
+          ctx.strokeStyle = sme.in_system ? "rgba(241, 245, 249, 0.75)" : "rgba(148, 163, 184, 0.7)";
+          if (!sme.in_system) ctx.setLineDash([2.5, 2]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1.0;
+        }
+
+        // 4. Draw Suppliers (All suppliers as uniform squares + mini stock fill bar)
+        for (let sIdx = 0; sIdx < state.data.suppliers.length; sIdx++) {
+          const sup = state.data.suppliers[sIdx];
+          const pos = state.nodePos.sups[sIdx];
+          if (!pos) continue;
+          const supFrame = day.suppliers[sIdx]; // [avg_price, stock_pct, sales_cum]
+          const isFocus = focus && focus.type === "sup" && focus.idx === sIdx;
+          const carriesFiltered =
+            state.productFilter === "ALL" || !Array.isArray(sup.products) || sup.products.includes(state.productFilter);
+          const dimmed = !carriesFiltered || (focus && !isFocus && !connectedToFocus.has(`sup:${sIdx}`));
+          const size = isFocus ? 17 : 14;
+          const half = size / 2;
+
+          ctx.globalAlpha = !carriesFiltered ? 0.18 : dimmed ? 0.3 : 1.0;
+          ctx.fillStyle = "#4f46e5";
+          ctx.fillRect(pos.x - half, pos.y - half, size, size);
+
+          ctx.lineWidth = isFocus ? 2.2 : 1.4;
+          ctx.strokeStyle = "#a5b4fc";
+          ctx.strokeRect(pos.x - half, pos.y - half, size, size);
+
+          // Mini stock fill bar under node
+          const stockRatio = Math.max(0, Math.min(1, supFrame[1] / 100));
+          const barY = pos.y + half + 2;
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(pos.x - half, barY, size, 3);
+          ctx.fillStyle = stockRatio < 0.2 ? "#fb7185" : "#34d399";
+          ctx.fillRect(pos.x - half, barY, size * stockRatio, 3);
+
+          // Supplier ID label
+          ctx.font = "600 9.5px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText(sup.id, pos.x, pos.y - half - 4);
+          ctx.globalAlpha = 1.0;
+        }
+
+        ctx.restore();
+      }
+
+      function drawTrendChart() {
+        if (!state.data) return;
+        const canvas = document.getElementById("trendCanvas");
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const days = state.data.days;
+        if (!days.length) {
+          ctx.restore();
+          return;
+        }
+        const padL = 10, padR = 10, padT = 10, padB = 18;
+        const cw = Math.max(40, w - padL - padR);
+        const ch = Math.max(20, h - padT - padB);
+
+        const useTwinChart = Boolean(days[0].kpis.ikiz_aktif);
+        const savings = days.map((d) => (useTwinChart ? d.kpis.ikiz_sis_net_tasarruf_tl : d.kpis.toplam_tasarruf_tl));
+        const prices = days.map((d) => d.kpis.ort_fiyat_tl);
+        const minSav = Math.min(0, ...savings);
+        const maxSav = Math.max(minSav + 1, ...savings);
+        const minP = Math.min(...prices) * 0.96;
+        const maxP = Math.max(minP + 1, Math.max(...prices) * 1.03);
+
+        // Baseline grid
+        ctx.strokeStyle = "rgba(148,163,184,0.12)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 2; i++) {
+          const gy = padT + (ch * i) / 2;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(padL + cw, gy);
+          ctx.stroke();
+        }
+
+        const xFor = (i) => padL + (days.length === 1 ? cw / 2 : (i / (days.length - 1)) * cw);
+
+        // Saving curve (emerald)
+        ctx.beginPath();
+        days.forEach((_, i) => {
+          const x = xFor(i);
+          const y = padT + ch - ((savings[i] - minSav) / (maxSav - minSav)) * ch;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Average price curve (amber)
+        ctx.beginPath();
+        days.forEach((_, i) => {
+          const x = xFor(i);
+          const y = padT + ch - ((prices[i] - minP) / (maxP - minP)) * ch;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Invoice DB Coverage % curve (dashed cyan, 0 -> 100%)
+        if (days[0].kpis.db_kapsama_pct !== undefined) {
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          days.forEach((d, i) => {
+            const x = xFor(i);
+            const cov = Math.max(0, Math.min(100, Number(d.kpis.db_kapsama_pct) || 0));
+            const y = padT + ch - (cov / 100.0) * ch;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = "#22d3ee";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Playhead vertical line
+        const px = xFor(state.currentDayIdx);
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, padT + ch);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        document.getElementById("chartRangeLabel").textContent = `Gün 1 – ${days.length}`;
+        ctx.restore();
+      }
+
+      // Hit testing on canvas (world coordinates)
+      function hitTest(clientX, clientY) {
+        if (!state.data) return null;
+        const canvas = document.getElementById("graphCanvas");
+        const rect = canvas.getBoundingClientRect();
+        const wx = (clientX - rect.left - state.cam.x) / state.cam.zoom;
+        const wy = (clientY - rect.top - state.cam.y) / state.cam.zoom;
+
+        for (let sIdx = 0; sIdx < state.nodePos.sups.length; sIdx++) {
+          const pos = state.nodePos.sups[sIdx];
+          if (Math.abs(wx - pos.x) <= 10 && Math.abs(wy - pos.y) <= 10) {
+            return { type: "sup", idx: sIdx };
+          }
+        }
+        for (let kIdx = 0; kIdx < state.nodePos.smes.length; kIdx++) {
+          const pos = state.nodePos.smes[kIdx];
+          const sme = state.data.smes[kIdx];
+          const baseR = SEGMENT_RADIUS[sme.segment] || 7;
+          const r = (sme.in_system ? baseR : baseR * 1.25) + 3;
+          const dx = wx - pos.x;
+          const dy = wy - pos.y;
+          if (dx * dx + dy * dy <= r * r) {
+            return { type: "sme", idx: kIdx };
+          }
+        }
+        return null;
+      }
+
+      // Animation loop
+      function animFrame(ts) {
+        if (state.playing && state.data) {
+          if (!state.lastTickMs) state.lastTickMs = ts;
+          const dtSec = (ts - state.lastTickMs) / 1000;
+          state.lastTickMs = ts;
+          // Base speed 1x = 4 days/sec so 180 days takes ~45s at 1x, ~4.5s at 10x, ~1.8s at 25x
+          state.accumDays += dtSec * 4 * state.speed;
+          if (state.accumDays >= 1) {
+            const step = Math.floor(state.accumDays);
+            state.accumDays -= step;
+            const maxIdx = state.data.days.length - 1;
+            if (state.currentDayIdx + step >= maxIdx) {
+              state.currentDayIdx = maxIdx;
+              state.playing = false;
+              document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+            } else {
+              state.currentDayIdx += step;
+            }
+            updateUIForDay();
+          }
+        } else {
+          state.lastTickMs = 0;
+        }
+        requestAnimationFrame(animFrame);
+      }
+
+      function setSpeed(spd) {
+        state.speed = spd;
+        document.querySelectorAll(".speed-btn[data-speed]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-speed")) === spd);
+        });
+      }
+
+      const ENGINE_PRESETS = {
+        neural_muse: {
+          label: "PyTorch Neural (500-Muse)",
+          olasiliksal_secim_aktif: true,
+          neural_model_yolu: "simulation/models/supplier_net_muse_weights.json",
+        },
+        neural_sentetik: {
+          label: "PyTorch Neural (500-Sentetik)",
+          olasiliksal_secim_aktif: true,
+          neural_model_yolu: "simulation/models/supplier_net_sentetik_weights.json",
+        },
+        softmax: {
+          label: "Formül Softmax (T=0.18)",
+          olasiliksal_secim_aktif: true,
+          neural_model_yolu: "",
+        },
+        uniform: {
+          label: "Kanonik Uniform (5+1)",
+          olasiliksal_secim_aktif: false,
+          neural_model_yolu: "",
+        },
+      };
+
+      function resolveEngineKey(flat) {
+        if (!flat.olasiliksal_secim_aktif) return "uniform";
+        const path = String(flat.neural_model_yolu || "");
+        if (!path) return "softmax";
+        if (path.includes("sentetik")) return "neural_sentetik";
+        return "neural_muse";
+      }
+
+      function syncEngineUI(flat) {
+        const key = resolveEngineKey(flat);
+        const sel = document.getElementById("engineSelect");
+        const badge = document.getElementById("engineBadge");
+        if (sel) sel.value = key;
+        if (badge) badge.textContent = "Motor: " + ENGINE_PRESETS[key].label;
+      }
+
+      function populateConfigForm(cfg) {
+        const flat = {};
+        for (const section of Object.values(cfg)) {
+          if (section && typeof section === "object") {
+            for (const [k, v] of Object.entries(section)) {
+              if (!k.startsWith("_")) flat[k] = v;
+            }
+          }
+        }
+        syncEngineUI(flat);
+        const ids = [
+          "gun_sayisi", "kobi_sayisi", "tedarikci_sayisi", "sistem_kobi_orani",
+          "yillik_enflasyon", "min_gecis_tasarruf_orani",
+          "tedarikci_sadakat_gun", "sistem_liste_max_tedarikci", "sistem_kobi_karsilastirma_sayisi",
+          "fatura_gecerlilik_gun", "rekabet_uyum_hizi", "kademe_1_iskonto", "kademe_2_iskonto",
+          "min_radius_km",
+          "max_radius_km", "dis_kobi_arama_periyodu_gun",
+          "ortak_makro_sok_payi", "maliyet_ortalamaya_donus_hizi",
+          "tedarikci_min_urun_orani", "tedarikci_max_urun_orani",
+          "butce_enflasyon_uyum_orani",
+        ];
+        for (const id of ids) {
+          const el = document.getElementById("cfg_" + id);
+          if (el && flat[id] !== undefined) el.value = String(flat[id]);
+        }
+      }
+
+      function loadSimulationPayload(payload) {
+        state.data = payload;
+        state.currentDayIdx = 0;
+        state.playing = false;
+        document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+
+        const prodSelect = document.getElementById("productSelect");
+        prodSelect.innerHTML = '<option value="ALL">Tüm Ürünler</option>';
+        for (const p of payload.products) {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          prodSelect.appendChild(opt);
+        }
+        state.productFilter = "ALL";
+        state.marketBundle = null;
+        state.marketLoading = false;
+        state.priceHoverDay = null;
+        state.salesHoverIdx = null;
+        state.heatHover = null;
+
+        const mProdSelect = document.getElementById("marketProductSelect");
+        mProdSelect.innerHTML = "";
+        for (const p of payload.products) {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          mProdSelect.appendChild(opt);
+        }
+        if (!state.marketProduct || !payload.products.includes(state.marketProduct)) {
+          state.marketProduct = payload.products[0] || "";
+        }
+        mProdSelect.value = state.marketProduct;
+
+        state.selected = null;
+        state.hovered = null;
+
+        computeLayouts();
+        fitCamera();
+        populateConfigForm(payload.config);
+        updateUIForDay();
+        if (state.activeTab === "market") {
+          ensureMarketBundle();
+        }
+      }
+
+      const LINE_PALETTE = [
+        "#34d399", "#22d3ee", "#fbbf24", "#a78bfa", "#fb7185", "#38bdf8",
+        "#a3e635", "#f97316", "#f472b6", "#2dd4bf", "#facc15", "#818cf8",
+      ];
+
+      function showChartTooltip(clientX, clientY, html) {
+        const el = document.getElementById("chartTooltip");
+        el.innerHTML = html;
+        el.style.display = "block";
+        const margin = 14;
+        const rect = el.getBoundingClientRect();
+        let left = clientX + margin;
+        let top = clientY + margin;
+        if (left + rect.width > window.innerWidth - 10) left = Math.max(8, clientX - rect.width - margin);
+        if (top + rect.height > window.innerHeight - 10) top = Math.max(8, clientY - rect.height - margin);
+        el.style.left = `${left}px`;
+        el.style.top = `${top}px`;
+      }
+
+      function hideChartTooltip() {
+        const el = document.getElementById("chartTooltip");
+        if (el) el.style.display = "none";
+      }
+
+      function ensureMarketBundle() {
+        if (state.marketBundle || state.marketLoading) return;
+        state.marketLoading = true;
+        document.getElementById("priceRaceMeta").textContent = "Veri yükleniyor...";
+        fetch("./api/market-bundle")
+          .then((r) => r.json())
+          .then((bundle) => {
+            state.marketBundle = bundle;
+            state.marketLoading = false;
+            if (state.activeTab === "market") drawAllMarketCharts();
+          })
+          .catch((err) => {
+            state.marketLoading = false;
+            document.getElementById("priceRaceMeta").textContent = "Hata: " + err.message;
+          });
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab === "market" ? "market" : "network";
+        const isNet = state.activeTab === "network";
+        document.getElementById("tabNetworkBtn").classList.toggle("active", isNet);
+        document.getElementById("tabMarketBtn").classList.toggle("active", !isNet);
+        document.getElementById("networkView").style.display = isNet ? "block" : "none";
+        document.getElementById("marketView").classList.toggle("active", !isNet);
+        hideChartTooltip();
+        if (isNet) {
+          fitCamera();
+          drawGraph();
+          drawTrendChart();
+        } else {
+          ensureMarketBundle();
+          drawAllMarketCharts();
+        }
+      }
+
+      function prepareMarketCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(240, rect.width || canvas.parentElement.clientWidth - 32);
+        const h = Math.max(200, rect.height || 340);
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+        return { canvas, ctx, w, h };
+      }
+
+      function drawPriceRaceChart() {
+        const { ctx, w, h } = prepareMarketCanvas("priceRaceCanvas");
+        const legendEl = document.getElementById("priceRaceLegend");
+        const metaEl = document.getElementById("priceRaceMeta");
+        if (!state.data || !state.marketBundle || !state.marketBundle.products.length) {
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "500 12.5px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(state.marketLoading ? "Pazar fiyat verisi yükleniyor..." : "Pazar verisi bekleniyor", w / 2, h / 2);
+          ctx.restore();
+          return;
+        }
+        const bundle = state.marketBundle;
+        const prodName = state.marketProduct || bundle.products[0];
+        const pIdx = bundle.products.indexOf(prodName);
+        if (pIdx < 0) {
+          ctx.restore();
+          return;
+        }
+        const supSeriesMap = bundle.series[String(pIdx)] || {};
+        const supEntries = Object.entries(supSeriesMap)
+          .map(([sIdxStr, vals]) => ({
+            sIdx: Number(sIdxStr),
+            id: bundle.suppliers[Number(sIdxStr)] || `TED-${sIdxStr}`,
+            vals,
+          }))
+          .sort((a, b) => a.sIdx - b.sIdx);
+
+        if (!supEntries.length) {
+          metaEl.textContent = "Taşıyan tedarikçi yok";
+          legendEl.innerHTML = "";
+          ctx.restore();
+          return;
+        }
+
+        const totalDays = state.data.days.length;
+        const dayIdx = Math.min(state.currentDayIdx, totalDays - 1);
+        const minArr = new Array(totalDays).fill(Infinity);
+        const maxArr = new Array(totalDays).fill(-Infinity);
+        const avgArr = new Array(totalDays).fill(0);
+        for (let d = 0; d < totalDays; d++) {
+          let sum = 0;
+          let cnt = 0;
+          for (const entry of supEntries) {
+            const p = entry.vals[d];
+            if (p !== undefined) {
+              if (p < minArr[d]) minArr[d] = p;
+              if (p > maxArr[d]) maxArr[d] = p;
+              sum += p;
+              cnt++;
+            }
+          }
+          avgArr[d] = cnt > 0 ? sum / cnt : 0;
+        }
+
+        const minY = Math.min(...minArr) * 0.96;
+        const maxY = Math.max(minY + 1, Math.max(...maxArr) * 1.03);
+        const padL = 54, padR = 16, padT = 14, padB = 26;
+        const cw = Math.max(60, w - padL - padR);
+        const ch = Math.max(40, h - padT - padB);
+        const xFor = (d) => padL + (d / Math.max(1, totalDays - 1)) * cw;
+        const yFor = (p) => padT + (1 - (p - minY) / (maxY - minY)) * ch;
+
+        // Grid + Y ticks
+        ctx.font = "500 10.5px Inter, Segoe UI, sans-serif";
+        ctx.textAlign = "right";
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const gy = padT + ch * frac;
+          const val = maxY - (maxY - minY) * frac;
+          ctx.strokeStyle = "rgba(148,163,184,0.12)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(padL + cw, gy);
+          ctx.stroke();
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(val.toFixed(1) + " ₺", padL - 6, gy + 3.5);
+        }
+
+        // X ticks
+        ctx.textAlign = "center";
+        for (let i = 0; i <= 4; i++) {
+          const d = Math.round((totalDays - 1) * (i / 4));
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(`G${d + 1}`, xFor(d), padT + ch + 16);
+        }
+
+        // Min-Max Corridor Band
+        ctx.beginPath();
+        for (let d = 0; d < totalDays; d++) {
+          if (d === 0) ctx.moveTo(xFor(d), yFor(maxArr[d]));
+          else ctx.lineTo(xFor(d), yFor(maxArr[d]));
+        }
+        for (let d = totalDays - 1; d >= 0; d--) {
+          ctx.lineTo(xFor(d), yFor(minArr[d]));
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(6, 182, 212, 0.09)";
+        ctx.fill();
+
+        // Active-day cheapest supplier highlight
+        let cheapestId = supEntries[0].id;
+        let cheapestVal = Infinity;
+        for (const entry of supEntries) {
+          if (entry.vals[dayIdx] < cheapestVal) {
+            cheapestVal = entry.vals[dayIdx];
+            cheapestId = entry.id;
+          }
+        }
+
+        // Supplier price lines
+        supEntries.forEach((entry, idx) => {
+          const color = LINE_PALETTE[idx % LINE_PALETTE.length];
+          const isLead = entry.id === cheapestId;
+          ctx.beginPath();
+          for (let d = 0; d < totalDays; d++) {
+            const x = xFor(d);
+            const y = yFor(entry.vals[d]);
+            if (d === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = isLead ? 0.98 : 0.62;
+          ctx.lineWidth = isLead ? 2.6 : 1.35;
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1.0;
+
+        // Average dashed line
+        ctx.beginPath();
+        for (let d = 0; d < totalDays; d++) {
+          const x = xFor(d);
+          const y = yFor(avgArr[d]);
+          if (d === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "rgba(241, 245, 249, 0.68)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Playhead & active-day dots
+        const px = xFor(dayIdx);
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, padT + ch);
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        supEntries.forEach((entry, idx) => {
+          const color = LINE_PALETTE[idx % LINE_PALETTE.length];
+          const py = yFor(entry.vals[dayIdx]);
+          const isLead = entry.id === cheapestId;
+          ctx.beginPath();
+          ctx.arc(px, py, isLead ? 4.5 : 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          if (isLead) {
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          }
+        });
+
+        if (state.priceHoverDay !== null && state.priceHoverDay !== dayIdx) {
+          const hx = xFor(state.priceHoverDay);
+          ctx.beginPath();
+          ctx.moveTo(hx, padT);
+          ctx.lineTo(hx, padT + ch);
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = "rgba(255,255,255,0.45)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        const spreadPct = minArr[dayIdx] > 0 ? ((maxArr[dayIdx] - minArr[dayIdx]) / minArr[dayIdx]) * 100 : 0;
+        metaEl.textContent = `En Ucuz: ${cheapestId} (${minArr[dayIdx].toFixed(2)} ₺) • Ort: ${avgArr[dayIdx].toFixed(2)} ₺ • Makas: %${spreadPct.toFixed(1)}`;
+
+        const sortedToday = [...supEntries].sort((a, b) => a.vals[dayIdx] - b.vals[dayIdx]);
+        legendEl.innerHTML = sortedToday
+          .slice(0, 12)
+          .map((e) => {
+            const c = LINE_PALETTE[supEntries.indexOf(e) % LINE_PALETTE.length];
+            const bold = e.id === cheapestId ? "color:#6ee7b7;font-weight:700" : "";
+            return `<span class="price-legend-item" style="${bold}"><span class="price-dot" style="background:${c}"></span>${e.id}: ${e.vals[dayIdx].toFixed(1)}₺</span>`;
+          })
+          .join("");
+
+        ctx.restore();
+      }
+
+      function drawSalesRaceChart() {
+        const { ctx, w, h } = prepareMarketCanvas("salesRaceCanvas");
+        const metaEl = document.getElementById("salesRaceMeta");
+        if (!state.data) {
+          ctx.restore();
+          return;
+        }
+        const days = state.data.days;
+        const dayIdx = Math.min(state.currentDayIdx, days.length - 1);
+        const day = days[dayIdx];
+        const sups = state.data.suppliers;
+        const mode = state.salesMode;
+
+        let marketTotal = 0;
+        const rows = sups.map((sup, sIdx) => {
+          const curFrame = day.suppliers[sIdx] || [0, 0, 0, 0];
+          const dailyVal = curFrame.length >= 4 ? Number(curFrame[3]) : Number(curFrame[2]);
+          const cumVal = Number(curFrame[2] || 0);
+          let avg7 = 0;
+          const start7 = Math.max(0, dayIdx - 6);
+          const span7 = dayIdx - start7 + 1;
+          for (let d = start7; d <= dayIdx; d++) {
+            const f = days[d].suppliers[sIdx];
+            avg7 += f && f.length >= 4 ? Number(f[3]) : 0;
+          }
+          avg7 = avg7 / Math.max(1, span7);
+          const activeVal = mode === "cum" ? cumVal : mode === "avg7" ? avg7 : dailyVal;
+          marketTotal += activeVal;
+          return {
+            sIdx,
+            id: sup.id,
+            city: sup.city,
+            avgPrice: Number(curFrame[0] || 0),
+            stockPct: Number(curFrame[1] || 0),
+            cumVal,
+            dailyVal,
+            avg7,
+            activeVal,
+          };
+        });
+
+        rows.sort((a, b) => b.activeVal - a.activeVal || a.id.localeCompare(b.id));
+        const shown = rows.slice(0, 16);
+        state.salesRowsCache = shown;
+
+        const maxVal = Math.max(1, ...shown.map((r) => r.activeVal));
+        const padL = 62, padR = 136, padT = 8, padB = 8;
+        const ch = Math.max(40, h - padT - padB);
+        const rowH = ch / Math.max(1, shown.length);
+        const barH = Math.max(8, Math.min(16, rowH - 5));
+        const barAreaW = Math.max(50, w - padL - padR);
+
+        const nf = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: mode === "avg7" ? 1 : 0 });
+        const modeText = mode === "cum" ? "Kümülatif" : mode === "avg7" ? "7g Ort." : "Günlük";
+        metaEl.textContent = `${modeText} Toplam: ${nf.format(marketTotal)} br`;
+
+        shown.forEach((row, idx) => {
+          const yCenter = padT + idx * rowH + rowH / 2;
+          const isHover = state.salesHoverIdx === idx;
+          if (isHover) {
+            ctx.fillStyle = "rgba(30, 41, 59, 0.55)";
+            ctx.fillRect(2, padT + idx * rowH, w - 4, rowH);
+          }
+
+          ctx.font = isHover ? "700 11px Inter, Segoe UI, sans-serif" : "600 10.5px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillStyle = isHover ? "#ffffff" : "#cbd5e1";
+          ctx.fillText(row.id, padL - 8, yCenter + 3.5);
+
+          const bw = (row.activeVal / maxVal) * barAreaW;
+          ctx.fillStyle = "rgba(30, 41, 59, 0.55)";
+          ctx.fillRect(padL, yCenter - barH / 2, barAreaW, barH);
+
+          ctx.fillStyle = row.stockPct >= 50 ? "#10b981" : row.stockPct >= 20 ? "#f59e0b" : "#f43f5e";
+          ctx.fillRect(padL, yCenter - barH / 2, Math.max(2, bw), barH);
+
+          const sharePct = marketTotal > 0 ? (row.activeVal / marketTotal) * 100 : 0;
+          ctx.font = "500 10.5px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillText(
+            `${nf.format(row.activeVal)} br • %${sharePct.toFixed(1)} • S:%${row.stockPct.toFixed(0)}`,
+            padL + barAreaW + 8,
+            yCenter + 3.5
+          );
+        });
+        ctx.restore();
+      }
+
+      function heatDeltaColor(deltaPct) {
+        const clamped = Math.max(-12, Math.min(12, deltaPct));
+        if (clamped < 0) {
+          return lerpColor([51, 65, 85], [16, 185, 129], Math.abs(clamped) / 12);
+        }
+        return lerpColor([51, 65, 85], [244, 63, 94], clamped / 12);
+      }
+
+      function drawHeatmapChart() {
+        const canvas = document.getElementById("heatmapCanvas");
+        const wrap = document.getElementById("heatmapWrap");
+        const metaEl = document.getElementById("heatmapDayMeta");
+        if (!state.data || !state.marketBundle) {
+          canvas.width = 400;
+          canvas.height = 120;
+          return;
+        }
+        const bundle = state.marketBundle;
+        const prods = bundle.products;
+        const sups = bundle.suppliers;
+        const dayIdx = Math.min(state.currentDayIdx, state.data.days.length - 1);
+        metaEl.textContent = `Gün ${dayIdx + 1} (${prods.length} Ürün × ${sups.length} Tedarikçi)`;
+
+        const wrapW = Math.max(480, wrap.clientWidth - 4);
+        const padL = 84, padT = 36, padR = 12, padB = 12;
+        const cellW = Math.max(32, Math.floor((wrapW - padL - padR) / Math.max(1, sups.length)));
+        const cellH = 22;
+        const w = padL + sups.length * cellW + padR;
+        const h = padT + prods.length * cellH + padB;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        state.heatLayoutCache = { padL, padT, cellW, cellH, numRows: prods.length, numCols: sups.length };
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        // Supplier column headers
+        ctx.font = "600 10px Inter, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#94a3b8";
+        sups.forEach((tid, sIdx) => {
+          const cx = padL + sIdx * cellW + cellW / 2;
+          ctx.fillText(tid.replace("TED-", "T"), cx, padT - 12);
+        });
+
+        const selectedProd = state.marketProduct;
+        prods.forEach((prod, pIdx) => {
+          const y = padT + pIdx * cellH;
+          const smap = bundle.series[String(pIdx)] || {};
+          let sum = 0, cnt = 0;
+          for (let sIdx = 0; sIdx < sups.length; sIdx++) {
+            const vals = smap[String(sIdx)];
+            if (vals && vals[dayIdx] !== undefined) {
+              sum += vals[dayIdx];
+              cnt++;
+            }
+          }
+          const avg = cnt > 0 ? sum / cnt : 0;
+          const isSelRow = prod === selectedProd;
+
+          ctx.font = isSelRow ? "700 10.5px Inter, Segoe UI, sans-serif" : "500 10.5px Inter, Segoe UI, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillStyle = isSelRow ? "#22d3ee" : "#cbd5e1";
+          ctx.fillText(prod, padL - 8, y + cellH / 2 + 3.5);
+
+          for (let sIdx = 0; sIdx < sups.length; sIdx++) {
+            const x = padL + sIdx * cellW;
+            const vals = smap[String(sIdx)];
+            if (!vals || vals[dayIdx] === undefined || avg <= 0) {
+              ctx.fillStyle = "#0b1120";
+              ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2);
+              continue;
+            }
+            const price = vals[dayIdx];
+            const deltaPct = ((price - avg) / avg) * 100;
+            ctx.fillStyle = heatDeltaColor(deltaPct);
+            ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2);
+
+            if (cellW >= 34) {
+              ctx.font = "600 9.5px Inter, Segoe UI, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillStyle = Math.abs(deltaPct) >= 4 ? "#f8fafc" : "#cbd5e1";
+              ctx.fillText(`${deltaPct >= 0 ? "+" : ""}${deltaPct.toFixed(0)}%`, x + cellW / 2, y + cellH / 2 + 3);
+            }
+          }
+
+          if (isSelRow) {
+            ctx.strokeStyle = "#22d3ee";
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(padL, y + 0.5, sups.length * cellW, cellH - 1);
+          }
+        });
+
+        if (state.heatHover) {
+          const { pIdx, sIdx } = state.heatHover;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(padL + sIdx * cellW + 0.5, padT + pIdx * cellH + 0.5, cellW - 1, cellH - 1);
+        }
+
+        ctx.restore();
+      }
+
+      function drawAllMarketCharts() {
+        drawPriceRaceChart();
+        drawSalesRaceChart();
+        drawHeatmapChart();
+      }
+
+      // Bind DOM Events
+      document.getElementById("btnPlayPause").addEventListener("click", () => {
+        if (!state.data) return;
+        if (state.currentDayIdx >= state.data.days.length - 1) state.currentDayIdx = 0;
+        state.playing = !state.playing;
+        document.getElementById("btnPlayPause").textContent = state.playing ? "⏸ Duraklat" : "▶ Başlat";
+      });
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        state.playing = false;
+        state.currentDayIdx = 0;
+        document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+        updateUIForDay();
+      });
+      document.getElementById("btnPrev").addEventListener("click", () => {
+        state.playing = false;
+        document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+        state.currentDayIdx = Math.max(0, state.currentDayIdx - 1);
+        updateUIForDay();
+      });
+      document.getElementById("btnNext").addEventListener("click", () => {
+        if (!state.data) return;
+        state.playing = false;
+        document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+        state.currentDayIdx = Math.min(state.data.days.length - 1, state.currentDayIdx + 1);
+        updateUIForDay();
+      });
+      document.getElementById("daySlider").addEventListener("input", (e) => {
+        state.playing = false;
+        document.getElementById("btnPlayPause").textContent = "▶ Başlat";
+        state.currentDayIdx = Math.max(0, Number(e.target.value) - 1);
+        updateUIForDay();
+      });
+      document.querySelectorAll(".speed-btn[data-speed]").forEach((btn) => {
+        btn.addEventListener("click", () => setSpeed(Number(btn.getAttribute("data-speed"))));
+      });
+      document.getElementById("btnSpeedUp").addEventListener("click", () => {
+        const idx = SPEEDS.indexOf(state.speed);
+        setSpeed(SPEEDS[(idx + 1) % SPEEDS.length]);
+      });
+
+      document.getElementById("layoutSelect").addEventListener("change", (e) => {
+        state.layout = e.target.value;
+        computeLayouts();
+        fitCamera();
+        drawGraph();
+      });
+      document.getElementById("btnToggleRadius").addEventListener("click", (e) => {
+        state.showRadius = !state.showRadius;
+        e.target.textContent = `Servis Yarıçapı: ${state.showRadius ? "Açık" : "Kapalı"}`;
+        e.target.classList.toggle("active", state.showRadius);
+        drawGraph();
+      });
+      document.getElementById("productSelect").addEventListener("change", (e) => {
+        state.productFilter = e.target.value;
+        if (state.productFilter !== "ALL") {
+          state.marketProduct = state.productFilter;
+          document.getElementById("marketProductSelect").value = state.marketProduct;
+        }
+        drawGraph();
+      });
+
+      document.getElementById("tabNetworkBtn").addEventListener("click", () => switchTab("network"));
+      document.getElementById("tabMarketBtn").addEventListener("click", () => switchTab("market"));
+      document.getElementById("marketProductSelect").addEventListener("change", (e) => {
+        state.marketProduct = e.target.value;
+        drawPriceRaceChart();
+        drawHeatmapChart();
+      });
+      document.querySelectorAll("#salesModeGroup button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.salesMode = btn.getAttribute("data-mode") || "daily";
+          document.querySelectorAll("#salesModeGroup button").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          drawSalesRaceChart();
+        });
+      });
+
+      const priceCanvas = document.getElementById("priceRaceCanvas");
+      priceCanvas.addEventListener("mousemove", (e) => {
+        if (!state.data || !state.marketBundle) return;
+        const rect = priceCanvas.getBoundingClientRect();
+        const padL = 54, padR = 16;
+        const cw = Math.max(60, rect.width - padL - padR);
+        const relX = (e.clientX - rect.left - padL) / cw;
+        const totalDays = state.data.days.length;
+        const hDay = Math.max(0, Math.min(totalDays - 1, Math.round(relX * (totalDays - 1))));
+        state.priceHoverDay = hDay;
+        drawPriceRaceChart();
+
+        const bundle = state.marketBundle;
+        const prodName = state.marketProduct || bundle.products[0];
+        const pIdx = bundle.products.indexOf(prodName);
+        const smap = bundle.series[String(pIdx)] || {};
+        const items = Object.entries(smap)
+          .map(([sStr, vals]) => ({ id: bundle.suppliers[Number(sStr)], p: vals[hDay] }))
+          .filter((x) => x.p !== undefined)
+          .sort((a, b) => a.p - b.p);
+        if (items.length) {
+          const rowsHtml = items
+            .slice(0, 8)
+            .map((it, idx) => `<div class="kv"><span style="color:${idx === 0 ? "#6ee7b7" : "#cbd5e1"}">${it.id}</span><span>${it.p.toFixed(2)} ₺</span></div>`)
+            .join("");
+          showChartTooltip(e.clientX, e.clientY, `<div style="font-weight:700;margin-bottom:4px;">${prodName} • Gün ${hDay + 1}</div>${rowsHtml}`);
+        }
+      });
+      priceCanvas.addEventListener("mouseleave", () => {
+        state.priceHoverDay = null;
+        hideChartTooltip();
+        if (state.activeTab === "market") drawPriceRaceChart();
+      });
+
+      const salesCanvas = document.getElementById("salesRaceCanvas");
+      salesCanvas.addEventListener("mousemove", (e) => {
+        if (!state.salesRowsCache.length) return;
+        const rect = salesCanvas.getBoundingClientRect();
+        const padT = 8, padB = 8;
+        const ch = Math.max(40, rect.height - padT - padB);
+        const rowH = ch / state.salesRowsCache.length;
+        const idx = Math.floor((e.clientY - rect.top - padT) / rowH);
+        if (idx >= 0 && idx < state.salesRowsCache.length) {
+          state.salesHoverIdx = idx;
+          drawSalesRaceChart();
+          const r = state.salesRowsCache[idx];
+          showChartTooltip(
+            e.clientX,
+            e.clientY,
+            `<div style="font-weight:700;margin-bottom:4px;">${r.id} (${r.city})</div>
+             <div class="kv"><span>Günlük Satış</span><span>${r.dailyVal.toFixed(1)} br</span></div>
+             <div class="kv"><span>7g Ortalama</span><span>${r.avg7.toFixed(1)} br/g</span></div>
+             <div class="kv"><span>Kümülatif</span><span>${r.cumVal.toFixed(0)} br</span></div>
+             <div class="kv"><span>Ort. Fiyat</span><span>${r.avgPrice.toFixed(2)} ₺</span></div>
+             <div class="kv"><span>Stok Doluluğu</span><span>%${r.stockPct.toFixed(1)}</span></div>`
+          );
+        }
+      });
+      salesCanvas.addEventListener("mouseleave", () => {
+        state.salesHoverIdx = null;
+        hideChartTooltip();
+        if (state.activeTab === "market") drawSalesRaceChart();
+      });
+
+      const heatCanvas = document.getElementById("heatmapCanvas");
+      heatCanvas.addEventListener("mousemove", (e) => {
+        const lay = state.heatLayoutCache;
+        if (!lay || !state.marketBundle || !state.data) return;
+        const rect = heatCanvas.getBoundingClientRect();
+        const sIdx = Math.floor((e.clientX - rect.left - lay.padL) / lay.cellW);
+        const pIdx = Math.floor((e.clientY - rect.top - lay.padT) / lay.cellH);
+        if (pIdx < 0 || pIdx >= lay.numRows || sIdx < 0 || sIdx >= lay.numCols) {
+          state.heatHover = null;
+          hideChartTooltip();
+          drawHeatmapChart();
+          return;
+        }
+        state.heatHover = { pIdx, sIdx };
+        drawHeatmapChart();
+
+        const bundle = state.marketBundle;
+        const prod = bundle.products[pIdx];
+        const supId = bundle.suppliers[sIdx];
+        const dayIdx = Math.min(state.currentDayIdx, state.data.days.length - 1);
+        const smap = bundle.series[String(pIdx)] || {};
+        const vals = smap[String(sIdx)];
+        if (!vals || vals[dayIdx] === undefined) {
+          showChartTooltip(e.clientX, e.clientY, `<div><strong>${prod} × ${supId}</strong></div><div style="color:#94a3b8">Bu tedarikçi ürünü taşımıyor</div>`);
+          return;
+        }
+        let sum = 0, cnt = 0;
+        for (let k = 0; k < bundle.suppliers.length; k++) {
+          const vs = smap[String(k)];
+          if (vs && vs[dayIdx] !== undefined) { sum += vs[dayIdx]; cnt++; }
+        }
+        const avg = cnt > 0 ? sum / cnt : vals[dayIdx];
+        const diff = avg > 0 ? ((vals[dayIdx] - avg) / avg) * 100 : 0;
+        const stok = (state.data.days[dayIdx].suppliers[sIdx] || [0, 0])[1];
+        showChartTooltip(
+          e.clientX,
+          e.clientY,
+          `<div style="font-weight:700;margin-bottom:4px;">${prod} × ${supId} (Gün ${dayIdx + 1})</div>
+           <div class="kv"><span>Fiyat</span><span>${vals[dayIdx].toFixed(2)} ₺</span></div>
+           <div class="kv"><span>Ürün Ort.</span><span>${avg.toFixed(2)} ₺</span></div>
+           <div class="kv"><span>Fark</span><span style="color:${diff <= 0 ? "#34d399" : "#fb7185"}">${diff >= 0 ? "+" : ""}%${diff.toFixed(1)}</span></div>
+           <div class="kv"><span>Stok Doluluk</span><span>%${Number(stok).toFixed(1)}</span></div>`
+        );
+      });
+      heatCanvas.addEventListener("click", (e) => {
+        const lay = state.heatLayoutCache;
+        if (!lay || !state.marketBundle) return;
+        const rect = heatCanvas.getBoundingClientRect();
+        const pIdx = Math.floor((e.clientY - rect.top - lay.padT) / lay.cellH);
+        if (pIdx >= 0 && pIdx < lay.numRows) {
+          state.marketProduct = state.marketBundle.products[pIdx];
+          document.getElementById("marketProductSelect").value = state.marketProduct;
+          drawPriceRaceChart();
+          drawHeatmapChart();
+        }
+      });
+      heatCanvas.addEventListener("mouseleave", () => {
+        state.heatHover = null;
+        hideChartTooltip();
+        if (state.activeTab === "market") drawHeatmapChart();
+      });
+      document.getElementById("btnResetZoom").addEventListener("click", () => {
+        fitCamera();
+        drawGraph();
+      });
+      document.getElementById("btnClearSelect").addEventListener("click", () => {
+        state.selected = null;
+        if (state.data) renderInspector(state.data.days[state.currentDayIdx]);
+        drawGraph();
+      });
+
+      // Canvas interactions
+      const gCanvas = document.getElementById("graphCanvas");
+      gCanvas.addEventListener("mousedown", (e) => {
+        state.dragging = true;
+        state.dragMoved = false;
+        state.dragStart = { x: e.clientX, y: e.clientY, camX: state.cam.x, camY: state.cam.y };
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (state.dragging) {
+          const dx = e.clientX - state.dragStart.x;
+          const dy = e.clientY - state.dragStart.y;
+          if (Math.abs(dx) + Math.abs(dy) > 3) state.dragMoved = true;
+          state.cam.x = state.dragStart.camX + dx;
+          state.cam.y = state.dragStart.camY + dy;
+          drawGraph();
+          return;
+        }
+        const rect = gCanvas.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          const hit = hitTest(e.clientX, e.clientY);
+          const changed =
+            (hit && !state.hovered) ||
+            (!hit && state.hovered) ||
+            (hit && state.hovered && (hit.type !== state.hovered.type || hit.idx !== state.hovered.idx));
+          if (changed) {
+            state.hovered = hit;
+            if (!state.selected && state.data) renderInspector(state.data.days[state.currentDayIdx]);
+            drawGraph();
+          }
+        }
+      });
+      window.addEventListener("mouseup", (e) => {
+        if (state.dragging && !state.dragMoved) {
+          const hit = hitTest(e.clientX, e.clientY);
+          state.selected = hit;
+          if (state.data) renderInspector(state.data.days[state.currentDayIdx]);
+          drawGraph();
+        }
+        state.dragging = false;
+      });
+      gCanvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          const rect = gCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          const newZoom = Math.max(0.35, Math.min(5.0, state.cam.zoom * factor));
+          const ratio = newZoom / state.cam.zoom;
+          state.cam.x = mx - (mx - state.cam.x) * ratio;
+          state.cam.y = my - (my - state.cam.y) * ratio;
+          state.cam.zoom = newZoom;
+          drawGraph();
+        },
+        { passive: false }
+      );
+
+      document.getElementById("engineSelect").addEventListener("change", async (e) => {
+        const sel = e.target;
+        const preset = ENGINE_PRESETS[sel.value] || ENGINE_PRESETS.uniform;
+        const badge = document.getElementById("engineBadge");
+        sel.disabled = true;
+        if (badge) badge.textContent = "Motor: Hesaplanıyor...";
+        try {
+          const resp = await fetch("./api/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              olasiliksal_secim_aktif: preset.olasiliksal_secim_aktif,
+              neural_model_yolu: preset.neural_model_yolu,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || "Simülasyon hatası");
+          loadSimulationPayload(data);
+        } catch (err) {
+          if (badge) badge.textContent = "Hata: " + err.message;
+        } finally {
+          sel.disabled = false;
+        }
+      });
+
+      // Config drawer
+      const drawer = document.getElementById("configDrawer");
+      document.getElementById("btnOpenConfig").addEventListener("click", () => drawer.classList.add("open"));
+      document.getElementById("btnCloseConfig").addEventListener("click", () => drawer.classList.remove("open"));
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer) drawer.classList.remove("open");
+      });
+
+      document.getElementById("btnRunSim").addEventListener("click", async () => {
+        const errEl = document.getElementById("cfgError");
+        errEl.style.display = "none";
+        const btn = document.getElementById("btnRunSim");
+        btn.disabled = true;
+        btn.textContent = "Hesaplanıyor...";
+
+        const ids = [
+          "gun_sayisi", "kobi_sayisi", "tedarikci_sayisi", "sistem_kobi_orani",
+          "yillik_enflasyon", "min_gecis_tasarruf_orani",
+          "tedarikci_sadakat_gun", "sistem_liste_max_tedarikci", "sistem_kobi_karsilastirma_sayisi",
+          "fatura_gecerlilik_gun", "rekabet_uyum_hizi", "kademe_1_iskonto", "kademe_2_iskonto",
+          "min_radius_km",
+          "max_radius_km", "dis_kobi_arama_periyodu_gun",
+          "ortak_makro_sok_payi", "maliyet_ortalamaya_donus_hizi",
+          "tedarikci_min_urun_orani", "tedarikci_max_urun_orani",
+          "butce_enflasyon_uyum_orani",
+        ];
+        const body = {};
+        for (const id of ids) {
+          body[id] = Number(document.getElementById("cfg_" + id).value);
+        }
+        const engKey = document.getElementById("engineSelect").value;
+        const engPreset = ENGINE_PRESETS[engKey] || ENGINE_PRESETS.uniform;
+        body.olasiliksal_secim_aktif = engPreset.olasiliksal_secim_aktif;
+        body.neural_model_yolu = engPreset.neural_model_yolu;
+
+        try {
+          const resp = await fetch("./api/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || "Simülasyon hatası");
+          loadSimulationPayload(data);
+          drawer.classList.remove("open");
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Simülasyonu Yeniden Çalıştır";
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (state.activeTab === "network") {
+          fitCamera();
+          drawGraph();
+          drawTrendChart();
+        } else {
+          drawAllMarketCharts();
+        }
+      });
+
+      // Boot
+      fetch("./api/simulation")
+        .then((r) => r.json())
+        .then((payload) => {
+          loadSimulationPayload(payload);
+          requestAnimationFrame(animFrame);
+        })
+        .catch((err) => {
+          document.getElementById("insBody").innerHTML =
+            `<div class="ins-block" style="color:#fda4af">Sunucu bağlantı hatası: ${err.message}</div>`;
+        });
+    })();
+  </script>
+</body>
+</html>
