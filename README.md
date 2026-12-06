@@ -2,7 +2,7 @@
 
 **Üretim KOBİ’leri için yapay zekâ destekli satın alma asistanı**
 
-Meta Hackathon projesi
+Meta & YTU Startup House Student Hackathon 2026 · **A4: Martech & AI Tools**
 
 Üretim hattı için kritik bir rulman tükenmeden önce Pusula stok riskini gösterir. Ekip alım ihtiyacını tanımlar, yetkili tedarikçilerden teklif toplar ve fiyatı, stoğu, termini ve vadeyi birlikte değerlendirir. Ajan bilgi toplar. Ticari karar ekibin elinde kalır.
 
