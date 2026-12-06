@@ -106,6 +106,23 @@ Tablo beklenen ticari alanlardan doğru çıkarılanları sayar. **Son doğrulay
 
 Eski 1,10 saniyelik kaydın vadesi hem 16 hem 24 kHz’de yanlış çözüldü. Bu iyileştirme ham ses tanıma hatasını gidermez. Dökümde fiyatın, miktarın veya vadenin dayanağı kaybolursa alan teyide kalır. Sonuçlar küçük, sentetik bir örnekleme ve OpenRouter yoluna dayanır. Gerçek telefon görüşmeleri, arka plan gürültüsü ve farklı aksanlar bu testin kapsamı dışındadır.
 
+## Pazar simülasyonu ve Muse 5+1 dağıtım modeli
+
+Tedarikçi yönlendirme stratejisini doğrulamak için **100 KOBİ, 18 tedarikçi ve 20 ürün** içeren **365 günlük** sentetik ikiz-piyasa simülasyonu çalıştırıldı (yıllık enflasyon, sözleşme şoku, 4 günlük stok-yok soğutması ve 7 günlük yönlendirme yük dengeleme). `Meta Muse Glimmer` (`meta/muse-glimmer-30b`) öğretmen çıktılarından (`500` vaka) damıtılan hafif sinir ağı (`SupplierProbabilityNet`), taze DB fiyatlarından **5 aday + 1 keşif** tedarikçisi seçer; ağırlıklar `hackathon/delivery-hardening` dalında ürün içi öneri motoru ve Docker simülasyon servisi olarak yer alır.
+
+| Metrik (365 gün · 500-Muse · ikiz piyasa) | Değer |
+| --- | ---: |
+| Gerçek net tasarruf | **3.679.660 TL (%1,80)** |
+| Birim maliyet avantajı | **%1,79** |
+| Talep karşılama oranı (Fill Rate) | **%97,58** |
+| Fatura DB kapsaması | **%94,5** (`10.289` fatura) |
+
+![365 günlük 500-Muse canlı KOBİ–tedarikçi ağ haritası](docs/screenshots/sim-network-map.png)
+
+| Ürün bazlı fiyat & 7g satış yarışı (`URUN-01`) | `20 Ürün × 18 Tedarikçi` canlı fiyat ısı haritası |
+| --- | --- |
+| ![Ürün bazlı tedarikçi fiyat yarışı ve 7 günlük satış yarışı](docs/screenshots/sim-price-sales-race.png) | ![Ürün ve tedarikçi bazında canlı fiyat matrisi ısı haritası](docs/screenshots/sim-price-heatmap.png) |
+
 ## Doğrulama
 
 Teslim dalında 210 backend testi geçti. Paket, PostgreSQL yedekleme ve geri yüklemeyi de kapsar. GitHub Actions temiz Docker kurulumunu, HTTPS üzerinden canlı oturumu ve canlı/demo izolasyonunu doğrular. Lint, tip denetimi, bağımlılık taraması ve Git geçmişinde gizli anahtar taraması aynı koşuda çalışır. [Teslim doğrulamaları](https://github.com/erenayd58/pusula/actions/workflows/verify.yml)
