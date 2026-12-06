@@ -60,6 +60,21 @@ flowchart LR
 | Meta Muse Voice | Onaylanan Türkçe veya İngilizce WAV ekini yazıya döker. Muse Glimmer, ham dökümden alan ve kaynak alıntısı önerir. Pusula her öneriyi bağımsız olarak doğrular. |
 | Docker Compose, Caddy, GitHub Actions, Playwright | Tekrarlanabilir HTTPS kurulumu, backend testleri ve canlı/demo geçiş kontrolü |
 
+## Model Kullanımı (Model Usage)
+
+Pusula’nın çekirdek yapay zekâ akışı **Meta Muse Glimmer** ve **Meta Muse Voice** modelleri üzerine kuruludur. Tüm model çağrıları planlamacı onayıyla, OpenRouter üzerinden ve katı backend doğrulaması altında çalışır.
+
+| Model | Sağlayıcı / Çalışma Yolu | Üründeki Rolü | Doğrulama ve Koruma |
+| --- | --- | --- | --- |
+| **Meta Muse Glimmer** (`meta/muse-glimmer-30b`) | OpenRouter (Together) | Onaylanan tedarikçi mesajlarından (ilk 1.600 karakter), PNG teklif eklerinden ve ses dökümlerinden zorunlu araç çağrısı (`record_supplier_quote`) ile ürün kodu, miktar, birim, birim fiyat, para birimi, iskonto, KDV, navlun, teslim süresi/tarihi, ödeme vadesi ve kaynak alıntısı adaylarını çıkarır. | JSON Schema (`allOf`) ve Pydantic doğrulaması, deterministik parasal mutabakat (`subtotal`/`total` kontrolü) ve kaynak alıntısı eşleştirmesi backend’de yapılır. Aralıklar, çelişkiler ve kaynaksız alanlar teyide bırakılır. |
+| **Meta Muse Voice** (`meta/muse-voice-transcribe-1.0`) | OpenRouter | Tedarikçiden gelen en fazla 60 saniyelik 16-bit mono PCM WAV eklerini (otomatik algılama, Türkçe veya İngilizce) ham metin dökümüne çevirir. | Üretilen ham döküm saklanır ve ikinci aşamada `meta/muse-glimmer-30b` ile bağımsız Türkçe/İngilizce kural doğrulayıcısına aktarılır. |
+| **RapidOCR** (`rapidocr-onnxruntime`) | Yerel (CPU) | Fatura gizlilik hattında (`backend/app/domain/invoice_privacy.py`) belge metnini yerel olarak okuyup hassas alanları maskeler. | Kişisel/hassas tanımlayıcılar model çağrısı öncesinde filtrelenir. |
+| **Whisper Large v3** (`openai/whisper-large-v3`) | OpenRouter *(yalnızca dahili QA)* | Canlı teklif akışında varsayılan olarak kullanılmaz; yalnızca dahili manuel QA ses kıyaslama aracında (`backend/app/industrial/manual_qa.py`) isteğe bağlı ek STT seçeneği olarak tanımlıdır. | Ayrı onay ve kullanım kaydıyla izole edilir. |
+
+- `OPENROUTER_API_KEY` yalnızca backend’e çalışma zamanı sırrı olarak bağlanır; tarayıcıya açılmaz.
+- Günlük harcama `INDUSTRIAL_MODEL_DAILY_USD` tavanı ve çağrı öncesi bütçe rezervasyonuyla sınırlandırılır; aynı kaynak yeniden ücretlendirilmez.
+- Model otomatik sipariş oluşturmaz veya e-posta göndermez; demo modunda hiçbir dış model çağrısı yapılmaz.
+
 ### Sesli teklif incelemesi
 
 ```mermaid
@@ -96,3 +111,7 @@ Eski 1,10 saniyelik kaydın vadesi hem 16 hem 24 kHz’de yanlış çözüldü. 
 Teslim dalında 210 backend testi geçti. Paket, PostgreSQL yedekleme ve geri yüklemeyi de kapsar. GitHub Actions temiz Docker kurulumunu, HTTPS üzerinden canlı oturumu ve canlı/demo izolasyonunu doğrular. Lint, tip denetimi, bağımlılık taraması ve Git geçmişinde gizli anahtar taraması aynı koşuda çalışır. [Teslim doğrulamaları](https://github.com/erenayd58/pusula/actions/workflows/verify.yml)
 
 Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak sunulmaktadır.
