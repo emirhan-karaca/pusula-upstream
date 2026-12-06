@@ -56,12 +56,25 @@ services:
       interval: 5s
       timeout: 4s
       retries: 15
+  sim:
+    build:
+      context: .
+      dockerfile: simulation/Dockerfile
+    ports:
+      - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/config', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
   gateway:
     image: caddy:2-alpine
     depends_on:
       api:
         condition: service_healthy
       web:
+        condition: service_healthy
+      sim:
         condition: service_healthy
     ports:
       - "127.0.0.1:${PUSULA_HTTPS_PORT:-8443}:443"

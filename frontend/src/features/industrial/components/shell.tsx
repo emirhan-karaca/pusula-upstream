@@ -94,6 +94,9 @@ export function IndustrialShell({ children }: { children: ReactNode }) {
               {nav(k, l)}
             </div>
           ))}
+          <a href="/sim/" target="_blank" rel="noreferrer">
+            Pazar simülasyonu ↗
+          </a>
         </nav>
         <Link className="ix-connection" href={href("erp")}>
           <b>
