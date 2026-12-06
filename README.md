@@ -27,7 +27,7 @@ Gerekenler **Docker ve Compose v2.24+**, **OpenRouter anahtarı** ve ilk işletm
 ```bash
 docker compose -f compose.live.yaml up -d --build --wait
 ```
-3. İlk işletmeyi içe aktar. Ardından [yerel Pusula’yı aç](https://localhost:8443). [Hesap açma, Excel şablonu ve HTTPS rehberi](docs/live-pilot.md)
+3. İlk işletmeyi içe aktar. Ardından [yerel Pusula’yı aç](https://localhost:8443) (`Muse 5+1 Öneri` ekranı: [https://localhost:8443/industrial/recommend](https://localhost:8443/industrial/recommend), pazar simülasyonu: [https://localhost:8443/sim/](https://localhost:8443/sim/)). [Hesap açma, Excel şablonu ve HTTPS rehberi](docs/live-pilot.md)
 
 **Teklif karşılaştır** ekranında görüşmeyi aç, kaynağı seç ve model incelemesini onayla. OpenRouter anahtarı yalnızca backend’e bağlanır. `INDUSTRIAL_MODEL_DAILY_USD` uygulamanın günlük rezervasyon tavanını belirler. SMTP varsayılan olarak kapalıdır.
 
@@ -43,9 +43,12 @@ Jüri senaryosunda önce stok riskine, sonra **Tedarik arama** ekranında otuz a
 flowchart LR
     U[Satın alma ekibi] --> G[Caddy · HTTPS]
     G --> N[Next.js · TypeScript]
+    G -->|"/sim/"| SIM["sim konteyneri · Pazar simülasyonu"]
     N -->|Demo| S[Tarayıcı · sentetik senaryo]
+    N -->|"/industrial/recommend"| R["Muse 5+1 Öneri · SupplierProbabilityNet"]
     N -->|Canlı oturum| G
     G -->|Endüstriyel API| F[FastAPI · Python]
+    F -->|"/api/v2/industrial/muse/*"| R
     F --> P[(PostgreSQL · işletme izolasyonu)]
     E[Excel · CSV · salt okunur ERP] --> F
     F -->|Kaynak ve kullanıcı onayı| M[OpenRouter · Muse Glimmer ve Muse Voice]
@@ -54,10 +57,11 @@ flowchart LR
 
 | Teknoloji | Katkı |
 | --- | --- |
-| Next.js, React, TypeScript | Brifing, tedarik, teklif ve belge ekranları; tarayıcı demosu |
-| FastAPI, SQLAlchemy, Alembic, PostgreSQL | Oturum, işletme bazında yetki, tutarlı veri aktarımı ve kalıcı iş kayıtları |
+| Next.js, React, TypeScript | Brifing, tedarik, Muse 5+1 öneri, teklif ve belge ekranları; tarayıcı demosu |
+| FastAPI, SQLAlchemy, Alembic, PostgreSQL | Oturum, işletme bazında yetki, tutarlı veri aktarımı, Muse 5+1 öneri API’si ve kalıcı iş kayıtları |
 | Meta Muse Glimmer | Onaylanan teklif mesajı veya PNG ekinden ürün kodu, fiyat ve ticari koşul adayları çıkarır. Backend çıktıyı doğrular. |
 | Meta Muse Voice | Onaylanan Türkçe veya İngilizce WAV ekini yazıya döker. Muse Glimmer, ham dökümden alan ve kaynak alıntısı önerir. Pusula her öneriyi bağımsız olarak doğrular. |
+| Pazar simülasyonu (`sim` konteyneri) | 365 günlük ikiz-piyasa simülasyonu ve damıtılmış `SupplierProbabilityNet` görselleştirmesini `/sim/` altında sunar |
 | Docker Compose, Caddy, GitHub Actions, Playwright | Tekrarlanabilir HTTPS kurulumu, backend testleri ve canlı/demo geçiş kontrolü |
 
 ## Model Kullanımı (Model Usage)
@@ -108,7 +112,7 @@ Eski 1,10 saniyelik kaydın vadesi hem 16 hem 24 kHz’de yanlış çözüldü. 
 
 ## Pazar simülasyonu ve Muse 5+1 dağıtım modeli
 
-Tedarikçi yönlendirme stratejisini doğrulamak için **100 KOBİ, 18 tedarikçi ve 20 ürün** içeren **365 günlük** sentetik ikiz-piyasa simülasyonu çalıştırıldı (yıllık enflasyon, sözleşme şoku, 4 günlük stok-yok soğutması ve 7 günlük yönlendirme yük dengeleme). `Meta Muse Glimmer` (`meta/muse-glimmer-30b`) öğretmen çıktılarından (`500` vaka) damıtılan hafif sinir ağı (`SupplierProbabilityNet`), taze DB fiyatlarından **5 aday + 1 keşif** tedarikçisi seçer; ağırlıklar `hackathon/delivery-hardening` dalında ürün içi öneri motoru ve Docker simülasyon servisi olarak yer alır.
+Tedarikçi yönlendirme stratejisini doğrulamak için **100 KOBİ, 18 tedarikçi ve 20 ürün** içeren **365 günlük** sentetik ikiz-piyasa simülasyonu çalıştırıldı (yıllık enflasyon, sözleşme şoku, 4 günlük stok-yok soğutması ve 7 günlük yönlendirme yük dengeleme). `Meta Muse Glimmer` (`meta/muse-glimmer-30b`) öğretmen çıktılarından (`500` vaka) damıtılan hafif sinir ağı (`SupplierProbabilityNet`), taze DB fiyatlarından **5 aday + 1 keşif** tedarikçisi seçer; ağırlıklar `main` dalında ürün içi öneri motoru (`/industrial/recommend`) ve Docker simülasyon servisi (`/sim/`) olarak yer alır.
 
 | Metrik (365 gün · 500-Muse · ikiz piyasa) | Değer |
 | --- | ---: |
@@ -125,9 +129,9 @@ Tedarikçi yönlendirme stratejisini doğrulamak için **100 KOBİ, 18 tedarikç
 
 ## Doğrulama
 
-Teslim dalında 210 backend testi geçti. Paket, PostgreSQL yedekleme ve geri yüklemeyi de kapsar. GitHub Actions temiz Docker kurulumunu, HTTPS üzerinden canlı oturumu ve canlı/demo izolasyonunu doğrular. Lint, tip denetimi, bağımlılık taraması ve Git geçmişinde gizli anahtar taraması aynı koşuda çalışır. [Teslim doğrulamaları](https://github.com/erenayd58/pusula/actions/workflows/verify.yml)
+`main` dalında 210 backend testi geçti. Paket, PostgreSQL yedekleme ve geri yüklemeyi de kapsar. GitHub Actions temiz Docker kurulumunu, HTTPS üzerinden canlı oturumu ve canlı/demo izolasyonunu doğrular. Lint, tip denetimi, bağımlılık taraması ve Git geçmişinde gizli anahtar taraması aynı koşuda çalışır. [Teslim doğrulamaları](https://github.com/erenayd58/pusula/actions/workflows/verify.yml)
 
-Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında.
+Uygulama kodu `frontend/` ve `backend/`, pazar simülasyonu `simulation/`, kurulum rehberi `docs/` altında.
 
 ## Lisans
 
