@@ -27,6 +27,9 @@ services:
   api:
     image: pusula-backend:local
     build: ./backend
+    env_file:
+      - path: ./backend/.env.live
+        required: false
     depends_on:
       migrate:
         condition: service_completed_successfully

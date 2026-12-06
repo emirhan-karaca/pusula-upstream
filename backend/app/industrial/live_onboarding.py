@@ -157,8 +157,17 @@ def main() -> int:
         password = getpass("İlk planlamacı parolası: ")
         identifier = onboard(owner_url, pilot, snapshot.batch, password,
                              source=connector.source, cursor=snapshot.next_cursor)
-    except (OSError, EOFError, ValueError, SQLAlchemyError, RejectedBatch):
-        print("Kurulum tamamlanamadı. Manifesti, dosya alanlarını ve veritabanı şemasını kontrol edin.")
+    except OSError:
+        print("Kurulum dosyaları okunamadı. Dosya yollarını ve okuma izinlerini kontrol edin.")
+        return 1
+    except EOFError:
+        print("Hesap açılışı için parola girilmesi gerekiyor.")
+        return 1
+    except SQLAlchemyError:
+        print("Veritabanı kurulumu doğrulanamadı. Bağlantıyı, uygulanmış geçişleri ve hesabın benzersizliğini kontrol edin.")
+        return 1
+    except (ValueError, RejectedBatch):
+        print("Manifest veya veri paketi doğrulanamadı. Alanları, talep tarihini ve kaynak kayıtlarını kontrol edin.")
         return 1
     print(f"Canlı organizasyon oluşturuldu: {identifier}")
     return 0

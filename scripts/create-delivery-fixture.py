@@ -22,7 +22,7 @@ def main():
         dict(type="purchase", id="PO-01", material_id="MAT-01", supplier_id="SUP-01",
              date=today - timedelta(days=9), quantity=250, unit_price="38.90"),
     ]
-    for day in range(1, 25):
+    for day in range(1, 53):
         rows.append(dict(type="movement", id=f"CON-{day:02}", material_id="MAT-01",
                          date=today - timedelta(days=day), kind="consumption", quantity=-20))
     with (destination / "records.csv").open("w", encoding="utf-8", newline="") as stream:

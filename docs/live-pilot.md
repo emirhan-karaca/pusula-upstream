@@ -4,6 +4,16 @@
 
 Canlı pilot ayrı bir PostgreSQL veritabanında çalışır. API yalnızca endüstriyel uçları açar. HTTPS ters vekil üzerinden aynı origin altında Next.js arayüzünü ve `/api/v2/industrial/*` API yolunu sunun. Frontend için `INDUSTRIAL_DATA_MODE=live` kullanın. Backend için `INDUSTRIAL_LIVE=true`, `INDUSTRIAL_DEMO_AUTH=false`, `INDUSTRIAL_SECURE_COOKIE=true`, gerçek HTTPS `CORS_ORIGINS` ve kısıtlı `pusula_app` DSN’ini yapılandırın.
 
+### Yerel HTTPS sertifikası
+
+`compose.live.yaml` yalnızca bu makinedeki `localhost` adresini yayınlar. Caddy yerel kurulum için bir sertifika otoritesi oluşturur. Aşağıdaki komut sadece güven kökünün açık sertifikasını dışarı alır.
+
+```bash
+docker compose -f compose.live.yaml cp gateway:/data/caddy/pki/authorities/local/root.crt ./pusula-local-ca.crt
+```
+
+Bu sertifikayı işletim sisteminin veya tarayıcının güvenilir köklerine ekleyin ve tarayıcıyı yeniden açın. Tüm kurulum yalnızca yereldeyse aynı sertifikayı kullanabilirsiniz. Sunucuda kendi alan adınız ve HTTPS ters vekilinizle çalıştırırken `CORS_ORIGINS` değerini gerçek origin ile eşleştirin.
+
 ### İlk şirket ve satın alma talebi
 
 1. Operatör `INDUSTRIAL_MIGRATION_URL` ile Alembic göçlerini uygular. Kısıtlı PostgreSQL rolünü ayrı bir yönetici oturumunda oluşturun. Demo kurulum komutunu bu veritabanına çalıştırmayın.
@@ -11,7 +21,38 @@ Canlı pilot ayrı bir PostgreSQL veritabanında çalışır. API yalnızca end�
 3. Operatör manifestinde `slug`, `name`, `location`, `username`, `display_name` ve ilk `request` bulunur. Talep alanları `material_id`, `quantity`, `deadline` (ISO tarih), `destination`, `certificate` ve `supplier_ids` listesidir. `verified_supplier_emails` seçilen firmaların doğrulanmış adreslerini tedarikçi kimliklerine bağlar. İsteğe bağlı `opportunity` aynı talep biçiminde, tam iki doğrulanmış adaylı ve operatör tarafından uygunluğu teyit edilmiş bir fırsat açar. Başka işletmenin alım verileri manifestte veya bu ekranda yer almaz.
 4. Yönetici DSN’ini yalnızca operatör oturumunda `PUSULA_PILOT_OWNER_DATABASE_URL` olarak sağlayın. Backend dizininde `python -m app.industrial.live_onboarding --manifest <işletme.json> --file <ilk-veri.xlsx>` çalıştırın. İlk kayıtları doğrudan ERP’den almak için `--file` yerine `--erp` kullanın, operatör oturumunda `INDUSTRIAL_ERP_URL` ve `INDUSTRIAL_ERP_TOKEN` ayarlarını tanımlayın ve kayıt sayıları gösterildiğinde aktarımı onaylayın. İlk ERP paketi talepteki malzeme, stok ve tedarikçileri içermelidir. Parola terminalde gizli girişle alınır.
 
+Compose kurulumunda yönetici rolünü, uygulama rolünü ve veritabanı geçişlerini `migrate` hazırlar. `migrate onboard` komutu yönetici bağlantısını kendi servisinden alır. Hesap açılışı için aşağıdaki alanları kendi kayıtlarınızla doldurun. Talep tarihi ISO biçiminde olmalı ve stok verisinin tarihinden önce olmamalı.
+
+```json
+{
+  "slug": "isletme-kodu",
+  "name": "İşletme adı",
+  "location": "Bursa",
+  "username": "planlamaci",
+  "display_name": "Planlamacı adı",
+  "request": {
+    "material_id": "MALZEME-ID",
+    "quantity": 150,
+    "deadline": "YYYY-MM-DD",
+    "destination": "Bursa",
+    "certificate": "ISO 9001",
+    "supplier_ids": ["TEDARIKCI-ID"]
+  },
+  "verified_supplier_emails": {}
+}
+```
+
+`material_id` ve `supplier_ids` içe aktarım dosyasındaki kimlikleri kullanır. İlk alım isteği için doğrulanmış posta adresi isteğe bağlıdır. Gönderim öncesinde ilgili adresin operatör tarafından doğrulanmış olması gerekir.
+
+### Model bağlantısı
+
+Compose, `OPENROUTER_API_KEY` anahtarını yalnızca API konteynerine çalışma zamanı sırrı olarak bağlar. Anahtarsız kurulum gerçek PostgreSQL ile çalışmaya devam eder. Compose dışında model incelemesini açmak için backend’de `INDUSTRIAL_MODEL_REVIEW=true` ve `OPENROUTER_API_KEY` kullanın. Sağlayıcı hesabına uygun harcama sınırı tanımlayın.
+
+Planlamacı, **Teklif karşılaştır** ekranında en fazla 1.600 karakterlik metni göndermeyi ayrıca onaylar. Muse Glimmer teklif alanları önerir. API şema ve tutar kontrolü yapar. İnceleme e-posta, sipariş veya teklif kaydı oluşturmaz.
+
 ### ERP ve posta çalıştırma
+
+Compose kurulumunda API’ye özel ERP ve posta ayarlarını `backend/.env.live` içinde tanımlayabilirsiniz. Bu dosya Git ve Docker derleme bağlamı dışında tutulur. Değişikliklerden sonra yalnızca API servisini yeniden oluşturmak için `docker compose -f compose.live.yaml up -d api` çalıştırın.
 
 - Dosya içe aktarımı önce önizleme oluşturur. Onaylanan veriler aynı kuruluş, kullanıcı ve kaynak sürümüne bağlanır. Başka kaynaktan gelen aynı içerik değişiklik sayılmaz. Farklı içerik çakışma olarak reddedilir. Alım kayıtları aynı dış kimlikle değiştirilemez. Düzeltme kaynağında yapılıp tekrar önizlenmelidir.
 - Salt okunur ERP köprüsü için `INDUSTRIAL_ERP_TENANT`, `INDUSTRIAL_ERP_URL` ve `INDUSTRIAL_ERP_TOKEN` kullanılır. HTTPS uç noktası ilk çağrıda `GET ?mode=full`, sonrakilerde `GET ?mode=incremental&cursor=...` alır ve `{"batch": {...}, "next_cursor": "..."}` döndürür. Tamamlanmış bir sayfanın konumu yalnızca veriler kaydedilince ilerler. Logo, Mikro, Netsis, SAP ve Odoo gibi sistemlerde erişim ve alan dönüşümü bu sağlayıcı köprüsünde yapılır.

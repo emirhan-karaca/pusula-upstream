@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  output: process.env.PUSULA_STANDALONE === "1" ? "standalone" : undefined,
   redirects() {
     return ["/", "/industrial"].map((source) => ({
       source, destination: "/industrial/briefing", permanent: false,

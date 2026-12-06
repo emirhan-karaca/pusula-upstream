@@ -16,6 +16,7 @@ export function ExpertFeed({ w, rail = false }: { w: Workspace; rail?: boolean }
 
 function AgentFeed({ w, rail }: { w: Workspace; rail: boolean }) {
   const { value, error, reload } = useCampaignAgent();
+  const live = w.foundation?.dataset === "live";
   const pending = unresolvedInterventions(value);
   const approval = approvalStep(value);
   const { ready } = campaignCounts(value);
@@ -32,9 +33,10 @@ function AgentFeed({ w, rail }: { w: Workspace; rail: boolean }) {
     </Link>);
   }
   return <div className="ix-feed">
-    <div className="ix-label">ONAYINIZI BEKLEYEN · {count}</div>
+    <div className="ix-label">{live ? "ONAY GEREKTİREN GÖRÜŞMELER" : "ONAYINIZI BEKLEYEN · " + count}</div>
     {!value && error && <p role="alert">{error} <button className="ix-text-button" onClick={reload}>Yenile</button></p>}
-    {!count && <small>{value ? "Bekleyen karar yok." : "Kararlar yükleniyor…"}</small>}
+    {live ? <small>Canlı görüşmeleri <Link href={href("sourcing")}>Tedarik arama</Link> ekranında inceleyin.</small>
+      : !count && <small>{value ? "Bekleyen karar yok." : "Kararlar yükleniyor…"}</small>}
     {approval && <div className="ix-inbox"><span>{approval === "contact" ? "Alternatif tedarikçiler belirlendi. Görüşme kapsamı onayınızı bekliyor." :
       approval === "start" ? "Onaylanan kampanya görevi başlatılmayı bekliyor." : "Alternatif tedarikçileri incelemek için keşif onayınızı bekliyorum."}</span>
       <CampaignApproval label="İncele" /></div>}

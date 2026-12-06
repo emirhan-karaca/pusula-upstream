@@ -16,14 +16,14 @@ test("Canlı oturum ve demo, aynı kurulumda birbirinden ayrılır", async ({ pa
   expect(before.ok()).toBeTruthy();
   const snapshot = await before.json();
 
-  await page.getByRole("button", { name: "Demo sürüme geç" }).click();
-  await expect(page.getByRole("button", { name: "Canlı sürüme geç" })).toBeVisible();
-  await expect(page.getByText("Pusula Test Atölyesi", { exact: true })).toHaveCount(0);
   const unexpected: string[] = [];
   page.on("request", (request) => {
     const { origin, pathname } = new URL(request.url());
     if (origin !== baseURL || pathname.startsWith("/api/")) unexpected.push(request.url());
   });
+  await page.getByRole("button", { name: "Demo sürüme geç" }).click();
+  await expect(page.getByRole("button", { name: "Canlı sürüme geç" })).toBeVisible();
+  await expect(page.getByText("Pusula Test Atölyesi", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: /Jüri senaryosu/ }).click();
   await page.getByRole("button", { name: "Demoyu başa al" }).click();
   await page.getByRole("button", { name: "İki alternatifi incele" }).click();

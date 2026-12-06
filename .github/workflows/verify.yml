@@ -72,7 +72,7 @@ jobs:
       - name: Register a disposable live account
         run: |
           printf '%s\n' "$(cat .delivery-test-password)" | docker compose -f compose.live.yaml run \
-            --rm --no-deps -T -v "$PWD/.delivery-fixture:/fixtures:ro" migrate \
+            --rm --no-deps -T --user "$(id -u):$(id -g)" -v "$PWD/.delivery-fixture:/fixtures:ro" migrate \
             onboard --manifest /fixtures/pilot.json --file /fixtures/records.csv
       - name: Verify browser mode isolation
         working-directory: frontend
