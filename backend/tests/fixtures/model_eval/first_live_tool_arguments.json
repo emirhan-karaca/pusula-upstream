@@ -1,0 +1,23 @@
+{
+  "code": "MK-1042",
+  "description": null,
+  "quantity": null,
+  "unit": null,
+  "priceUnit": null,
+  "unitPrice": 173.21,
+  "currency": "TRY",
+  "discountPct": null,
+  "vatPct": null,
+  "freight": null,
+  "subtotal": null,
+  "total": null,
+  "delivery": null,
+  "paymentDays": null,
+  "warranty": null,
+  "returns": null,
+  "validUntil": null,
+  "specification": null,
+  "stock": null,
+  "action": "request_missing_information",
+  "missingField": "quantity, unit, priceUnit, description, delivery, validUntil"
+}

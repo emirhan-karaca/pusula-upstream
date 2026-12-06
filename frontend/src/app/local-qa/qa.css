@@ -1,0 +1,38 @@
+body:has(.qa-layout) { background: #f4f5f1; }
+.qa-layout { max-width: 1000px; margin: 0 auto; padding: clamp(20px, 5vw, 56px); color: #152c26; }
+.qa-layout header { margin-bottom: 24px; }
+.qa-layout h1 { font-size: clamp(26px, 5vw, 42px); letter-spacing: -0.035em; margin: 6px 0; font-weight: 700; }
+.qa-layout h2 { font-size: 19px; margin-bottom: 12px; font-weight: 650; }
+.qa-layout p { margin: 8px 0; }
+.qa-layout section { background: white; border: 1px solid #dbe4dd; padding: clamp(16px, 3vw, 26px); border-radius: 14px; margin: 0 0 16px; }
+.qa-layout form, .qa-stack { display: grid; gap: 12px; }
+.qa-layout label { display: flex; gap: 10px; align-items: baseline; }
+.qa-login label { display: grid; }
+.qa-layout input:not([type="checkbox"]), .qa-layout button { border: 1px solid #b9cbc0; border-radius: 8px; padding: 8px 12px; }
+.qa-layout input:not([type="checkbox"]) { max-width: 100%; }
+.qa-layout textarea { border: 1px solid #b9cbc0; border-radius: 8px; padding: 8px 12px; width: 100%; }
+.qa-layout label:has(textarea) { display: grid; }
+.qa-layout [role="timer"] { font-variant-numeric: tabular-nums; }
+.qa-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.qa-compare article { border: 1px solid #dbe4dd; border-radius: 8px; padding: 12px; overflow-wrap: anywhere; }
+.qa-layout table { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.qa-layout th, .qa-layout td { padding: 5px; }
+.qa-layout td input { width: 100%; }
+@media (max-width: 650px) { .qa-compare { grid-template-columns: 1fr; } }
+.qa-layout button { width: fit-content; cursor: pointer; }
+.qa-layout button[data-primary="true"] { background: #1f553f; color: #fff; }
+.qa-layout button:disabled { opacity: .54; cursor: default; }
+.qa-layout [role="alert"] { color: #8d2f28; }
+.qa-layout a { text-decoration: underline; color: #265540; }
+.qa-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.qa-layout audio { width: min(100%, 420px); }
+.qa-layout .qa-preview { max-height: 260px; max-width: 100%; object-fit: contain; object-position: left; }
+.qa-layout dl { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr; column-gap: 12px; row-gap: 6px; overflow-wrap: anywhere; }
+.qa-layout dt { color: #426154; }
+.qa-layout dd { margin: 0; }
+.qa-layout small { overflow-wrap: anywhere; }
+.qa-drop {
+  border: 1px dashed #b9bdc6;
+  border-radius: 10px;
+  padding: 14px;
+}

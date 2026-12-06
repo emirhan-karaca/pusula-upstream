@@ -1,0 +1,43 @@
+const renamed: Record<string, string> = {
+  "Ege Rulman Dağıtım": "Eksen Rulman Dağıtım",
+  "Anadolu Hareket Sistemleri": "Rota Hareket Sistemleri",
+  "Trakya Teknik Rulman": "Trio Teknik Rulman",
+  "Kocaeli Endüstri Market": "Eksenel Endüstri Market",
+  "Marmara Yatak Ticaret": "Doruk Yatak Ticaret",
+  "Bursa Mekatronik": "Arven Mekatronik",
+  "Doğu Marmara Rulman": "Mihver Rulman",
+  "Gebze Hırdavat Sanayi": "Birlik Hırdavat Sanayi",
+  "Başkent Rulman": "Meksa Rulman",
+  "Ostim Teknik Malzeme": "Nora Teknik Malzeme",
+  "Manisa Endüstriyel": "Pera Endüstriyel",
+  "Çukurova Rulman": "Vega Rulman",
+  "Konya Makine Parça": "Mira Makine Parça",
+  "Kayseri Endüstri Tedarik": "Arda Endüstri Tedarik",
+  "Denizli Teknik": "Teknova Sanayi",
+  "Eskişehir Rulman": "Vizyon Rulman",
+  "Antalya Sanayi Market": "Orbis Sanayi Market",
+  "Adana Teknik Hırdavat": "Polen Teknik Hırdavat",
+  "Samsun Rulman": "Kuzey Rulman",
+  "Trabzon Endüstri": "Delta Endüstri",
+  "Gaziantep Makine Market": "Protek Makine Market",
+  "Balıkesir Hırdavat": "Birce Hırdavat",
+  "Afyon Teknik": "Form Teknik",
+  "Sivas Endüstri": "Sentez Endüstri",
+  "Düzce Makine": "Modül Makine",
+  "Bolu Teknik": "Aksel Teknik",
+  "Uşak Rulman": "Yön Rulman",
+  "Aydın Sanayi": "Aymek Sanayi",
+  "Hatay Endüstri": "Liman Endüstri",
+  "Malatya Teknik": "Verim Teknik",
+  "Marmara Rulman Ltd.": "As Rulman Ltd.",
+  "Anadolu Kesici Takım": "Keskin Uç Takım",
+  "Bursa Çelik Servis": "Forte Çelik Servis",
+  "Akdeniz Alüminyum": "Alya Alüminyum",
+  "Pnömatik Sistem San.": "Akış Pnömatik Sistem",
+  "Civata Merkezi": "Bağlantı Merkezi",
+};
+
+export function supplierDisplayName(name: string | null | undefined) {
+  const clean = (name ?? "Tedarikçi bilgisi eksik").replace(/^Atlas dizini\s*·\s*/i, "");
+  return renamed[clean] ?? clean;
+}

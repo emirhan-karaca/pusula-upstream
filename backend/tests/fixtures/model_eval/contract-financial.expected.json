@@ -1,0 +1,27 @@
+{
+  "sha256": "54d252adfd287931965d1c0d53815a15dd5e77aa170a2b74b4c80cbdc4354c95",
+  "fields": {
+    "code": "MK-1042",
+    "description": "Rulman 6206-2RS",
+    "quantity": "4",
+    "unit": "adet",
+    "priceUnit": "adet",
+    "unitPrice": "175.25",
+    "currency": "TRY",
+    "discountPct": "5",
+    "vatPct": "20",
+    "freight": "38.75",
+    "subtotal": "665.95",
+    "total": "845.64",
+    "delivery": "2026-12-09",
+    "paymentDays": 30
+  },
+  "unknown": [
+    "warranty",
+    "returns",
+    "validUntil",
+    "specification",
+    "stock"
+  ],
+  "finance": "matched"
+}

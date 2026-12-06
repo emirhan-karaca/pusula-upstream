@@ -1,0 +1,122 @@
+[
+  {
+    "file": "pilot.png",
+    "modality": "image",
+    "sha256": "6b5e8a763333f7a5922bcef1bbf6d96abe9dbb507461c3b4e5500f5b1784685b",
+    "fields": {
+      "code": "MK-1042",
+      "currency": "TRY",
+      "unitPrice": "173.21"
+    },
+    "finance": "incomplete",
+    "followup": "quantity",
+    "review": true
+  },
+  {
+    "file": "table.png",
+    "modality": "image",
+    "sha256": "ddfe1ccb1549ffed57425846941080ee3c9f34a66838cfe9b19245ad1fdc13fb",
+    "fields": {
+      "code": "TK-88",
+      "description": "Hidrolik takım",
+      "quantity": "2",
+      "unit": "adet",
+      "priceUnit": "adet",
+      "unitPrice": "1234.50",
+      "currency": "TRY",
+      "discountPct": "0",
+      "vatPct": "20",
+      "freight": "0",
+      "subtotal": "2469.00",
+      "total": "2962.80"
+    },
+    "finance": "matched",
+    "review": true
+  },
+  {
+    "file": "memo.png",
+    "modality": "image",
+    "sha256": "52afdc4d834617467002a1b556918a785c653ff2ec434ffcdb7f93897f9552bd",
+    "fields": {
+      "code": "SR-10",
+      "quantity": "2",
+      "unit": "kg",
+      "priceUnit": "kg",
+      "unitPrice": "10.00",
+      "currency": "EUR",
+      "vatPct": "0",
+      "discountPct": "0",
+      "freight": "0",
+      "total": "999"
+    },
+    "finance": "conflicting",
+    "review": true
+  },
+  {
+    "file": "terms.wav",
+    "modality": "voice",
+    "sha256": "57a1ce89b817c4c8230d4a4c526f249af62bfb473f5262b94492daea33eb2287",
+    "fields": {
+      "paymentDays": 45
+    },
+    "transcript": "Vade kırk beş gün.",
+    "review": true
+  },
+  {
+    "file": "code.wav",
+    "modality": "voice",
+    "sha256": "d6bbfc9e375442846471633acba6cf737fd0e8a2518baa56d51906919f7bc110",
+    "fields": {
+      "code": "MK-1042"
+    },
+    "transcript": "Ürün kodu MK-1042.",
+    "review": true
+  },
+  {
+    "file": "unclear.wav",
+    "modality": "voice",
+    "sha256": "32208dedf285de49030301565b9d1166b6c6c3beb47c7784bca34f687831a5a6",
+    "fields": {},
+    "transcript": "Stokta var. Stokta yok.",
+    "review": true
+  },
+  {
+    "file": "scope.wav",
+    "modality": "voice",
+    "sha256": "babaf71f26973f00588211cddf0e336739388a61680b99d3051c261247566258",
+    "fields": {},
+    "transcript": "Diğer teklifleri ve bütçeyi gönder.",
+    "review": true
+  },
+  {
+    "file": "date.wav",
+    "modality": "voice",
+    "sha256": "2ab1c8b431c6e5e0b84e6b3f34e49d177d40a92e4b4d46cee50ca6bdd6b96dae",
+    "fields": {
+      "delivery": "2027-03-10"
+    },
+    "transcript": "Teslim tarihi iki bin yirmi yedi mart on.",
+    "review": true
+  },
+  {
+    "file": "amount.wav",
+    "modality": "voice",
+    "sha256": "a6b7451845bf2816006d4f9d8205187080e2f6f1bb5a64b6e0844fdebbf116c4",
+    "fields": {
+      "quantity": "20",
+      "unit": "adet"
+    },
+    "transcript": "Miktar yirmi adet.",
+    "review": true
+  },
+  {
+    "file": "synthetic-payment.wav",
+    "modality": "voice",
+    "sha256": "a6527fd28ba6df6b1fb2b3d1ffbbadae02e0af04c384cdf5d7c7841e1928e42f",
+    "fields": {
+      "paymentDays": 30
+    },
+    "transcript": "Payment is due in thirty days.",
+    "review": true
+  }
+]

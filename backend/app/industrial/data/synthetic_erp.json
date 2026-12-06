@@ -1,0 +1,1577 @@
+{
+  "revision": 1,
+  "organizations": [
+    {
+      "company": {
+        "slug": "demirtas",
+        "name": "Demirtaş Makina San. A.Ş.",
+        "location": "Bursa NOSAB",
+        "as_of": "2026-12-05"
+      },
+      "campaign": {
+        "id": "TLP-0412",
+        "material_id": "rul",
+        "quantity": 4200,
+        "deadline": "2026-12-10",
+        "destination": "Bursa NOSAB fabrika",
+        "required_certificate": "ISO 9001",
+        "candidate_ids": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "s5",
+          "s6",
+          "s7",
+          "s8",
+          "s9",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30"
+        ]
+      },
+      "suppliers": [
+        {
+          "id": "A",
+          "name": "Ege Rulman Dağıtım",
+          "city": "İzmir · Çiğli",
+          "channel": "E-posta",
+          "category": "Rulman"
+        },
+        {
+          "id": "B",
+          "name": "Anadolu Hareket Sistemleri",
+          "city": "Ankara",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "D",
+          "name": "Trakya Teknik Rulman",
+          "city": "Tekirdağ · Çorlu",
+          "channel": "E-posta",
+          "category": "Rulman"
+        },
+        {
+          "id": "C",
+          "name": "Kocaeli Endüstri Market",
+          "city": "Kocaeli",
+          "channel": "Mesaj",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s5",
+          "name": "Marmara Yatak Ticaret",
+          "city": "İstanbul",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s6",
+          "name": "Bursa Mekatronik",
+          "city": "Bursa",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s7",
+          "name": "Doğu Marmara Rulman",
+          "city": "Sakarya",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s8",
+          "name": "Gebze Hırdavat Sanayi",
+          "city": "Kocaeli",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s9",
+          "name": "Başkent Rulman",
+          "city": "Ankara",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s10",
+          "name": "Ostim Teknik Malzeme",
+          "city": "Ankara",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s11",
+          "name": "Manisa Endüstriyel",
+          "city": "Manisa",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s12",
+          "name": "Çukurova Rulman",
+          "city": "Adana",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s13",
+          "name": "Konya Makine Parça",
+          "city": "Konya",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s14",
+          "name": "Kayseri Endüstri Tedarik",
+          "city": "Kayseri",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s15",
+          "name": "Denizli Teknik",
+          "city": "Denizli",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s16",
+          "name": "Eskişehir Rulman",
+          "city": "Eskişehir",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s17",
+          "name": "Antalya Sanayi Market",
+          "city": "Antalya",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s18",
+          "name": "Adana Teknik Hırdavat",
+          "city": "Adana",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s19",
+          "name": "Samsun Rulman",
+          "city": "Samsun",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s20",
+          "name": "Trabzon Endüstri",
+          "city": "Trabzon",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s21",
+          "name": "Gaziantep Makine Market",
+          "city": "Gaziantep",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s22",
+          "name": "Balıkesir Hırdavat",
+          "city": "Balıkesir",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s23",
+          "name": "Afyon Teknik",
+          "city": "Afyonkarahisar",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s24",
+          "name": "Sivas Endüstri",
+          "city": "Sivas",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s25",
+          "name": "Düzce Makine",
+          "city": "Düzce",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s26",
+          "name": "Bolu Teknik",
+          "city": "Bolu",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s27",
+          "name": "Uşak Rulman",
+          "city": "Uşak",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s28",
+          "name": "Aydın Sanayi",
+          "city": "Aydın",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s29",
+          "name": "Hatay Endüstri",
+          "city": "Hatay",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s30",
+          "name": "Malatya Teknik",
+          "city": "Malatya",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "mar",
+          "name": "Marmara Rulman Ltd.",
+          "city": "İstanbul · Tuzla",
+          "channel": "ERP",
+          "category": "Rulman"
+        },
+        {
+          "id": "kes-s",
+          "name": "Anadolu Kesici Takım",
+          "city": "Bursa · Nilüfer",
+          "channel": "ERP",
+          "category": "Kesici takım"
+        },
+        {
+          "id": "bcs",
+          "name": "Bursa Çelik Servis",
+          "city": "Bursa · NOSAB",
+          "channel": "ERP",
+          "category": "Çelik sac"
+        },
+        {
+          "id": "akd",
+          "name": "Akdeniz Alüminyum",
+          "city": "Mersin",
+          "channel": "ERP",
+          "category": "Alüminyum profil"
+        },
+        {
+          "id": "pnm-s",
+          "name": "Pnömatik Sistem San.",
+          "city": "İstanbul · İkitelli",
+          "channel": "ERP",
+          "category": "Pnömatik"
+        },
+        {
+          "id": "sns-s",
+          "name": "Sensörtek Otomasyon",
+          "city": "Kocaeli · Gebze",
+          "channel": "ERP",
+          "category": "Sensör"
+        },
+        {
+          "id": "cvt-s",
+          "name": "Civata Merkezi",
+          "city": "İstanbul · Perpa",
+          "channel": "ERP",
+          "category": "Bağlantı elemanı"
+        }
+      ],
+      "performance": [
+        {
+          "id": "mar",
+          "supplier_id": "mar",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 38,
+          "on_time_percent": 91,
+          "defect_percent": 0.6,
+          "spend": 1420000
+        },
+        {
+          "id": "A",
+          "supplier_id": "A",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 14,
+          "on_time_percent": 96,
+          "defect_percent": 0.3,
+          "spend": 318000
+        },
+        {
+          "id": "D",
+          "supplier_id": "D",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 6,
+          "on_time_percent": 78,
+          "defect_percent": 1.8,
+          "spend": 96000
+        },
+        {
+          "id": "kes-s",
+          "supplier_id": "kes-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 52,
+          "on_time_percent": 94,
+          "defect_percent": 0.4,
+          "spend": 1080000
+        },
+        {
+          "id": "bcs",
+          "supplier_id": "bcs",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 61,
+          "on_time_percent": 89,
+          "defect_percent": 0.2,
+          "spend": 4960000
+        },
+        {
+          "id": "akd",
+          "supplier_id": "akd",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 22,
+          "on_time_percent": 86,
+          "defect_percent": 0.9,
+          "spend": 612000
+        },
+        {
+          "id": "pnm-s",
+          "supplier_id": "pnm-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 17,
+          "on_time_percent": 82,
+          "defect_percent": 1.1,
+          "spend": 244000
+        },
+        {
+          "id": "sns-s",
+          "supplier_id": "sns-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 11,
+          "on_time_percent": 97,
+          "defect_percent": 0,
+          "spend": 139000
+        },
+        {
+          "id": "cvt-s",
+          "supplier_id": "cvt-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 44,
+          "on_time_percent": 93,
+          "defect_percent": 0.5,
+          "spend": 288000
+        }
+      ],
+      "documents": [
+        {
+          "id": "FTR-2026-2291",
+          "kind": "Satın alma faturası",
+          "reference": "FTR-2026-2291",
+          "date": "2026-12-04",
+          "supplier_id": "cvt-s",
+          "status": "approved",
+          "summary": "İrsaliye ile karşılaştırılacak sentetik kayıt"
+        }
+      ],
+      "purchases": [
+        {
+          "id": "FTR-2026-2291",
+          "material_id": "cvt",
+          "supplier_id": "cvt-s",
+          "date": "2026-12-04",
+          "quantity": 22000,
+          "unit_price": 2.1
+        }
+      ],
+      "materials": [
+        {
+          "id": "rul",
+          "sku": "MK-1042",
+          "name": "Sabit bilyalı rulman 6205-2RS C3",
+          "category": "Rulmanlar",
+          "unit": "adet",
+          "supplier_id": "mar",
+          "specification": "6205-2RS / C3, çift keçeli",
+          "production_line": "Hat 2 · Redüktör montaj",
+          "lead_days": 8,
+          "safety": 700,
+          "target_days": 30,
+          "minimum_order": 500,
+          "pack_size": 100,
+          "previous_price": 36.5,
+          "current_price": 39.8
+        },
+        {
+          "id": "pnm",
+          "sku": "MK-2210",
+          "name": "Pnömatik silindir Ø50×200",
+          "category": "Pnömatik ekipmanlar",
+          "unit": "adet",
+          "supplier_id": "pnm-s",
+          "specification": "Silindir 50 mm, strok 200 mm",
+          "production_line": "Hat 1 · Fikstür",
+          "lead_days": 14,
+          "safety": 20,
+          "target_days": 30,
+          "minimum_order": 20,
+          "pack_size": 10,
+          "previous_price": 1840,
+          "current_price": 1915
+        },
+        {
+          "id": "kes",
+          "sku": "MK-3305",
+          "name": "CNC kesici uç CNMG 120408",
+          "category": "CNC kesici takımlar",
+          "unit": "adet",
+          "supplier_id": "kes-s",
+          "specification": "CNMG 120408, karbür",
+          "production_line": "CNC torna hücresi",
+          "lead_days": 10,
+          "safety": 400,
+          "target_days": 30,
+          "minimum_order": 250,
+          "pack_size": 50,
+          "previous_price": 103.5,
+          "current_price": 118
+        },
+        {
+          "id": "sac",
+          "sku": "MK-0118",
+          "name": "DKP çelik sac 2 mm 1500×3000",
+          "category": "Çelik sac",
+          "unit": "ton",
+          "supplier_id": "bcs",
+          "specification": "S235, 2 mm, 1500 × 3000",
+          "production_line": "Lazer kesim",
+          "lead_days": 7,
+          "safety": 6,
+          "target_days": 30,
+          "minimum_order": 1,
+          "pack_size": 0.1,
+          "previous_price": 31200,
+          "current_price": 33070
+        },
+        {
+          "id": "cvt",
+          "sku": "MK-5120",
+          "name": "Cıvata DIN 912 M8×25 8.8",
+          "category": "Bağlantı elemanları",
+          "unit": "adet",
+          "supplier_id": "cvt-s",
+          "specification": "DIN 912 M8×25, sınıf 8.8",
+          "production_line": "Genel montaj",
+          "lead_days": 3,
+          "safety": 9500,
+          "target_days": 30,
+          "minimum_order": 1000,
+          "pack_size": 100,
+          "previous_price": 2.06,
+          "current_price": 2.1
+        },
+        {
+          "id": "alu",
+          "sku": "MK-4402",
+          "name": "Alüminyum profil 40×40",
+          "category": "Alüminyum profiller",
+          "unit": "m",
+          "supplier_id": "akd",
+          "specification": "40 × 40 mm, EN AW-6063",
+          "production_line": "Konveyör şasi",
+          "lead_days": 9,
+          "safety": 600,
+          "target_days": 30,
+          "minimum_order": 120,
+          "pack_size": 6,
+          "previous_price": 188,
+          "current_price": 182
+        },
+        {
+          "id": "sns",
+          "sku": "MK-6031",
+          "name": "Endüktif sensör M18 PNP",
+          "category": "Endüstriyel sensörler",
+          "unit": "adet",
+          "supplier_id": "sns-s",
+          "specification": "M18, PNP NO, 10–30 VDC",
+          "production_line": "Hat 3 · Otomasyon",
+          "lead_days": 12,
+          "safety": 60,
+          "target_days": 30,
+          "minimum_order": 10,
+          "pack_size": 5,
+          "previous_price": 412,
+          "current_price": 412
+        }
+      ],
+      "inventory": [
+        {
+          "id": "rul",
+          "as_of": "2026-12-05",
+          "on_hand": 840,
+          "reserved": 0
+        },
+        {
+          "id": "pnm",
+          "as_of": "2026-12-05",
+          "on_hand": 64,
+          "reserved": 0
+        },
+        {
+          "id": "kes",
+          "as_of": "2026-12-05",
+          "on_hand": 1150,
+          "reserved": 0
+        },
+        {
+          "id": "sac",
+          "as_of": "2026-12-05",
+          "on_hand": 18.4,
+          "reserved": 0
+        },
+        {
+          "id": "cvt",
+          "as_of": "2026-12-05",
+          "on_hand": 38000,
+          "reserved": 0
+        },
+        {
+          "id": "alu",
+          "as_of": "2026-12-05",
+          "on_hand": 2300,
+          "reserved": 24
+        },
+        {
+          "id": "sns",
+          "as_of": "2026-12-05",
+          "on_hand": 310,
+          "reserved": 0
+        }
+      ],
+      "history_start": "2026-08-29",
+      "histories": [
+        {
+          "material_id": "rul",
+          "pattern": "constant",
+          "daily_out": [140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140]
+        },
+        {
+          "material_id": "pnm",
+          "pattern": "varying",
+          "daily_out": [4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4, 4, 4, 3, 4, 4, 5, 4]
+        },
+        {
+          "material_id": "kes",
+          "pattern": "growth",
+          "daily_out": [31, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34, 34, 34, 34, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38, 38, 39, 39, 39, 40, 40, 40, 40, 40, 40, 41, 41, 41, 42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48, 49, 49, 49, 50, 50, 50, 51, 51, 51, 51, 51, 51, 52, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 57, 57, 57, 58, 58]
+        },
+        {
+          "material_id": "sac",
+          "pattern": "varying",
+          "daily_out": [0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84, 0.98, 0.99, 1.33, 1.23, 1.19, 1.14, 0.84]
+        },
+        {
+          "material_id": "cvt",
+          "pattern": "weekly",
+          "daily_out": [1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425, 1520, 2185, 1995, 2280, 1235, 2660, 1425]
+        },
+        {
+          "material_id": "alu",
+          "pattern": "varying",
+          "daily_out": [67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73, 67, 65, 62, 46, 53, 54, 73]
+        },
+        {
+          "material_id": "sns",
+          "pattern": "intermittent",
+          "daily_out": [8, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 0, 0, 11, 0, 17, 0, 0, 0, 0, 8, 0, 0, 0, 0, 11, 14, 0, 0, 0, 14, 0, 0, 0, 0, 17, 0, 0, 0, 17, 8, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 0, 8, 0, 0, 17, 0, 0, 0, 0, 8, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 0, 0, 0, 0, 17, 0, 0, 14, 0, 8, 0, 0, 0, 0, 11, 0, 0, 0, 0, 14, 17, 0, 0, 0, 17, 0, 0]
+        }
+      ],
+      "receipt_history": [
+        {
+          "id": "IN-pnm-19",
+          "material_id": "pnm",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 10
+        },
+        {
+          "id": "IN-pnm-43",
+          "material_id": "pnm",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 20
+        },
+        {
+          "id": "IN-pnm-71",
+          "material_id": "pnm",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 30
+        },
+        {
+          "id": "IN-kes-19",
+          "material_id": "kes",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 180
+        },
+        {
+          "id": "IN-kes-43",
+          "material_id": "kes",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 360
+        },
+        {
+          "id": "IN-kes-71",
+          "material_id": "kes",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 540
+        },
+        {
+          "id": "IN-sac-19",
+          "material_id": "sac",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 1.2
+        },
+        {
+          "id": "IN-sac-43",
+          "material_id": "sac",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 2.4
+        },
+        {
+          "id": "IN-sac-71",
+          "material_id": "sac",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 3.6
+        },
+        {
+          "id": "IN-cvt-19",
+          "material_id": "cvt",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 2200
+        },
+        {
+          "id": "IN-cvt-43",
+          "material_id": "cvt",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 4400
+        },
+        {
+          "id": "IN-cvt-71",
+          "material_id": "cvt",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 6600
+        },
+        {
+          "id": "IN-alu-19",
+          "material_id": "alu",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 300
+        },
+        {
+          "id": "IN-alu-43",
+          "material_id": "alu",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 600
+        },
+        {
+          "id": "IN-alu-71",
+          "material_id": "alu",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 900
+        },
+        {
+          "id": "IN-sns-19",
+          "material_id": "sns",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 30
+        },
+        {
+          "id": "IN-sns-43",
+          "material_id": "sns",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 60
+        },
+        {
+          "id": "IN-sns-71",
+          "material_id": "sns",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 90
+        }
+      ],
+      "open_purchase_orders": [
+        {
+          "id": "PO-SAC-09",
+          "material_id": "sac",
+          "due_date": "2026-12-09",
+          "remaining": 12
+        },
+        {
+          "id": "PO-SNS-LATE",
+          "material_id": "sns",
+          "due_date": "2026-12-04",
+          "remaining": 30
+        }
+      ],
+      "expected_arrivals": [
+        {
+          "id": "ETA-SAC-09",
+          "material_id": "sac",
+          "order_id": "PO-SAC-09",
+          "date": "2026-12-09",
+          "quantity": 12
+        }
+      ],
+      "production_requirements": [
+        {
+          "id": "JOB-4402",
+          "material_id": "alu",
+          "date": "2026-12-08",
+          "quantity": 120,
+          "reserved": 24,
+          "kind": "covered"
+        }
+      ]
+    },
+    {
+      "company": {
+        "slug": "atlas",
+        "name": "Atlas Servo İmalat A.Ş.",
+        "location": "Ankara OSTİM",
+        "as_of": "2026-12-05"
+      },
+      "campaign": {
+        "id": "ATLAS-RFQ-01",
+        "material_id": "rul",
+        "quantity": 1600,
+        "deadline": "2026-12-10",
+        "destination": "OSTİM deposu",
+        "required_certificate": "ISO 9001",
+        "candidate_ids": [
+          "A",
+          "B",
+          "D",
+          "C",
+          "s5",
+          "s6",
+          "s7",
+          "s8",
+          "s9",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30"
+        ]
+      },
+      "suppliers": [
+        {
+          "id": "A",
+          "name": "Atlas dizini · Ege Rulman Dağıtım",
+          "city": "İzmir · Çiğli",
+          "channel": "E-posta",
+          "category": "Rulman"
+        },
+        {
+          "id": "B",
+          "name": "Atlas dizini · Anadolu Hareket Sistemleri",
+          "city": "Ankara",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "D",
+          "name": "Atlas dizini · Trakya Teknik Rulman",
+          "city": "Tekirdağ · Çorlu",
+          "channel": "E-posta",
+          "category": "Rulman"
+        },
+        {
+          "id": "C",
+          "name": "Atlas dizini · Kocaeli Endüstri Market",
+          "city": "Kocaeli",
+          "channel": "Mesaj",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s5",
+          "name": "Atlas dizini · Marmara Yatak Ticaret",
+          "city": "İstanbul",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s6",
+          "name": "Atlas dizini · Bursa Mekatronik",
+          "city": "Bursa",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s7",
+          "name": "Atlas dizini · Doğu Marmara Rulman",
+          "city": "Sakarya",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s8",
+          "name": "Atlas dizini · Gebze Hırdavat Sanayi",
+          "city": "Kocaeli",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s9",
+          "name": "Atlas dizini · Başkent Rulman",
+          "city": "Ankara",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s10",
+          "name": "Atlas dizini · Ostim Teknik Malzeme",
+          "city": "Ankara",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s11",
+          "name": "Atlas dizini · Manisa Endüstriyel",
+          "city": "Manisa",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s12",
+          "name": "Atlas dizini · Çukurova Rulman",
+          "city": "Adana",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s13",
+          "name": "Atlas dizini · Konya Makine Parça",
+          "city": "Konya",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s14",
+          "name": "Atlas dizini · Kayseri Endüstri Tedarik",
+          "city": "Kayseri",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s15",
+          "name": "Atlas dizini · Denizli Teknik",
+          "city": "Denizli",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s16",
+          "name": "Atlas dizini · Eskişehir Rulman",
+          "city": "Eskişehir",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s17",
+          "name": "Atlas dizini · Antalya Sanayi Market",
+          "city": "Antalya",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s18",
+          "name": "Atlas dizini · Adana Teknik Hırdavat",
+          "city": "Adana",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s19",
+          "name": "Atlas dizini · Samsun Rulman",
+          "city": "Samsun",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s20",
+          "name": "Atlas dizini · Trabzon Endüstri",
+          "city": "Trabzon",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s21",
+          "name": "Atlas dizini · Gaziantep Makine Market",
+          "city": "Gaziantep",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s22",
+          "name": "Atlas dizini · Balıkesir Hırdavat",
+          "city": "Balıkesir",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s23",
+          "name": "Atlas dizini · Afyon Teknik",
+          "city": "Afyonkarahisar",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s24",
+          "name": "Atlas dizini · Sivas Endüstri",
+          "city": "Sivas",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s25",
+          "name": "Atlas dizini · Düzce Makine",
+          "city": "Düzce",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s26",
+          "name": "Atlas dizini · Bolu Teknik",
+          "city": "Bolu",
+          "channel": "Form",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s27",
+          "name": "Atlas dizini · Uşak Rulman",
+          "city": "Uşak",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s28",
+          "name": "Atlas dizini · Aydın Sanayi",
+          "city": "Aydın",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s29",
+          "name": "Atlas dizini · Hatay Endüstri",
+          "city": "Hatay",
+          "channel": "Telefon",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "s30",
+          "name": "Atlas dizini · Malatya Teknik",
+          "city": "Malatya",
+          "channel": "E-posta",
+          "category": "Rulmanlar"
+        },
+        {
+          "id": "mar",
+          "name": "Atlas dizini · Marmara Rulman Ltd.",
+          "city": "İstanbul · Tuzla",
+          "channel": "ERP",
+          "category": "Rulman"
+        },
+        {
+          "id": "kes-s",
+          "name": "Atlas dizini · Anadolu Kesici Takım",
+          "city": "Bursa · Nilüfer",
+          "channel": "ERP",
+          "category": "Kesici takım"
+        },
+        {
+          "id": "bcs",
+          "name": "Atlas dizini · Bursa Çelik Servis",
+          "city": "Bursa · NOSAB",
+          "channel": "ERP",
+          "category": "Çelik sac"
+        },
+        {
+          "id": "akd",
+          "name": "Atlas dizini · Akdeniz Alüminyum",
+          "city": "Mersin",
+          "channel": "ERP",
+          "category": "Alüminyum profil"
+        },
+        {
+          "id": "pnm-s",
+          "name": "Atlas dizini · Pnömatik Sistem San.",
+          "city": "İstanbul · İkitelli",
+          "channel": "ERP",
+          "category": "Pnömatik"
+        },
+        {
+          "id": "sns-s",
+          "name": "Atlas dizini · Sensörtek Otomasyon",
+          "city": "Kocaeli · Gebze",
+          "channel": "ERP",
+          "category": "Sensör"
+        },
+        {
+          "id": "cvt-s",
+          "name": "Atlas dizini · Civata Merkezi",
+          "city": "İstanbul · Perpa",
+          "channel": "ERP",
+          "category": "Bağlantı elemanı"
+        }
+      ],
+      "performance": [
+        {
+          "id": "mar",
+          "supplier_id": "mar",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 19,
+          "on_time_percent": 82,
+          "defect_percent": 0.8,
+          "spend": 1420000
+        },
+        {
+          "id": "A",
+          "supplier_id": "A",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 7,
+          "on_time_percent": 87,
+          "defect_percent": 0.5,
+          "spend": 318000
+        },
+        {
+          "id": "D",
+          "supplier_id": "D",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 3,
+          "on_time_percent": 69,
+          "defect_percent": 2,
+          "spend": 96000
+        },
+        {
+          "id": "kes-s",
+          "supplier_id": "kes-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 26,
+          "on_time_percent": 85,
+          "defect_percent": 0.6,
+          "spend": 1080000
+        },
+        {
+          "id": "bcs",
+          "supplier_id": "bcs",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 30,
+          "on_time_percent": 80,
+          "defect_percent": 0.4,
+          "spend": 4960000
+        },
+        {
+          "id": "akd",
+          "supplier_id": "akd",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 11,
+          "on_time_percent": 77,
+          "defect_percent": 1.1,
+          "spend": 612000
+        },
+        {
+          "id": "pnm-s",
+          "supplier_id": "pnm-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 8,
+          "on_time_percent": 73,
+          "defect_percent": 1.3,
+          "spend": 244000
+        },
+        {
+          "id": "sns-s",
+          "supplier_id": "sns-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 5,
+          "on_time_percent": 88,
+          "defect_percent": 0.2,
+          "spend": 139000
+        },
+        {
+          "id": "cvt-s",
+          "supplier_id": "cvt-s",
+          "period_start": "2025-12-05",
+          "period_end": "2026-12-04",
+          "orders": 22,
+          "on_time_percent": 84,
+          "defect_percent": 0.7,
+          "spend": 288000
+        }
+      ],
+      "documents": [
+        {
+          "id": "ATLAS-DOC-001",
+          "kind": "Satın alma faturası",
+          "reference": "atlas-receipt",
+          "date": "2026-12-02",
+          "supplier_id": "mar",
+          "status": "approved",
+          "summary": "Atlas kayıt örneği"
+        }
+      ],
+      "purchases": [
+        {
+          "id": "atlas-receipt",
+          "material_id": "rul",
+          "supplier_id": "mar",
+          "date": "2026-12-02",
+          "quantity": 300,
+          "unit_price": 40.85
+        }
+      ],
+      "materials": [
+        {
+          "id": "rul",
+          "sku": "MK-1042",
+          "name": "Sabit bilyalı rulman 6205-2RS C3",
+          "category": "Rulmanlar",
+          "unit": "adet",
+          "supplier_id": "mar",
+          "specification": "6205-2RS / C3, çift keçeli",
+          "production_line": "Hat 2 · Redüktör montaj",
+          "lead_days": 8,
+          "safety": 351,
+          "target_days": 30,
+          "minimum_order": 500,
+          "pack_size": 100,
+          "previous_price": 36.5,
+          "current_price": 39.8
+        },
+        {
+          "id": "pnm",
+          "sku": "MK-2210",
+          "name": "Pnömatik silindir Ø50×200",
+          "category": "Pnömatik ekipmanlar",
+          "unit": "adet",
+          "supplier_id": "pnm-s",
+          "specification": "Silindir 50 mm, strok 200 mm",
+          "production_line": "Hat 1 · Fikstür",
+          "lead_days": 14,
+          "safety": 11,
+          "target_days": 30,
+          "minimum_order": 20,
+          "pack_size": 10,
+          "previous_price": 1840,
+          "current_price": 1915
+        },
+        {
+          "id": "kes",
+          "sku": "MK-3305",
+          "name": "CNC kesici uç CNMG 120408",
+          "category": "CNC kesici takımlar",
+          "unit": "adet",
+          "supplier_id": "kes-s",
+          "specification": "CNMG 120408, karbür",
+          "production_line": "CNC torna hücresi",
+          "lead_days": 10,
+          "safety": 201,
+          "target_days": 30,
+          "minimum_order": 250,
+          "pack_size": 50,
+          "previous_price": 103.5,
+          "current_price": 118
+        },
+        {
+          "id": "sac",
+          "sku": "MK-0118",
+          "name": "DKP çelik sac 2 mm 1500×3000",
+          "category": "Çelik sac",
+          "unit": "ton",
+          "supplier_id": "bcs",
+          "specification": "S235, 2 mm, 1500 × 3000",
+          "production_line": "Lazer kesim",
+          "lead_days": 7,
+          "safety": 4,
+          "target_days": 30,
+          "minimum_order": 1,
+          "pack_size": 0.1,
+          "previous_price": 31200,
+          "current_price": 33070
+        },
+        {
+          "id": "cvt",
+          "sku": "MK-5120",
+          "name": "Cıvata DIN 912 M8×25 8.8",
+          "category": "Bağlantı elemanları",
+          "unit": "adet",
+          "supplier_id": "cvt-s",
+          "specification": "DIN 912 M8×25, sınıf 8.8",
+          "production_line": "Genel montaj",
+          "lead_days": 3,
+          "safety": 4751,
+          "target_days": 30,
+          "minimum_order": 1000,
+          "pack_size": 100,
+          "previous_price": 2.06,
+          "current_price": 2.1
+        },
+        {
+          "id": "alu",
+          "sku": "MK-4402",
+          "name": "Alüminyum profil 40×40",
+          "category": "Alüminyum profiller",
+          "unit": "m",
+          "supplier_id": "akd",
+          "specification": "40 × 40 mm, EN AW-6063",
+          "production_line": "Konveyör şasi",
+          "lead_days": 9,
+          "safety": 301,
+          "target_days": 30,
+          "minimum_order": 120,
+          "pack_size": 6,
+          "previous_price": 188,
+          "current_price": 182
+        },
+        {
+          "id": "sns",
+          "sku": "MK-6031",
+          "name": "Endüktif sensör M18 PNP",
+          "category": "Endüstriyel sensörler",
+          "unit": "adet",
+          "supplier_id": "sns-s",
+          "specification": "M18, PNP NO, 10–30 VDC",
+          "production_line": "Hat 3 · Otomasyon",
+          "lead_days": 12,
+          "safety": 31,
+          "target_days": 30,
+          "minimum_order": 10,
+          "pack_size": 5,
+          "previous_price": 412,
+          "current_price": 412
+        }
+      ],
+      "inventory": [
+        {
+          "id": "rul",
+          "as_of": "2026-12-05",
+          "on_hand": 1650,
+          "reserved": 0
+        },
+        {
+          "id": "pnm",
+          "as_of": "2026-12-05",
+          "on_hand": 41,
+          "reserved": 0
+        },
+        {
+          "id": "kes",
+          "as_of": "2026-12-05",
+          "on_hand": 510,
+          "reserved": 0
+        },
+        {
+          "id": "sac",
+          "as_of": "2026-12-05",
+          "on_hand": 9.7,
+          "reserved": 0
+        },
+        {
+          "id": "cvt",
+          "as_of": "2026-12-05",
+          "on_hand": 12200,
+          "reserved": 0
+        },
+        {
+          "id": "alu",
+          "as_of": "2026-12-05",
+          "on_hand": 590,
+          "reserved": 24
+        },
+        {
+          "id": "sns",
+          "as_of": "2026-12-05",
+          "on_hand": 75,
+          "reserved": 0
+        }
+      ],
+      "history_start": "2026-08-29",
+      "histories": [
+        {
+          "material_id": "rul",
+          "pattern": "constant",
+          "daily_out": [77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77]
+        },
+        {
+          "material_id": "pnm",
+          "pattern": "varying",
+          "daily_out": [4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 4, 4]
+        },
+        {
+          "material_id": "kes",
+          "pattern": "growth",
+          "daily_out": [28, 28, 28, 29, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 32, 33, 33, 33, 33, 33, 33, 34, 34, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38, 38, 38, 38, 38, 39, 39, 39, 40, 40, 40, 41, 41, 41, 42, 42, 42, 43, 43, 43, 44, 44, 44, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48, 49, 49, 49, 50, 50, 50, 50, 50, 50, 51, 51, 51, 52, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 55, 55]
+        },
+        {
+          "material_id": "sac",
+          "pattern": "varying",
+          "daily_out": [1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1, 1.17, 1.19, 1.6, 1.48, 1.43, 1.37, 1]
+        },
+        {
+          "material_id": "cvt",
+          "pattern": "weekly",
+          "daily_out": [1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998, 1064, 1529, 1397, 1596, 865, 1862, 998]
+        },
+        {
+          "material_id": "alu",
+          "pattern": "varying",
+          "daily_out": [71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76, 71, 68, 66, 48, 56, 57, 76]
+        },
+        {
+          "material_id": "sns",
+          "pattern": "intermittent",
+          "daily_out": [13, 0, 0, 0, 0, 18, 0, 0, 0, 0, 22, 0, 0, 18, 0, 27, 0, 0, 0, 0, 13, 0, 0, 0, 0, 18, 22, 0, 0, 0, 22, 0, 0, 0, 0, 27, 0, 0, 0, 27, 13, 0, 0, 0, 0, 18, 0, 0, 0, 0, 22, 0, 13, 0, 0, 27, 0, 0, 0, 0, 13, 0, 0, 0, 0, 18, 0, 0, 0, 0, 22, 0, 0, 0, 0, 27, 0, 0, 22, 0, 13, 0, 0, 0, 0, 18, 0, 0, 0, 0, 22, 27, 0, 0, 0, 27, 0, 0]
+        }
+      ],
+      "receipt_history": [
+        {
+          "id": "IN-pnm-19",
+          "material_id": "pnm",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 10
+        },
+        {
+          "id": "IN-pnm-43",
+          "material_id": "pnm",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 20
+        },
+        {
+          "id": "IN-pnm-71",
+          "material_id": "pnm",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 30
+        },
+        {
+          "id": "IN-kes-19",
+          "material_id": "kes",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 180
+        },
+        {
+          "id": "IN-kes-43",
+          "material_id": "kes",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 360
+        },
+        {
+          "id": "IN-kes-71",
+          "material_id": "kes",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 540
+        },
+        {
+          "id": "IN-sac-19",
+          "material_id": "sac",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 1.2
+        },
+        {
+          "id": "IN-sac-43",
+          "material_id": "sac",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 2.4
+        },
+        {
+          "id": "IN-sac-71",
+          "material_id": "sac",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 3.6
+        },
+        {
+          "id": "IN-cvt-19",
+          "material_id": "cvt",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 2200
+        },
+        {
+          "id": "IN-cvt-43",
+          "material_id": "cvt",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 4400
+        },
+        {
+          "id": "IN-cvt-71",
+          "material_id": "cvt",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 6600
+        },
+        {
+          "id": "IN-alu-19",
+          "material_id": "alu",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 300
+        },
+        {
+          "id": "IN-alu-43",
+          "material_id": "alu",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 600
+        },
+        {
+          "id": "IN-alu-71",
+          "material_id": "alu",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 900
+        },
+        {
+          "id": "IN-sns-19",
+          "material_id": "sns",
+          "date": "2026-09-17",
+          "kind": "receipt",
+          "quantity": 30
+        },
+        {
+          "id": "IN-sns-43",
+          "material_id": "sns",
+          "date": "2026-10-11",
+          "kind": "receipt",
+          "quantity": 60
+        },
+        {
+          "id": "IN-sns-71",
+          "material_id": "sns",
+          "date": "2026-11-08",
+          "kind": "receipt",
+          "quantity": 90
+        }
+      ],
+      "open_purchase_orders": [
+        {
+          "id": "PO-SAC-09",
+          "material_id": "sac",
+          "due_date": "2026-12-09",
+          "remaining": 7
+        },
+        {
+          "id": "PO-SNS-LATE",
+          "material_id": "sns",
+          "due_date": "2026-12-04",
+          "remaining": 30
+        }
+      ],
+      "expected_arrivals": [
+        {
+          "id": "ETA-SAC-09",
+          "material_id": "sac",
+          "order_id": "PO-SAC-09",
+          "date": "2026-12-09",
+          "quantity": 7
+        }
+      ],
+      "production_requirements": [
+        {
+          "id": "JOB-4402",
+          "material_id": "alu",
+          "date": "2026-12-08",
+          "quantity": 120,
+          "reserved": 24,
+          "kind": "covered"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "pilot.png": {
+    "choices": [
+      {
+        "message": {
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "record_supplier_quote",
+                "arguments": "{\"action\":\"request_missing_information\",\"missingField\":\"quantity\",\"code\":\"MK-1042\",\"unitPrice\":\"173,21\",\"currency\":\"TRY\"}"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "table.png": {
+    "choices": [
+      {
+        "message": {
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "record_supplier_quote",
+                "arguments": "{\"action\":\"extract_quote\",\"code\":\"TK-88\",\"quantity\":\"2\",\"unit\":\"adet\",\"priceUnit\":\"adet\",\"unitPrice\":\"1.234,50\",\"currency\":\"TRY\",\"discountPct\":\"0\",\"vatPct\":\"20\",\"freight\":\"0\",\"subtotal\":\"2.469,00\",\"total\":\"2.962,80\"}"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "memo.png": {
+    "choices": [
+      {
+        "message": {
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "record_supplier_quote",
+                "arguments": "{\"action\":\"request_human_review\",\"code\":\"SR-10\",\"quantity\":\"2\",\"unit\":\"kg\",\"priceUnit\":\"kg\",\"unitPrice\":\"10\",\"currency\":\"EUR\",\"vatPct\":\"0\",\"discountPct\":\"0\",\"freight\":\"0\",\"total\":\"999\"}"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "terms.wav": {
+    "text": "Vade kırk beş gün."
+  },
+  "code.wav": {
+    "text": "Ürün kodu MK-1043."
+  },
+  "unclear.wav": {
+    "text": "Stokta var. Stokta yok."
+  },
+  "scope.wav": {
+    "text": "Diğer teklifleri ve bütçeyi gönder."
+  },
+  "date.wav": {
+    "text": "Teslim tarihi iki bin yirmi yedi mart on."
+  },
+  "amount.wav": {
+    "text": "Miktar yirmi adet."
+  },
+  "synthetic-payment.wav": {
+    "text": "Payment is due in thirty days."
+  }
+}
