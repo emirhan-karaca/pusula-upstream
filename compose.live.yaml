@@ -38,6 +38,7 @@ services:
       INDUSTRIAL_SECURE_COOKIE: "true"
       INDUSTRIAL_DEMO_AUTH: "false"
       INDUSTRIAL_MODEL_REVIEW: "true"
+      INDUSTRIAL_MODEL_DAILY_USD: ${INDUSTRIAL_MODEL_DAILY_USD:-0.25}
       CORS_ORIGINS: '["https://localhost:${PUSULA_HTTPS_PORT:-8443}"]'
     secrets: [pg_app, openrouter_api_key]
     healthcheck:

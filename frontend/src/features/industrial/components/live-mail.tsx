@@ -9,6 +9,7 @@ import { useIndustrial } from "../context";
 import type { Workspace } from "../domain";
 import { qty } from "../format";
 import { href } from "../navigation";
+import { ThreadModelReview, type ModelSource } from "./live-model-review";
 import { Action, Badge, Grid, Modal, Panel } from "./ui";
 
 const schema = z.object({
@@ -17,11 +18,25 @@ const schema = z.object({
   threads: z.array(z.object({
     id: z.string(), status: z.string(), reason: z.string().nullable(), name: z.string(),
     messages: z.array(z.object({ id: z.string(), sender: z.string(), state: z.string(), body: z.string(), created_at: z.string() })),
-    attachments: z.array(z.object({ id: z.string(), message_id: z.string(), filename: z.string() })),
+    attachments: z.array(z.object({ id: z.string(), message_id: z.string(), filename: z.string(), media_type: z.string() })),
     terms: z.record(z.string(), z.string().nullable()),
   })),
 });
 type MailState = z.infer<typeof schema>;
+const wavTypes = new Set(["audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"]);
+
+function modelSources(thread: MailState["threads"][number]): ModelSource[] {
+  const replies = thread.messages.filter((message) => message.sender === "supplier" && message.state === "received");
+  return [
+    ...replies.flatMap((message, index): ModelSource[] => message.body.trim().length < 10 ? [] :
+      [{ id: message.id, label: "Tedarikçi mesajı " + (index + 1), kind: "message" }]),
+    ...thread.attachments.flatMap((file): ModelSource[] => {
+      const audio = wavTypes.has(file.media_type);
+      if ((!audio && file.media_type !== "image/png") || !replies.some((reply) => reply.id === file.message_id)) return [];
+      return [{ id: file.id, label: file.filename, kind: "attachment", audio }];
+    }),
+  ];
+}
 const path = "/api/v2/industrial/mail";
 const requestsSchema = z.array(z.object({ id: z.string(), lane: z.enum(["search", "opportunity"]),
   name: z.string(), unit: z.string(), quantity: z.coerce.number(), deadline: z.string() }));
@@ -207,6 +222,7 @@ export function LiveMail({ w, campaign, offerView = false }: { w: Workspace; cam
           <a className="ix-button" key={file.id} href={url(path + "/attachments/" + file.id, apiBase)} download>{file.filename}</a>
         ))}
       </div>)}
+      <ThreadModelReview key={thread.id} thread={thread.id} sources={modelSources(thread)} canManage={!!data?.can_manage} />
       {data?.can_manage && ["review", "queued", "waiting"].includes(thread.status) &&
         <Action disabled={busy} onClick={() => void action(path + "/threads/" + thread.id + "/handoff", { decision: "taken_over" })}>Görüşmeyi bana devret</Action>}
     </Modal>}

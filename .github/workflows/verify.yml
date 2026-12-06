@@ -32,13 +32,50 @@ jobs:
       - name: Test backend on PostgreSQL
         env:
           PUSULA_PG_TESTS: "1"
-        run: uv run --locked pytest -q
+          PUSULA_PG_BACKUP_TEST: "1"
+        run: uv run --locked pytest -q -rs
       - name: Stop test database
         if: always()
         run: |
           if [ -f .env.industrial ]; then
             docker compose -f ../compose.yaml --env-file .env.industrial down -v
           fi
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install locked frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Lint
+        run: |
+          npm --prefix frontend run lint -- --max-warnings=0
+          python -m pip install uv==0.11.21 ruff==0.15.7
+          ruff check --select E9,F63,F7,F82 backend/app backend/tests scripts
+      - name: Typecheck
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Dependency scan
+        run: |
+          npm --prefix frontend audit --audit-level=high
+          uv audit --locked --project backend
+      - name: Secret scanning
+        if: always()
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.0 git --redact=100 --no-banner /repo
 
   delivery:
     runs-on: ubuntu-latest

@@ -1,7 +1,9 @@
 import json
 import os
 from datetime import date, timedelta
+from pathlib import Path
 
+import httpx
 import pytest
 from app.config import Settings
 from app.industrial import model_io
@@ -13,6 +15,7 @@ from app.industrial.local import database_url, passwords
 from app.industrial.smtp_imap import Mailbox, SmtpImapProvider
 from app.main import create_app
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
 from uuid import uuid4
 
 API = "/api/v2/industrial"
@@ -57,39 +60,130 @@ def sign_in(client, pilot):
     assert "secure" in response.headers["set-cookie"].lower()
 
 
+def seed_review_mail(owner_url, org, excerpt):
+    """Install one fictional received offer with the existing synthetic audio fixture."""
+    engine = create_engine(owner_url, hide_parameters=True)
+    thread, message, attachment = (str(uuid4()) for _ in range(3))
+    audio = (Path(__file__).parent / "fixtures/model_eval/terms.wav").read_bytes()
+    try:
+        with engine.begin() as conn:
+            args = {"o": org, "thread": thread, "msg": message, "file": attachment, "excerpt": excerpt,
+                    "audio": audio, "external": f"<{message}@supplier.example.invalid>"}
+            conn.execute(text("""
+                INSERT INTO industrial.live_mail_threads
+                  (organization_id,id,campaign_id,supplier_id,recipient,approved_by,deadline,status,updated_at)
+                SELECT c.organization_id,:thread,c.id,cs.supplier_id,'supplier@example.invalid',m.user_id,r.deadline,'review',now()
+                FROM industrial.rfq_campaigns c
+                JOIN industrial.purchase_requests r ON (r.organization_id,r.id)=(c.organization_id,c.request_id)
+                JOIN industrial.campaign_suppliers cs ON (cs.organization_id,cs.campaign_id)=(c.organization_id,c.id)
+                JOIN industrial.memberships m ON m.organization_id=c.organization_id
+                WHERE c.organization_id=:o AND c.lane='search' LIMIT 1
+            """), args)
+            conn.execute(text("""
+                INSERT INTO industrial.live_mail_messages
+                  (organization_id,id,thread_id,sender,state,message_id,body,subject,run_after,created_at,updated_at)
+                VALUES(:o,:msg,:thread,'supplier','received',:external,:excerpt,'Sentetik teklif',now(),now(),now())
+            """), args)
+            conn.execute(text("""
+                INSERT INTO industrial.live_mail_attachments(organization_id,id,message_id,filename,media_type,content)
+                VALUES(:o,:file,:msg,'terms.wav','audio/wav',:audio)
+            """), args)
+    finally:
+        engine.dispose()
+    return thread, message, attachment
+
+
 @pytest.mark.skipif(os.getenv("PUSULA_PG_TESTS") != "1", reason="requires PostgreSQL")
 def test_live_model_review_requires_live_session_and_confirmation(pg, monkeypatch):
-    pilot, _ = fixture_account(pg, "model-review")
+    pilot, org = fixture_account(pg, "model-review")
+    excerpt = "MK-1042, 100 adet, birim fiyat 19.20 TRY"
+    thread, message, attachment = seed_review_mail(database_url(pg[0], owner=True, db=pg[1]), org, excerpt)
     sent = []
 
     def provider(source, secret, body, transport):
         sent.append(body)
-        assert source.model == model_io.GLIMMER and secret.get_secret_value() == "test-key"
+        assert secret.get_secret_value() == "test-key"
+        if source.model == model_io.VOICE:
+            assert body["language"] == "tr"
+            return 200, json.dumps({"model": source.model, "text": "Vade kırk beş gün.",
+                                    "usage": {"cost": 0.0001}}).encode()
+        assert source.model == model_io.GLIMMER
         arguments = {"code": "MK-1042", "quantity": 100, "unitPrice": "19.20", "currency": "TRY",
                      "action": "extract_quote", "missingField": None}
-        response = {"choices": [{"message": {"tool_calls": [{
+        response = {"usage": {"cost": 0.0005, "prompt_tokens": 99, "completion_tokens": 51},
+                    "choices": [{"message": {"tool_calls": [{
             "type": "function", "function": {"name": "record_supplier_quote", "arguments": json.dumps(arguments)},
         }]}}]}
         return 200, json.dumps(response).encode()
 
     monkeypatch.setattr(model_io, "post", provider)
-    settings = config_for(pg, industrial_model_review=True, openrouter_api_key="test-key")
+    settings = config_for(pg, industrial_model_review=True, openrouter_api_key="test-key",
+                          industrial_model_daily_usd="0.02")
     with TestClient(create_app(settings), base_url=ORIGIN) as client:
         endpoint = API + "/model-review"
-        excerpt = "MK-1042, 100 adet, birim fiyat 19.20 TRY"
-        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 401
+        thread_route = f"{endpoint}/threads/{thread}"
+        message_route = f"{thread_route}/message/{message}"
+        audio_route = f"{thread_route}/attachment/{attachment}"
+        assert client.post(message_route, json={"confirmed": True}).status_code == 401
         sign_in(client, pilot)
         assert client.get(endpoint).json() == {"enabled": True}
-        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": False}).status_code == 422
+        assert client.post(message_route, json={"confirmed": False}).status_code == 422
         client.cookies.set("pusula_view", "demo")
-        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 403
+        assert client.post(audio_route, json={"confirmed": True}).status_code == 403
         assert not sent
         client.cookies.delete("pusula_view")
-        result = client.post(endpoint, json={"excerpt": excerpt, "confirmed": True})
+        result = client.post(message_route, json={"confirmed": True})
         assert result.status_code == 200, result.json()
         assert result.json()["terms"]["unitPrice"] == "19.20"
         assert "action" not in result.json()["terms"]
-        assert len(sent) == 1
+        audio = client.post(audio_route, json={"confirmed": True})
+        assert audio.status_code == 200, audio.json()
+        assert audio.json()["terms"]["paymentDays"] == 45
+        assert client.post(audio_route, json={"confirmed": True}).json() == audio.json()
+        assert len(client.get(thread_route).json()) == 2
+        assert client.post(endpoint, json={"excerpt": excerpt, "confirmed": True}).status_code == 429
+        assert len(sent) == 2
+
+
+def test_unrecognized_live_voice_keeps_transcript_without_commercial_terms():
+    from app.industrial.live_model_review import decode_result, make_source
+
+    audio = (Path(__file__).parent / "fixtures/model_eval/terms.wav").read_bytes()
+    source = make_source("voice", "test-source", audio)
+    view = decode_result(source, {"model": model_io.VOICE, "text": "Mabekőkmeskyön."})
+    assert view["transcript"] == "Mabekőkmeskyön."
+    assert view["check"] == "no_terms" and view["terms"] == {}
+
+
+@pytest.mark.skipif(os.getenv("PUSULA_PG_TESTS") != "1", reason="requires PostgreSQL")
+def test_uncertain_spend_is_not_retried_and_unexpected_cost_halts(pg, monkeypatch):
+    pilot, _ = fixture_account(pg, "model-failure")
+    sent = []
+
+    def provider(source, secret, body, transport):
+        sent.append(source)
+        if len(sent) == 1:
+            raise httpx.ReadTimeout("provider diagnostic with private data")
+        usage = {"cost": 0.03, "prompt_tokens": 99, "completion_tokens": 51}
+        return 200, json.dumps({"usage": usage}).encode()
+
+    monkeypatch.setattr(model_io, "post", provider)
+    with TestClient(create_app(config_for(pg, industrial_model_review=True, openrouter_api_key="test-key",
+                                         industrial_model_daily_usd="0.10")), base_url=ORIGIN) as client:
+        sign_in(client, pilot)
+        endpoint = API + "/model-review"
+        first = {"excerpt": "Sentetik metin birinci teklif", "confirmed": True}
+        response = client.post(endpoint, json=first)
+        assert response.status_code == 200
+        assert response.json()["state"] == "failed" and response.json()["actualUsd"] is None
+        assert "private data" not in response.text
+        assert client.post(endpoint, json=first).json() == response.json()
+        exceeded = client.post(endpoint, json={"excerpt": "Sentetik metin ikinci teklif", "confirmed": True})
+        assert exceeded.json()["state"] == "failed" and exceeded.json()["actualUsd"] == 0.03
+        stopped = client.post(endpoint, json={"excerpt": "Sentetik metin üçüncü teklif", "confirmed": True})
+        assert stopped.status_code == 429
+        assert "harcama sınırı" in stopped.json()["detail"]
+        assert len(sent) == 2
 
 
 def test_live_requires_secure_configuration():

@@ -15,43 +15,21 @@ Meta Hackathon projesi
 
 1. **Stok riskini gör.** Excel, CSV veya salt okunur ERP’den gelen stok, tüketim ve satın alma kayıtlarını incele.
 2. **Tedarik aramasını veya iki adaylı alım fırsatını başlat.** Fırsat kartı başka işletmelerin kimliğini, alış fiyatını veya sözleşme koşullarını göstermez. Canlı pilotta iki aday operatör tarafından doğrulanır.
-3. **Teklifi incele.** Görüşmeyi, kaynak mesajları ve ekleri takip et. Ajan yanıtsız firmaya hatırlatma göndermez. Eksik bilgi, olumsuz yanıt veya bağlayıcı koşullarda görüşme planlamacıya geçebilir.
+3. **Teklifi incele.** Görüşmenin içinden bir tedarikçi mesajını, PNG veya WAV ekini seç. Pusula model bulgularını aynı görüşmede kaynağıyla gösterir. Ajan yanıtsız firmaya hatırlatma göndermez. Ticari karar planlamacıya aittir.
 4. **Gerçekleşen farkı hesapla.** Kendi işletmenin önceki ve yeni alımını aynı miktar üzerinden, navlun dahil karşılaştır.
 
 ## Canlı sürümü kur
 
-Gerekenler **Docker Engine ve Docker Compose v2.24+**, bir [OpenRouter API anahtarı](https://openrouter.ai/keys) ve ilk işletmenin stok ve tedarikçi verisi. Docker kurulumu Next.js, FastAPI ve ayrı PostgreSQL’i ayağa kaldırır. Yerel HTTPS erişimini Caddy sağlar.
+Gerekenler **Docker ve Compose v2.24+**, **OpenRouter anahtarı** ve ilk işletmenin stok ve tedarikçi verisi. [OpenRouter anahtarları](https://openrouter.ai/keys)
 
-```bash
-cp .env.example .env
-```
-
-`.env` içinde iki farklı, güçlü PostgreSQL parolası ve `OPENROUTER_API_KEY` tanımla. Model anahtarı çalışma anında yalnızca FastAPI’ye bağlanır. Model sonucu üretmek için hesabın **Meta Muse Glimmer 30B** erişimi olmalıdır.
-
+1. `.env.example` dosyasını `.env` adıyla kopyala. İki PostgreSQL parolasını ve `OPENROUTER_API_KEY` değerini gir.
+2. Servisleri başlat.
 ```bash
 docker compose -f compose.live.yaml up -d --build --wait
 ```
+3. İlk işletmeyi içe aktar. Ardından [yerel Pusula’yı aç](https://localhost:8443). [Hesap açma, Excel şablonu ve HTTPS rehberi](docs/live-pilot.md)
 
-İşletme manifestini `pilot.json`, ilk veriyi `records.xlsx` adıyla `pilot-data/` klasörüne koy. [Boş Excel şablonunu](frontend/public/pusula-veri-sablonu.xlsx) ve [ilk hesap örneğini](docs/live-pilot.md) kullanabilirsin.
-
-macOS ve Linux
-
-```bash
-docker compose -f compose.live.yaml run --rm --no-deps --user "$(id -u):$(id -g)" -v "${PWD}/pilot-data:/fixtures:ro" migrate \
-  onboard --manifest /fixtures/pilot.json --file /fixtures/records.xlsx
-```
-
-Windows PowerShell
-
-```powershell
-docker compose -f compose.live.yaml run --rm --no-deps -v "${PWD}/pilot-data:/fixtures:ro" migrate onboard --manifest /fixtures/pilot.json --file /fixtures/records.xlsx
-```
-
-[https://localhost:8443](https://localhost:8443) adresini aç. Tarayıcı yerel HTTPS sertifikasına güvenmiyorsa [yerel sertifika adımını](docs/live-pilot.md#yerel-https-sertifikası) uygula. Kurulum komutunda tanımladığın planlamacı hesabıyla oturum aç. **Teklif karşılaştır** ekranında, paylaşılmasına izin verilen kısa bir teklif metnini onaylayıp Muse Glimmer ile incele. Numune metin üretim veya tedarikçi bilgisi içermeyebilir.
-
-Canlı posta, kurumsal OAuth2 ayarları ve doğrulanmış alıcılar tanımlanana kadar kapalıdır. ERP köprüsü, veri aktarımı ve posta ayarları [canlı pilot rehberinde](docs/live-pilot.md).
-
-Jüri, canlı kurulumu müşteri verisi kullanmadan doğrulamak isterse `python scripts/create-delivery-fixture.py pilot-data` komutuyla geçici kayıtlar oluşturabilir. Hesap açılışında dosya adı olarak `/fixtures/records.csv` kullanılır.
+**Teklif karşılaştır** ekranında görüşmeyi aç, kaynağı seç ve model incelemesini onayla. OpenRouter anahtarı yalnızca backend’e bağlanır. `INDUSTRIAL_MODEL_DAILY_USD` uygulamanın günlük rezervasyon tavanını belirler. SMTP varsayılan olarak kapalıdır.
 
 ## Aynı uygulamada jüri demosu
 
@@ -70,7 +48,7 @@ flowchart LR
     G -->|Endüstriyel API| F[FastAPI · Python]
     F --> P[(PostgreSQL · işletme izolasyonu)]
     E[Excel · CSV · salt okunur ERP] --> F
-    F -->|Kullanıcı onayı| M[OpenRouter · Meta Muse Glimmer]
+    F -->|Kaynak ve kullanıcı onayı| M[OpenRouter · Muse Glimmer ve Muse Voice]
     F -->|Yetkilendirilmiş e-posta| T[SMTP / IMAP]
 ```
 
@@ -78,8 +56,8 @@ flowchart LR
 | --- | --- |
 | Next.js, React, TypeScript | Brifing, tedarik, teklif ve belge ekranları; tarayıcı demosu |
 | FastAPI, SQLAlchemy, Alembic, PostgreSQL | Oturum, işletme bazında yetki, tutarlı veri aktarımı ve kalıcı iş kayıtları |
-| Meta Muse Glimmer | Onaylanan kısa teklif metninden ürün kodu, fiyat ve ticari koşul adayları çıkarır. Backend çıktıyı doğrular. |
-| Meta Muse Voice | Ayrı model doğrulama akışında sesin metne dökülmesi. Canlı posta akışında ses ve PDF ekleri planlamacıya yönlendirilir. |
+| Meta Muse Glimmer | Onaylanan teklif mesajı veya PNG ekinden ürün kodu, fiyat ve ticari koşul adayları çıkarır. Backend çıktıyı doğrular. |
+| Meta Muse Voice | Onaylanan WAV ekini yazıya döker. Açıkça belirtilen ticari koşullar metinden alınır ve kaynakla birlikte gösterilir. |
 | Docker Compose, Caddy, GitHub Actions, Playwright | Tekrarlanabilir HTTPS kurulumu, backend testleri ve canlı/demo geçiş kontrolü |
 
 Uygulama kodu `frontend/` ve `backend/`, kurulum rehberi `docs/` altında. GitHub Actions, müşteri bilgisi ve ücretli model anahtarı kullanmadan tek kullanımlık bir işletmeyle iki modu doğrular.

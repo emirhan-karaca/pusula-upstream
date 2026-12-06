@@ -1,3 +1,4 @@
+from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -43,6 +44,7 @@ class Settings(BaseSettings):
     industrial_database_url: SecretStr = SecretStr("")
     industrial_live: bool = False
     industrial_model_review: bool = False
+    industrial_model_daily_usd: Decimal = Field(default=Decimal("0.25"), ge=0, le=100, decimal_places=6)
     industrial_erp_tenant: UUID | None = None
     industrial_erp_url: str | None = None
     industrial_erp_token: SecretStr = SecretStr("")

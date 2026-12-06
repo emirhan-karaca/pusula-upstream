@@ -23,6 +23,14 @@ Bu sertifikayı işletim sisteminin veya tarayıcının güvenilir köklerine ek
 
 Compose kurulumunda yönetici rolünü, uygulama rolünü ve veritabanı geçişlerini `migrate` hazırlar. `migrate onboard` komutu yönetici bağlantısını kendi servisinden alır. Hesap açılışı için aşağıdaki alanları kendi kayıtlarınızla doldurun. Talep tarihi ISO biçiminde olmalı ve stok verisinin tarihinden önce olmamalı.
 
+Manifesti `pilot-data/pilot.json`, [Excel şablonundan](../frontend/public/pusula-veri-sablonu.xlsx) hazırladığınız veriyi `pilot-data/records.xlsx` olarak kaydedin.
+
+```bash
+docker compose -f compose.live.yaml run --rm --no-deps --user "$(id -u):$(id -g)" -v "${PWD}/pilot-data:/fixtures:ro" migrate onboard --manifest /fixtures/pilot.json --file /fixtures/records.xlsx
+```
+
+PowerShell’de aynı komutu `--user "$(id -u):$(id -g)"` kısmını çıkararak kullanın. Test işletmesi için `python scripts/create-delivery-fixture.py pilot-data` çalıştırabilir ve son argümanı `/fixtures/records.csv` yapabilirsiniz.
+
 ```json
 {
   "slug": "isletme-kodu",
@@ -48,7 +56,9 @@ Compose kurulumunda yönetici rolünü, uygulama rolünü ve veritabanı geçiş
 
 Compose, `OPENROUTER_API_KEY` anahtarını yalnızca API konteynerine çalışma zamanı sırrı olarak bağlar. Anahtarsız kurulum gerçek PostgreSQL ile çalışmaya devam eder. Compose dışında model incelemesini açmak için backend’de `INDUSTRIAL_MODEL_REVIEW=true` ve `OPENROUTER_API_KEY` kullanın. Sağlayıcı hesabına uygun harcama sınırı tanımlayın.
 
-Planlamacı, **Teklif karşılaştır** ekranında en fazla 1.600 karakterlik metni göndermeyi ayrıca onaylar. Muse Glimmer teklif alanları önerir. API şema ve tutar kontrolü yapar. İnceleme e-posta, sipariş veya teklif kaydı oluşturmaz.
+Planlamacı görüşmede tedarikçi mesajının ilk 1.600 karakterini, PNG ekini veya en fazla 60 saniyelik 16 bit mono PCM WAV ekini seçip OpenRouter’a gönderimi onaylar. Muse Glimmer metin ve görselden alan önerir. Muse Voice ses dökümünü üretir. API yapıyı doğrular ve bulguları görüşmedeki kaynakla ilişkilendirir. Planlamacı kaynakla karşılaştırarak karar verir.
+
+`INDUSTRIAL_MODEL_DAILY_USD` varsayılan olarak 0,25 USD’dir. Her yeni kaynak için 0,01 USD ayrılır. Başarısız veya belirsiz istek de bütçeden düşülür. Aynı kaynak yeniden ücretlendirilmez. Sağlayıcı ayrılan tutarın üstünde kullanım bildirirse o gün yeni çağrılar durur. Sağlayıcı hesabında ayrı bir anahtar ve anahtar düzeyinde kredi sınırı kullanın.
 
 ### ERP ve posta çalıştırma
 
@@ -58,4 +68,4 @@ Compose kurulumunda API’ye özel ERP ve posta ayarlarını `backend/.env.live`
 - Salt okunur ERP köprüsü için `INDUSTRIAL_ERP_TENANT`, `INDUSTRIAL_ERP_URL` ve `INDUSTRIAL_ERP_TOKEN` kullanılır. HTTPS uç noktası ilk çağrıda `GET ?mode=full`, sonrakilerde `GET ?mode=incremental&cursor=...` alır ve `{"batch": {...}, "next_cursor": "..."}` döndürür. Tamamlanmış bir sayfanın konumu yalnızca veriler kaydedilince ilerler. Logo, Mikro, Netsis, SAP ve Odoo gibi sistemlerde erişim ve alan dönüşümü bu sağlayıcı köprüsünde yapılır.
 - Posta varsayılanı `disabled`. Ayrı bir kurumsal posta kutusu, ilgili canlı kuruluş kimliği, SMTP ve IMAP sunucuları ile OAuth2 yenileme bilgilerini sunucunun gizli ayarlarına tanımlayın. `test` modunda yalnızca `INDUSTRIAL_MAIL_ALLOWLIST` içindeki tam adresler kullanılır. Bağlantı testi e-posta göndermez. Teklif talepleri, planlamacının seçtiği doğrulanmış adresler için sıraya girer. Kesin geçici hata sınırlı sayıda tekrar denenir. Belirsiz teslimat incelemeye düşer. Yanıtsız tedarikçiye hatırlatma gönderilmez.
 - Zamanlanmış iş için işletim sistemi zamanlayıcısında `python -m app.industrial.live_runner --mail` veya `python -m app.industrial.live_runner --erp` çalıştırın. Runner yalnızca açıkça verilen HTTPS origin’e bağlanır. `PUSULA_RUNNER_ORIGIN`, `PUSULA_RUNNER_LOGIN` ve `PUSULA_RUNNER_PASSWORD` değerlerini iş servisinin gizli ayarlarından sağlayın. ERP koşusu veri çakıştığında kaydetmez. Posta koşusu yalnızca daha önce yetkilendirilen sırayı işler.
-- Canlı teklif ekranı kaynak mesajları, doğrulanabilir etiketli koşulları ve ekleri gösterir. TXT/CSV eklerinde etiketli alanlar okunur. PDF, görsel ve ses ekleri planlamacı incelemesine kalır. Tedarikçi görüşmesi bağlayıcı taahhüt veya sipariş oluşturmaz. Yeni alım kaydı girildikten sonra Belgeler ekranında önceki faturayla eşleştirilerek gerçekleşen fark onaylanabilir.
+- Canlı teklif ekranı kaynak mesajları, doğrulanabilir etiketli koşulları ve ekleri gösterir. TXT/CSV eklerinde etiketli alanlar okunur. PNG ve WAV için kullanıcı onaylı model incelemesi, PDF için planlamacı incelemesi vardır. Yeni alım kaydı girildikten sonra Belgeler ekranında önceki faturayla eşleştirilerek gerçekleşen fark onaylanabilir.

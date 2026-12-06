@@ -9,7 +9,7 @@ import { money, num, qty } from "../format";
 import { marketOpportunity, opportunityWorkspace, previousPurchase, purchaseSaving, verifiedPurchase } from "../purchase-opportunity";
 import { opportunityHref } from "../navigation";
 import { primaryMaterial, supplier } from "../selectors";
-import { Action, Badge, Go, Grid, Modal, Panel } from "./ui";
+import { Action, Badge, Grid, Modal, Panel } from "./ui";
 
 function PurchaseResult({ w, purchase }: { w: Workspace; purchase: NonNullable<ReturnType<typeof verifiedPurchase>> }) {
   const comparison = purchase.comparison!;
